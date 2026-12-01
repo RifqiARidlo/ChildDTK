@@ -1,0 +1,43 @@
+"use client";
+
+import { Calendar, ChartLine, ClipboardList, TriangleAlert, Users } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+export function SidebarNav({ canSeeAnc }: { canSeeAnc: boolean }) {
+  const pathname = usePathname();
+  const items = [
+    { href: "/kader/hari-ini", label: "Hari ini", Icon: Calendar, disabledNote: null },
+    { href: "/kader/anak", label: "Daftar anak", Icon: Users, disabledNote: null },
+    { href: "/kader/peringatan", label: "Peringatan", Icon: TriangleAlert, disabledNote: null },
+    { href: "/kader/anc", label: "ANC / prenatal", Icon: ClipboardList, disabledNote: canSeeAnc ? null : "khusus bidan" },
+    { href: "/kader/laporan", label: "Laporan", Icon: ChartLine, disabledNote: "segera" },
+  ];
+  return (
+    <nav aria-label="Navigasi kader" className="flex flex-col gap-1">
+      {items.map(({ href, label, Icon, disabledNote }) => {
+        const base = "flex min-h-12 items-center gap-3 rounded-sm px-3";
+        if (disabledNote) {
+          return (
+            <span key={href} aria-disabled="true" className={`${base} type-small text-text-secondary`}>
+              <Icon aria-hidden className="size-5" />
+              {label} · {disabledNote}
+            </span>
+          );
+        }
+        const active = pathname.startsWith(href);
+        return (
+          <Link
+            key={href}
+            href={href}
+            aria-current={active ? "page" : undefined}
+            className={`${base} ${active ? "bg-bg-subtle type-label text-text-brand" : "type-small text-text-primary hover:bg-bg-page"}`}
+          >
+            <Icon aria-hidden className="size-5" />
+            {label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}

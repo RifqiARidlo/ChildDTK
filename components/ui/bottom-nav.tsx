@@ -1,0 +1,37 @@
+"use client";
+
+import { BookOpen, House, NotebookPen, Utensils } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const ITEMS = [
+  { href: "/ibu/beranda", label: "Beranda", Icon: House },
+  { href: "/ibu/belajar", label: "Belajar", Icon: BookOpen },
+  { href: "/ibu/resep", label: "Resep", Icon: Utensils },
+  { href: "/ibu/catat", label: "Catat", Icon: NotebookPen },
+] as const;
+
+export function BottomNav() {
+  const pathname = usePathname();
+  return (
+    <nav
+      aria-label="Navigasi utama"
+      className="sticky bottom-0 grid grid-cols-4 border-t border-border-default bg-bg-surface py-1"
+    >
+      {ITEMS.map(({ href, label, Icon }) => {
+        const active = pathname.startsWith(href);
+        return (
+          <Link
+            key={href}
+            href={href}
+            aria-current={active ? "page" : undefined}
+            className={`flex min-h-16 flex-col items-center justify-center gap-1 ${active ? "type-label text-text-brand" : "type-small text-text-secondary"}`}
+          >
+            <Icon aria-hidden className="size-6" />
+            {label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}

@@ -1,0 +1,165 @@
+import "server-only";
+import { and, asc, desc, eq, ilike, inArray, lt, sql, type SQL } from "drizzle-orm";
+import type { Profile } from "@/lib/auth/require-role";
+import { db } from "@/lib/db/client";
+import {
+  alerts,
+  ancVisits,
+  children,
+  feedingAssessments,
+  measurements,
+  posyandu,
+  pregnancies,
+  profiles,
+} from "@/lib/db/schema";
+import type { EwsVisit } from "@/lib/domain/ews";
+
+export type Child = typeof children.$inferSelect;
+export type Measurement = typeof measurements.$inferSelect;
+export type Alert = typeof alerts.$inferSelect;
+export type Pregnancy = typeof pregnancies.$inferSelect;
+
+const NOTHING = sql`false`;
+
+/** Petugas hanya melihat Posyandu-nya; admin melihat semua. */
+function scope(profile: Profile, column: typeof children.posyanduId | typeof pregnancies.posyanduId): SQL {
+  if (profile.role === "admin") return sql`true`;
+  if (profile.role === "ibu" || !profile.posyanduId) return NOTHING;
+  return eq(column, profile.posyanduId);
+}
+
+export const childScope = (profile: Profile) => scope(profile, children.posyanduId);
+
+export async function getPosyandu(profile: Profile) {
+  if (!profile.posyanduId) return null;
+  const [row] = await db().select().from(posyandu).where(eq(posyandu.id, profile.posyanduId));
+  return row ?? null;
+}
+
+export function listPosyandu() {
+  return db().select().from(posyandu).orderBy(asc(posyandu.name));
+}
+
+export function listChildren(profile: Profile, search = ""): Promise<Child[]> {
+  const pattern = `%${search.replace(/[\\%_]/g, "\\$&")}%`;
+  return db()
+    .select()
+    .from(children)
+    .where(and(childScope(profile), search ? ilike(children.name, pattern) : undefined))
+    .orderBy(asc(children.name));
+}
+
+export async function getChild(profile: Profile, childId: string): Promise<Child | null> {
+  const [row] = await db()
+    .select()
+    .from(children)
+    .where(and(eq(children.id, childId), childScope(profile)));
+  return row ?? null;
+}
+
+export function listMeasurements(childId: string): Promise<Measurement[]> {
+  return db()
+    .select()
+    .from(measurements)
+    .where(eq(measurements.childId, childId))
+    .orderBy(asc(measurements.measuredOn));
+}
+
+export async function getMeasurement(childId: string, id: string): Promise<Measurement | null> {
+  const [row] = await db()
+    .select()
+    .from(measurements)
+    .where(and(eq(measurements.id, id), eq(measurements.childId, childId)));
+  return row ?? null;
+}
+
+export function toEwsVisit(m: Measurement): EwsVisit {
+  return {
+    weightKg: m.weightKg,
+    z: {
+      lhfa: m.flags.lhfa ? null : m.zLhfa,
+      wfa: m.flags.wfa ? null : m.zWfa,
+      wflh: m.flags.wflh ? null : m.zWflh,
+    },
+  };
+}
+
+export async function ewsHistory(childId: string, before: string): Promise<EwsVisit[]> {
+  const rows = await db()
+    .select()
+    .from(measurements)
+    .where(and(eq(measurements.childId, childId), lt(measurements.measuredOn, before)))
+    .orderBy(asc(measurements.measuredOn));
+  return rows.map(toEwsVisit);
+}
+
+export function listAlertsFor(measurementId: string): Promise<Alert[]> {
+  return db().select().from(alerts).where(eq(alerts.measurementId, measurementId)).orderBy(levelOrder);
+}
+
+const levelOrder = sql`case ${alerts.level} when 'bahaya' then 0 when 'risiko' then 1 else 2 end`;
+
+export type TodayRow = { child: Child; measurement: Measurement | null; alerts: Alert[] };
+
+export async function todayBoard(profile: Profile, date: string): Promise<TodayRow[]> {
+  const rows = await db()
+    .select({ child: children, measurement: measurements })
+    .from(children)
+    .leftJoin(measurements, and(eq(measurements.childId, children.id), eq(measurements.measuredOn, date)))
+    .where(childScope(profile))
+    .orderBy(asc(children.name));
+  const ids = rows.flatMap((r) => (r.measurement ? [r.measurement.id] : []));
+  const found = ids.length
+    ? await db()
+        .select()
+        .from(alerts)
+        .where(and(inArray(alerts.measurementId, ids), eq(alerts.status, "open")))
+        .orderBy(levelOrder)
+    : [];
+  return rows.map((r) => ({ ...r, alerts: found.filter((a) => a.measurementId === r.measurement?.id) }));
+}
+
+export async function listAlerts(profile: Profile) {
+  return db()
+    .select({ alert: alerts, child: children, measurement: measurements, resolver: profiles.fullName })
+    .from(alerts)
+    .innerJoin(children, eq(alerts.childId, children.id))
+    .innerJoin(measurements, eq(alerts.measurementId, measurements.id))
+    .leftJoin(profiles, eq(alerts.resolvedBy, profiles.id))
+    .where(childScope(profile))
+    .orderBy(levelOrder, desc(measurements.measuredOn), asc(children.name));
+}
+
+export function listPregnancies(profile: Profile): Promise<Pregnancy[]> {
+  return db()
+    .select()
+    .from(pregnancies)
+    .where(scope(profile, pregnancies.posyanduId))
+    .orderBy(asc(pregnancies.motherName));
+}
+
+export async function getPregnancy(profile: Profile, id: string): Promise<Pregnancy | null> {
+  const [row] = await db()
+    .select()
+    .from(pregnancies)
+    .where(and(eq(pregnancies.id, id), scope(profile, pregnancies.posyanduId)));
+  return row ?? null;
+}
+
+export function listAncVisits(pregnancyId: string) {
+  return db()
+    .select()
+    .from(ancVisits)
+    .where(eq(ancVisits.pregnancyId, pregnancyId))
+    .orderBy(desc(ancVisits.visitDate));
+}
+
+export async function latestFeeding(childId: string) {
+  const [row] = await db()
+    .select()
+    .from(feedingAssessments)
+    .where(eq(feedingAssessments.childId, childId))
+    .orderBy(desc(feedingAssessments.assessedOn), desc(feedingAssessments.createdAt))
+    .limit(1);
+  return row ?? null;
+}
