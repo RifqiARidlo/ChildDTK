@@ -1,7 +1,7 @@
 import { formatDate } from "@/lib/date";
 import { formatNumber, formatZ } from "@/lib/domain/format";
 import { getTable, type Sex } from "@/lib/domain/who-tables";
-import { adjustLengthHeight, sdValue, type Position } from "@/lib/domain/zscore";
+import { adjustLengthHeight, sdValue, STANDING_FROM_DAY, type Position } from "@/lib/domain/zscore";
 
 const DAYS_PER_MONTH = 30.4375;
 const VIEW = { width: 560, height: 320, left: 36, right: 528, top: 12, bottom: 284 };
@@ -35,8 +35,9 @@ export type GrowthPoint = {
 
 /** Grafik PB/U–TB/U. Kurva digambar dari tabel LMS WHO yang sama dengan engine z-score. */
 export function GrowthChart({ sex, points, ageDays }: { sex: Sex; points: GrowthPoint[]; ageDays: number }) {
-  const maxMonths = ageDays <= Math.round(24 * DAYS_PER_MONTH) ? 24 : 60;
-  const maxDay = Math.round(maxMonths * DAYS_PER_MONTH);
+  const maxMonths = ageDays < STANDING_FROM_DAY ? 24 : 60;
+  // Grafik 0–24 bulan berhenti di hari 730 supaya tetap memakai standar panjang badan.
+  const maxDay = maxMonths === 24 ? STANDING_FROM_DAY - 1 : Math.round(maxMonths * DAYS_PER_MONTH);
   const table = getTable("lhfa", sex);
   const days = Array.from({ length: maxMonths + 1 }, (_, m) => Math.min(Math.round(m * DAYS_PER_MONTH), maxDay));
   const yMin = 40;

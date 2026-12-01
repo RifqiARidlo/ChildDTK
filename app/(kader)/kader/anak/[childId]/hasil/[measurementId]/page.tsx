@@ -84,7 +84,7 @@ export default async function ResultPage({
         <Card className="p-5 xl:col-span-2">
           <h2 className="mb-3 type-title">
             Grafik {indicatorLabel("lhfa", usesHeight)} · {sexLabel(child.sex).toLowerCase()}{" "}
-            {m.ageDays <= STANDING_FROM_DAY ? "0–24" : "0–60"} bulan
+            {m.ageDays < STANDING_FROM_DAY ? "0–24" : "0–60"} bulan
           </h2>
           <GrowthChart sex={child.sex} points={points} ageDays={m.ageDays} />
         </Card>
