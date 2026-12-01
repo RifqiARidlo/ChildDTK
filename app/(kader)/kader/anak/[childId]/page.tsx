@@ -32,7 +32,7 @@ export default async function ChildPage({ params }: { params: Promise<{ childId:
       {rows.length === 0 ? (
         <EmptyState title="Belum ada pengukuran" body="Ukur berat dan panjang/tinggi badan untuk melihat status gizi." />
       ) : (
-        <Card className="overflow-x-auto">
+        <Card className="relative overflow-x-auto">
           <table className="w-full min-w-3xl border-collapse text-left">
             <thead className="bg-bg-page type-label text-text-secondary">
               <tr className="border-b border-border-default">

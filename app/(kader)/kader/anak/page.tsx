@@ -37,7 +37,7 @@ export default async function ChildrenPage({ searchParams }: { searchParams: Pro
           body={search ? "Coba ejaan lain." : "Tambahkan anak untuk mulai mengukur."}
         />
       ) : (
-        <Card className="overflow-x-auto">
+        <Card className="relative overflow-x-auto">
           <table className="w-full min-w-2xl border-collapse text-left">
             <thead className="bg-bg-page type-label text-text-secondary">
               <tr className="border-b border-border-default">

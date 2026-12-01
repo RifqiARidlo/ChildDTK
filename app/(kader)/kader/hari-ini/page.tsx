@@ -86,7 +86,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
             body={rows.length ? "Pilih filter lain." : "Tambahkan anak untuk mulai mengukur."}
           />
         ) : (
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="w-full min-w-3xl border-collapse text-left">
               <thead className="bg-bg-page type-label text-text-secondary">
                 <tr className="border-b border-border-default">
