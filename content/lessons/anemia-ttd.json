@@ -1,0 +1,51 @@
+{
+  "slug": "anemia-ttd",
+  "draft": true,
+  "track": "hamil",
+  "order": 2,
+  "title": "Anemia & tablet tambah darah",
+  "trimesters": [1, 2, 3],
+  "minutes": 3,
+  "cards": [
+    {
+      "title": "Hb diperiksa saat ANC",
+      "body": "Hb adalah salah satu hasil yang dicatat bidan saat kontrol kehamilan. Tanyakan hasil Hb Anda.",
+      "source": "Draf contoh dari Figma K-05; isi final dari tim (Ica)"
+    },
+    {
+      "title": "Hb di bawah 11 g/dL",
+      "body": "Pada ibu hamil, Hb di bawah 11 g/dL dicatat sebagai anemia kehamilan. Bidan atau dokter yang menentukan langkah berikutnya.",
+      "source": "Ambang di config/clinical-rules.ts (Figma K-05); isi final dari tim (Ica)"
+    },
+    {
+      "title": "Tablet tambah darah",
+      "body": "Minum tablet tambah darah sesuai anjuran bidan.",
+      "source": "Teks sementara O-09; isi final dari tim (Ica)"
+    },
+    {
+      "title": "Catat dan ingat",
+      "body": "Pakai pengingat di Beranda untuk menandai tablet yang sudah diminum dan jadwal ANC berikutnya.",
+      "source": "Draf contoh dari Figma I-06; isi final dari tim (Ica)"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Hb ibu hamil di bawah berapa yang dicatat sebagai anemia kehamilan?",
+      "options": ["11 g/dL", "20 g/dL", "Tidak ada batas"],
+      "answer": 0,
+      "explanation": "Batas yang lazim dipakai adalah di bawah 11 g/dL."
+    },
+    {
+      "q": "Tablet tambah darah diminum menurut siapa?",
+      "options": ["Saran tetangga", "Anjuran bidan", "Perkiraan sendiri"],
+      "answer": 1,
+      "explanation": "Ikuti anjuran bidan, jangan menentukan takaran sendiri."
+    },
+    {
+      "q": "Di mana Anda menandai tablet yang sudah diminum?",
+      "options": ["Di Resep", "Di pengingat Beranda", "Tidak perlu dicatat"],
+      "answer": 1,
+      "explanation": "Pengingat di Beranda membantu Anda tidak lupa."
+    }
+  ]
+}

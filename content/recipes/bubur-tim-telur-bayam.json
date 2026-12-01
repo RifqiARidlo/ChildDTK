@@ -1,0 +1,16 @@
+{
+  "slug": "bubur-tim-telur-bayam",
+  "draft": true,
+  "title": "Bubur tim telur bayam",
+  "ageMonths": [9, 11],
+  "minutes": 20,
+  "portions": 1,
+  "ingredients": [
+    { "foodKey": "nasi", "grams": null, "tkpiCode": null },
+    { "foodKey": "telur-ayam", "grams": null, "tkpiCode": null },
+    { "foodKey": "bayam", "grams": null, "tkpiCode": null }
+  ],
+  "steps": ["Langkah memasak menunggu tim resep."],
+  "nutrition": null,
+  "source": "Draf contoh dari Figma I-04; resep final dari tim (Ziana)"
+}

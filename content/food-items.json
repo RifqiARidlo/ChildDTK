@@ -1,0 +1,18 @@
+{
+  "draft": true,
+  "source": "Draf contoh: bahan di Figma I-04/I-05, kelompok WHO/UNICEF MDD; pemetaan ≥100 bahan dari tim (Angle)",
+  "items": [
+    { "key": "asi", "name": "ASI", "group": 1, "animalSource": false, "featured": true },
+    { "key": "nasi", "name": "Nasi", "group": 2, "animalSource": false, "featured": true },
+    { "key": "ikan-kembung", "name": "Ikan kembung", "group": 5, "animalSource": true, "aliases": ["ikan"], "featured": true },
+    { "key": "wortel", "name": "Wortel", "group": 7, "animalSource": false, "featured": true },
+    { "key": "telur-ayam", "name": "Telur", "group": 6, "animalSource": true, "aliases": ["telur ayam"], "featured": true },
+    { "key": "tempe", "name": "Tempe", "group": 3, "animalSource": false, "featured": true },
+    { "key": "tahu", "name": "Tahu", "group": 3, "animalSource": false, "featured": true },
+    { "key": "susu", "name": "Susu", "group": 4, "animalSource": true, "featured": true },
+    { "key": "pisang", "name": "Pisang", "group": 8, "animalSource": false, "featured": true },
+    { "key": "bayam", "name": "Bayam", "group": 7, "animalSource": false, "featured": true },
+    { "key": "hati-ayam", "name": "Hati ayam", "group": 5, "animalSource": true, "featured": true },
+    { "key": "kacang-hijau", "name": "Kacang hijau", "group": 3, "animalSource": false }
+  ]
+}

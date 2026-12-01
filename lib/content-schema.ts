@@ -1,0 +1,107 @@
+import { z } from "zod";
+import type { FoodGroupId } from "@/lib/domain/mdd";
+
+const slug = z.string().regex(/^[a-z0-9-]+$/);
+const source = z.string().trim().min(1, "Sumber wajib diisi.");
+const ageRange = z
+  .tuple([z.number().int().min(0), z.number().int().max(60)])
+  .refine(([min, max]) => min <= max, { message: "Rentang usia terbalik." });
+
+export const lessonSchema = z.object({
+  slug,
+  draft: z.boolean().default(false),
+  track: z.enum(["balita", "hamil"]),
+  order: z.number().int().positive(),
+  title: z.string().min(1),
+  ageMonths: ageRange.optional(),
+  trimesters: z.array(z.union([z.literal(1), z.literal(2), z.literal(3)])).optional(),
+  minutes: z.number().int().positive(),
+  cards: z
+    .array(
+      z.object({
+        title: z.string().min(1),
+        body: z.string().min(1),
+        table: z
+          .object({
+            columns: z.array(z.string()).min(2),
+            rows: z.array(
+              z.object({
+                ageMonths: ageRange,
+                cells: z.array(z.string()),
+                /** Kalimat setelah "Anak Anda X bulan: ". */
+                personal: z.string().min(1),
+              }),
+            ),
+          })
+          .refine((t) => t.rows.every((r) => r.cells.length === t.columns.length), {
+            message: "Jumlah sel harus sama dengan jumlah kolom.",
+          })
+          .optional(),
+        source,
+      }),
+    )
+    .length(4, "Satu materi = 4 kartu."),
+  quiz: z
+    .array(
+      z
+        .object({
+          q: z.string().min(1),
+          options: z.array(z.string().min(1)).min(2).max(4),
+          answer: z.number().int().min(0),
+          explanation: z.string().min(1),
+        })
+        .refine((q) => q.answer < q.options.length, { message: "Indeks jawaban di luar pilihan." }),
+    )
+    .length(3, "Satu materi = 3 soal."),
+});
+
+export const foodItemSchema = z.object({
+  key: slug,
+  name: z.string().min(1),
+  group: z
+    .number()
+    .int()
+    .min(1)
+    .max(8)
+    .transform((n) => n as FoodGroupId),
+  animalSource: z.boolean(),
+  aliases: z.array(z.string()).default([]),
+  /** Tampil langsung di layar Catat makan. */
+  featured: z.boolean().default(false),
+});
+
+export const foodFileSchema = z.object({
+  draft: z.boolean().default(false),
+  source,
+  items: z.array(foodItemSchema).min(1),
+});
+
+export const recipeSchema = z.object({
+  slug,
+  draft: z.boolean().default(false),
+  title: z.string().min(1),
+  ageMonths: ageRange,
+  minutes: z.number().int().positive(),
+  portions: z.number().int().positive(),
+  ingredients: z
+    .array(
+      z.object({
+        foodKey: slug,
+        // null = takaran menunggu tim resep.
+        grams: z.number().positive().nullable(),
+        tkpiCode: z.string().nullable(),
+      }),
+    )
+    .min(1),
+  steps: z.array(z.string().min(1)).min(1),
+  // DECISION O-07: null sampai data TKPI tersedia.
+  nutrition: z.object({ energyKcal: z.number().positive(), proteinG: z.number().nonnegative() }).nullable(),
+  source,
+});
+
+export const tipSchema = z.object({ draft: z.boolean().default(false), text: z.string().min(1), source });
+
+export type Lesson = z.infer<typeof lessonSchema>;
+export type FoodItem = z.infer<typeof foodItemSchema>;
+export type Recipe = z.infer<typeof recipeSchema>;
+export type Tip = z.infer<typeof tipSchema>;

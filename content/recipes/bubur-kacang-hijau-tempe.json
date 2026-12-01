@@ -1,0 +1,15 @@
+{
+  "slug": "bubur-kacang-hijau-tempe",
+  "draft": true,
+  "title": "Bubur kacang hijau tempe",
+  "ageMonths": [9, 11],
+  "minutes": 30,
+  "portions": 1,
+  "ingredients": [
+    { "foodKey": "kacang-hijau", "grams": null, "tkpiCode": null },
+    { "foodKey": "tempe", "grams": null, "tkpiCode": null }
+  ],
+  "steps": ["Langkah memasak menunggu tim resep."],
+  "nutrition": null,
+  "source": "Draf contoh dari Figma I-04; resep final dari tim (Ziana)"
+}
