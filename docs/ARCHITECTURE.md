@@ -42,12 +42,14 @@ app/
        resep/, resep/[slug]/, catat/
   (kader)/kader/layout.tsx             ← sidebar, guard role=kader|bidan|admin
        hari-ini/, anak/, anak/[childId]/, anak/[childId]/ukur/,
-       anak/[childId]/hasil/[measurementId]/, peringatan/, anc/, anc/[pregnancyId]/
+       anak/[childId]/hasil/[measurementId]/, anak/[childId]/praktik-makan/,
+       peringatan/, anc/, anc/[pregnancyId]/
   globals.css                          ← token GSM v2
+components/ibu/, components/kader/     ← komponen khusus satu peran
 components/ui/                         ← Button, Chip, StatusBadge, InputNumber, AlertCard,
                                          ProgressBar, BottomNav, SidebarNav, Card, EmptyState
 lib/
-  auth/   server.ts, client.ts, require-role.ts
+  auth/   server.ts, require-role.ts
   db/     client.ts, schema.ts, queries/*.ts
   domain/ age.ts, who-tables.ts, zscore.ts, classify.ts, mdd.ts, ews.ts, prenatal.ts, feeding-rules.ts
 config/clinical-rules.ts               ← SEMUA ambang + flag provisional + ID keputusan

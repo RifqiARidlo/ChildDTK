@@ -33,7 +33,17 @@ Dokumen hidup. Setiap keputusan klinis/produk yang memengaruhi kode tercatat di 
 | O-10 | Siapa saja akun kader/bidan demo, Posyandu mana | 1 Posyandu fiktif, 1 kader, 1 bidan, 1 admin | `scripts/seed.ts` | Pengguna | Untuk demo |
 | O-11 | Aturan rekomendasi intervensi kuesioner praktik makan (K-07) | Tabel minimal 5 aturan, `provisional: true` | `clinicalRules.feeding` | Ria | Rekomendasi harus berdasar SLR/pedoman |
 | O-12 | Batas waktu & tanggal demo | — | `docs/TASKS.md` | Pengguna | Menentukan apa yang masuk stretch |
+| O-13 | Apakah kader boleh melihat data kehamilan/ANC? PRD §3 membatasi ke bidan & admin, Figma menampilkan menu ANC di sidebar kader | Ikut PRD: kader tidak bisa; menu tampil nonaktif "khusus bidan" | `lib/auth/require-role.ts` (`ANC_ROLES`) | Tim + bidan | Privasi data kehamilan |
+| O-14 | Indikator pemicu early warning | PB/U–TB/U dan BB/PB–BB/TB; BB/U tidak memicu | `clinicalRules.ews.indicators` | Indyra + nakes | Menentukan jumlah peringatan |
+| O-15 | Warna kategori "Risiko BB lebih" (tidak disebut di `ARCHITECTURE.md` §7.4) | `info` | `clinicalRules.classification` | Adin | Konsistensi status |
+| O-16 | Batas trimester dan lama kehamilan | Trimester 2 mulai minggu 14, trimester 3 mulai minggu 28, 280 hari, `provisional: true` | `clinicalRules.pregnancy` | Ica + bidan | Materi & perkiraan lahir |
+| O-17 | Koreksi 0,7 cm untuk anak < 9 bulan yang diukur berdiri: WHO anthro mengabaikannya, `ARCHITECTURE.md` §7.3 menerapkannya | Ikut `ARCHITECTURE.md` §7.3 | `lib/domain/zscore.ts` | Adin | Bisa berbeda dari WHO Anthro pada kasus langka |
+| O-18 | Dependensi di luar `ARCHITECTURE.md` §2 yang sudah terpasang | `@supabase/supabase-js` (peer `@supabase/ssr`), `tsx` (seed), `@vitest/coverage-v8`, `eslint` + `eslint-config-next` | `package.json` | Pengguna | Aturan CLAUDE.md: dependensi baru perlu persetujuan |
+| O-19 | Warna teks merek di atas `bg-subtle`: kontras Figma 4,5:1 tidak tercapai | Memakai token `action-primary` yang lebih gelap untuk teks di atas `bg-subtle` | `components/ui/*` | Desainer | WCAG AA |
+| O-20 | Tampilan kartu untuk tabel kader di HP (catatan Figma K-01 "perlu desain lanjutan") | Tabel digulir mendatar | `app/(kader)/kader/*` | Desainer | Kenyamanan di HP |
 
 ## C. Usulan (belum disetujui, jangan dikoding)
 
 _Isi di sini bila agent/tim menemukan ide di luar PRD._
+
+- Ekspor laporan Posyandu (menu "Laporan" ada di Figma, isinya belum ada di PRD; ditampilkan "segera").
