@@ -16,8 +16,10 @@ export function ZBadge({ measurement, indicator }: { measurement: Measurement | 
   }
   const band = classify(indicator, z);
   return (
-    <StatusBadge status={band.status as StatusLevel}>
-      {band.label} · {formatZ(z)}
-    </StatusBadge>
+    <span className="whitespace-nowrap">
+      <StatusBadge status={band.status as StatusLevel}>
+        {band.label} · {formatZ(z)}
+      </StatusBadge>
+    </span>
   );
 }

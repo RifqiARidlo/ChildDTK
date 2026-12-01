@@ -5,8 +5,8 @@ export type ButtonVariant = "primary" | "secondary" | "ghost";
 
 const VARIANT: Record<ButtonVariant, string> = {
   primary: "bg-action-primary text-text-on-primary hover:bg-action-primary-hover",
-  secondary: "border-thick border-border-brand bg-bg-surface text-text-brand hover:bg-bg-subtle",
-  ghost: "text-text-brand hover:bg-bg-subtle",
+  secondary: "border-thick border-border-brand bg-bg-surface text-action-primary hover:bg-bg-subtle",
+  ghost: "text-action-primary hover:bg-bg-subtle",
 };
 
 export function buttonClass(variant: ButtonVariant = "primary", className = ""): string {

@@ -31,7 +31,7 @@ export function SidebarNav({ canSeeAnc }: { canSeeAnc: boolean }) {
             key={href}
             href={href}
             aria-current={active ? "page" : undefined}
-            className={`${base} ${active ? "bg-bg-subtle type-label text-text-brand" : "type-small text-text-primary hover:bg-bg-page"}`}
+            className={`${base} ${active ? "bg-bg-subtle type-label text-action-primary" : "type-small text-text-primary hover:bg-bg-page"}`}
           >
             <Icon aria-hidden className="size-5" />
             {label}

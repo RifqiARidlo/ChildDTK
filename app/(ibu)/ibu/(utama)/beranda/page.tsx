@@ -11,7 +11,7 @@ export default async function HomePage() {
   return (
     <>
       {profile.onboardingTrack === "hamil" ? <HamilHome profile={profile} /> : <BalitaHome profile={profile} />}
-      <div className="grid grid-cols-2 gap-2 px-4 pb-6">
+      <footer className="grid grid-cols-2 gap-2 px-4 pb-6">
         <ButtonLink variant="ghost" href="/ibu/onboarding">
           Tambah anak / ganti jalur
         </ButtonLink>
@@ -20,7 +20,7 @@ export default async function HomePage() {
             Keluar
           </Button>
         </form>
-      </div>
+      </footer>
     </>
   );
 }

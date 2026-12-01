@@ -64,7 +64,7 @@ export async function BalitaHome({ profile }: { profile: Profile }) {
 
         {lesson && (
           <Card tone="subtle" className="flex flex-col gap-2 p-4">
-            <p className="type-caption text-text-brand">LANJUTKAN BELAJAR</p>
+            <p className="type-caption text-action-primary">LANJUTKAN BELAJAR</p>
             <h2 className="type-title">
               Materi {lesson.order} · {lesson.title}
             </h2>

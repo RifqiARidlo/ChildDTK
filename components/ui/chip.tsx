@@ -7,7 +7,7 @@ export type ChipSize = "interactive" | "compact";
 
 const STATE: Record<ChipState, string> = {
   default: "border border-border-default bg-bg-surface text-text-primary",
-  selected: "border-thick border-border-brand bg-bg-subtle text-text-brand",
+  selected: "border-thick border-border-brand bg-bg-subtle text-action-primary",
   done: "bg-status-normal-bg text-status-normal-fg",
 };
 
@@ -86,7 +86,7 @@ export function ChipInput({
   return (
     <label className="inline-flex cursor-pointer">
       <input className="peer sr-only" {...props} />
-      <span className="inline-flex min-h-12 items-center rounded-full border border-border-default bg-bg-surface px-4 type-label text-text-primary peer-checked:border-border-brand peer-checked:bg-bg-subtle peer-checked:text-text-brand peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-border-brand peer-disabled:opacity-40">
+      <span className="inline-flex min-h-12 items-center rounded-full border border-border-default bg-bg-surface px-4 type-label text-text-primary peer-checked:border-border-brand peer-checked:bg-bg-subtle peer-checked:text-action-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-border-brand peer-disabled:opacity-40">
         {children}
       </span>
     </label>
