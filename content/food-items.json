@@ -1,6 +1,6 @@
 {
   "draft": true,
-  "source": "Draf contoh: bahan di Figma I-04/I-05, kelompok WHO/UNICEF MDD; pemetaan ≥100 bahan dari tim (Angle)",
+  "source": "Draf contoh: bahan di Figma I-04/I-05, kelompok WHO/UNICEF MDD; pemetaan ≥100 bahan dari tim konten",
   "items": [
     { "key": "asi", "name": "ASI", "group": 1, "animalSource": false, "featured": true },
     { "key": "nasi", "name": "Nasi", "group": 2, "animalSource": false, "featured": true },

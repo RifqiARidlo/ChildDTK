@@ -10,22 +10,22 @@
     {
       "title": "Hb diperiksa saat ANC",
       "body": "Hb adalah salah satu hasil yang dicatat bidan saat kontrol kehamilan. Tanyakan hasil Hb Anda.",
-      "source": "Draf contoh dari Figma K-05; isi final dari tim (Ica)"
+      "source": "Draf contoh dari Figma K-05; isi final dari tim konten"
     },
     {
       "title": "Hb di bawah 11 g/dL",
       "body": "Pada ibu hamil, Hb di bawah 11 g/dL dicatat sebagai anemia kehamilan. Bidan atau dokter yang menentukan langkah berikutnya.",
-      "source": "Ambang di config/clinical-rules.ts (Figma K-05); isi final dari tim (Ica)"
+      "source": "Ambang di config/clinical-rules.ts (Figma K-05); isi final dari tim konten"
     },
     {
       "title": "Tablet tambah darah",
       "body": "Minum tablet tambah darah sesuai anjuran bidan.",
-      "source": "Teks sementara O-09; isi final dari tim (Ica)"
+      "source": "Teks sementara O-09; isi final dari tim konten"
     },
     {
       "title": "Catat dan ingat",
       "body": "Pakai pengingat di Beranda untuk menandai tablet yang sudah diminum dan jadwal ANC berikutnya.",
-      "source": "Draf contoh dari Figma I-06; isi final dari tim (Ica)"
+      "source": "Draf contoh dari Figma I-06; isi final dari tim konten"
     }
   ],
   "quiz": [
