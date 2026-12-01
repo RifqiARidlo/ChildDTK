@@ -1,0 +1,95 @@
+# PRD — [Nama App] · Klaster 2 Ibu & Anak
+
+Versi 1.0 · Desember 2026 · Status: disetujui untuk MVP (keputusan terbuka di `DECISIONS.md`)
+
+## 1. Ringkasan
+
+Satu web app responsif dengan dua peran:
+
+| Peran | Perangkat utama | Masalah yang diselesaikan |
+|---|---|---|
+| **Ibu** (P1) | HP Android, lebar 360 px | Informasi gizi terlalu umum; ibu tidak tahu apa yang harus dimasak/diberikan hari ini sesuai usia anak; ibu hamil butuh edukasi 1000 HPK dan pengingat |
+| **Kader / Bidan** (P2) | Tablet landscape / laptop, ≥1024 px | Status gizi baru terdeteksi setelah anak melewati ambang; hitung z-score manual rawan salah; risiko prenatal tidak tercatat terstruktur |
+
+Target: MVP yang bisa didemokan end-to-end oleh orang di luar tim, memakai data fiktif, dalam ±3 minggu.
+
+## 2. Tujuan & ukuran keberhasilan MVP
+
+| Tujuan | Ukuran |
+|---|---|
+| Ibu bisa belajar dan mempraktikkan gizi seimbang | Alur materi → kuis → resep → catat makan berjalan tanpa bantuan; SUS ≥ 68 dari 5–10 penguji dewasa |
+| Kader mendapat status gizi yang benar | Engine z-score sama dengan WHO Anthro (selisih ≤ 0,01 SD) pada ≥ 30 kasus uji |
+| Peringatan dini bisa ditelusuri | Setiap peringatan menampilkan aturan pemicu + angka + saran tindakan |
+| Aman dan jujur | Skor prenatal & ambang sementara berlabel "belum tervalidasi"; tidak ada data nyata |
+
+## 3. Pengguna & peran
+
+| Peran | Cara dapat akun | Bisa melihat |
+|---|---|---|
+| `ibu` | Daftar sendiri (email + kata sandi) | Hanya data dirinya, anaknya, kehamilannya |
+| `kader` | Dibuat admin (seed/script) | Data anak di Posyandu-nya |
+| `bidan` | Dibuat admin | Data anak & kehamilan di Posyandu-nya + form ANC |
+| `admin` | Seed | Semua (untuk demo & manajemen akun) |
+
+## 4. Cakupan MVP
+
+### 4.1 P1 — Ibu
+
+| ID | Fitur | Figma | Kriteria selesai |
+|---|---|---|---|
+| I-07 | Daftar/masuk + onboarding: pilih jalur (ibu balita / ibu hamil), isi nama & tanggal lahir anak atau HPHT | belum ada frame — ikuti gaya I-01 | Setelah onboarding, beranda sesuai jalur; data tersimpan per akun |
+| I-01 | Beranda ibu balita: kartu lanjut belajar, skor keragaman hari ini + saran, Isi Piringku*, tips | `56:2` | Konten berubah sesuai usia anak; skor diambil dari catat makan hari ini; pemilih anak muncul bila >1 anak |
+| I-02 | Detail materi: 4 kartu, tabel per usia dengan baris usia anak di-highlight, sumber di setiap kartu | `56:138` | Minimal 8 materi jalur balita tersedia; setiap kartu punya sumber |
+| I-03 | Kuis 3 soal per materi + penjelasan per jawaban | `57:82` | Lulus bila ≥2/3 benar; boleh ulang tanpa batas; progres materi tersimpan |
+| I-09 | Hasil kuis + langkah berikutnya | belum ada frame | Menampilkan skor, status lulus, tombol ke resep / materi berikutnya |
+| I-04 | Daftar resep MP-ASI pangan lokal + filter usia, bahan, pencarian | `57:115` | ≥30 resep; filter bekerja kombinasi; urutan: pangan hewani dulu, lalu jumlah bahan cocok |
+| I-08 | Detail resep: bahan, langkah, porsi, energi & protein per porsi, sumber | belum ada frame | Nilai gizi dihitung dari TKPI atau ditampilkan "belum dihitung" (lihat O-07) |
+| I-05 | Catat makan + skor keragaman 8 kelompok | `58:136` | Pemetaan bahan → kelompok untuk ≥100 bahan; skor benar di 10 kasus uji; saran resep untuk kelompok kosong |
+| I-06 | Beranda ibu hamil: usia kehamilan dari HPHT, pengingat TTD & ANC in-app, materi per trimester | `58:272` | Usia kehamilan & trimester benar; pengingat bisa diatur dan ditandai selesai |
+
+*Isi Piringku untuk usia < 2 tahun menunggu keputusan O-05; sampai diputuskan, tampilkan hanya untuk jalur ibu hamil atau sembunyikan di balik flag.
+
+### 4.2 P2 — Kader / Bidan
+
+| ID | Fitur | Figma | Kriteria selesai |
+|---|---|---|---|
+| K-06 | Daftar anak + tambah anak (nama, jenis kelamin, tanggal lahir, nama ibu, Posyandu) | belum ada frame — ikuti gaya K-01 | Pencarian nama; validasi tanggal lahir (tidak di masa depan, usia 0–59 bln) |
+| K-01 | Hari ini: ringkasan, tabel antrean & hasil, filter | `59:2` | Status per anak tampil sebagai badge teks + SD; tombol Ukur untuk yang belum diukur |
+| K-02 | Input pengukuran: BB, PB/TB, posisi ukur, sumber data, riwayat | `59:170` | Usia dihitung dalam hari; validasi rentang → state error + instruksi ukur ulang |
+| K-03 | Hasil: PB/U–TB/U, BB/U, BB/PB–BB/TB + kategori + grafik pertumbuhan + kartu peringatan | `60:101` | Lolos uji WHO Anthro; grafik dari tabel LMS yang sama |
+| K-04 | Daftar peringatan dini + tandai ditindaklanjuti | `60:240` | Aturan MVP berjalan; urut Bahaya→Risiko→Waspada; tindak lanjut tersimpan (siapa, kapan, catatan) |
+| K-05 | Form ANC + skor risiko prenatal (rule-based) | `61:230` | Setiap faktor tampil dengan nilai, ambang, sumber; label "belum tervalidasi" selalu tampil |
+| K-07 | Kuesioner praktik makan & ketahanan pangan + rekomendasi intervensi | belum ada frame | Tabel aturan kondisi → tindakan; setiap rekomendasi punya alasan |
+
+### 4.3 Lintas peran
+
+- Layout per peran: ibu = bottom nav (Beranda · Belajar · Resep · Catat); kader/bidan = sidebar (Hari ini · Daftar anak · Peringatan · ANC · Laporan*).
+- State kosong, loading, dan error di setiap halaman data.
+- Disclaimer "edukasi umum, bukan diagnosis" di halaman ibu; "bukan keputusan klinis" di skor prenatal.
+
+*Laporan (K-08) = di luar MVP; menu tampil disabled dengan label "segera".
+
+## 5. Di luar cakupan (jangan dibangun)
+
+- Computer vision / pengukuran dari foto, model ML apa pun, prediksi berbasis data.
+- Chatbot AI (stretch, hanya setelah semua MVP lulus dan diizinkan pengguna).
+- Integrasi SatuSehat / e-PPGBM, notifikasi push/WhatsApp/SMS.
+- Laporan Posyandu (K-08), tampilan HP untuk tabel kader.
+- Uji ke ibu hamil, bayi, atau balita; klaim efek terhadap status gizi.
+
+## 6. Stretch (hanya bila MVP lulus dan pengguna setuju)
+
+1. Ibu melihat hasil ukur anak dari kader (read-only).
+2. Endpoint penerima data alat ukur IoT + ekspor FHIR Observation.
+3. Chatbot tanya-jawab dari materi terkurasi (RAG) dengan penolakan di luar cakupan.
+4. PWA offline untuk materi.
+
+## 7. Persyaratan non-fungsional
+
+| Aspek | Syarat |
+|---|---|
+| Aksesibilitas | Kontras teks ≥ 4,5:1, border input ≥ 3:1, target sentuh ≥ 48 px, teks isi HP ≥ 16 px; navigasi keyboard di halaman kader |
+| Performa | Halaman ibu: LCP < 2,5 s di Lighthouse mobile (throttled); JS client seminimal mungkin |
+| Keamanan | DB hanya diakses server; RLS aktif di semua tabel (tolak akses anon); otorisasi per peran di setiap action |
+| Privasi | Data fiktif saja di MVP; tidak ada analytics pihak ketiga |
+| Kualitas | lint + typecheck + test lulus di setiap commit; unit test untuk semua `lib/domain/` |
