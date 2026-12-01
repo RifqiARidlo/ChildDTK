@@ -58,7 +58,7 @@ Urutan: I-07 → I-01 → I-02 → I-03 → I-09 → I-04 → I-08 → I-05 → 
 - [x] Audit kontras & target sentuh; navigasi keyboard halaman kader.
 - [x] Semua label `provisional` tampil di UI yang relevan.
 - [x] README: cara setup, env, seed, akun demo, daftar keputusan terbuka (link `DECISIONS.md`).
-- [ ] Deploy Vercel + Supabase; smoke test di URL produksi.
+- [x] Deploy Vercel + Supabase; smoke test di URL produksi.
 
 **Cek lulus:** demo end-to-end di URL produksi dengan akun seed, tanpa error console.
 

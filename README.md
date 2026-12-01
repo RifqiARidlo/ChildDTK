@@ -6,6 +6,8 @@ Prototipe satu aplikasi untuk dua peran: **ibu** (HP) dan **kader/bidan** (table
 > Semua data contoh fiktif. Jangan memasukkan data ibu/anak nyata. Aplikasi ini bukan alat diagnosis.
 > Banyak ambang klinis masih sementara; daftarnya ada di [docs/DECISIONS.md](docs/DECISIONS.md) bagian B.
 
+Produksi: <https://childdtk.vercel.app>
+
 ## Setup lokal
 
 Butuh Node.js 22 atau lebih baru dan satu proyek Supabase.
@@ -55,7 +57,10 @@ Pratinjau komponen: `/dev/komponen` (hanya mode development).
 
 1. Jalankan `npm run db:migrate` dan `npm run seed` dari komputer lokal.
 2. Di Vercel, import repo ini dan isi **tiga** variabel bertanda "Ya" di atas.
-3. Deploy, lalu masuk dengan akun demo.
+3. Deploy (`vercel deploy --prod`), lalu masuk dengan akun demo.
+
+`vercel.json` menempatkan fungsi di Singapura (`sin1`), dekat dengan database. Sambungan GitHub otomatis belum aktif:
+pasang Login Connection GitHub di akun Vercel, lalu jalankan `vercel git connect`.
 
 ## Menambah konten
 
