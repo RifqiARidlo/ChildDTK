@@ -1,0 +1,126 @@
+"use client";
+
+import { Check } from "lucide-react";
+import { useActionState, useState } from "react";
+import { saveFoodLog } from "@/app/(ibu)/ibu/actions";
+import { ButtonLink } from "@/components/ui/button";
+import { Card, Notice } from "@/components/ui/card";
+import { ChipButton } from "@/components/ui/chip";
+import { SegmentBar } from "@/components/ui/progress-bar";
+import { SubmitButton } from "@/components/ui/submit-button";
+import { clinicalRules } from "@/config/clinical-rules";
+import { computeMdd, FOOD_GROUPS, type FoodGroupId } from "@/lib/domain/mdd";
+import { EMPTY_STATE } from "@/lib/form-state";
+import { pickSuggestion } from "@/lib/suggest";
+
+type Food = { key: string; name: string; group: FoodGroupId; animalSource: boolean; featured: boolean };
+
+export function FoodLogForm({
+  childId,
+  initial,
+  foods,
+  recipeFoods,
+  scored,
+}: {
+  childId: string;
+  initial: string[];
+  foods: Food[];
+  recipeFoods: string[];
+  scored: boolean;
+}) {
+  const [state, action] = useActionState(saveFoodLog, EMPTY_STATE);
+  const [selected, setSelected] = useState<ReadonlySet<string>>(new Set(initial));
+  const [showAll, setShowAll] = useState(false);
+  const eaten = foods.filter((f) => selected.has(f.key));
+  const mdd = computeMdd(eaten);
+  const suggestion = pickSuggestion(mdd, foods, new Set(recipeFoods));
+  const visible = foods.filter((f) => showAll || f.featured || selected.has(f.key));
+  const groups = [...FOOD_GROUPS].sort(
+    (a, b) => Number(mdd.emptyGroups.includes(a.id)) - Number(mdd.emptyGroups.includes(b.id)),
+  );
+
+  const toggle = (key: string) => {
+    const next = new Set(selected);
+    if (!next.delete(key)) next.add(key);
+    setSelected(next);
+  };
+
+  return (
+    <form action={action} className="flex flex-col gap-4">
+      <input type="hidden" name="childId" value={childId} />
+      {[...selected].map((key) => (
+        <input key={key} type="hidden" name="keys" value={key} />
+      ))}
+      <p className="type-body text-text-secondary">
+        Ketuk semua yang dimakan si kecil hari ini. Satu bahan cukup sekali.
+      </p>
+      <div className="flex flex-wrap gap-2">
+        {visible.map((f) => (
+          <ChipButton
+            key={f.key}
+            state={selected.has(f.key) ? "selected" : "default"}
+            aria-pressed={selected.has(f.key)}
+            onClick={() => toggle(f.key)}
+          >
+            {f.name}
+          </ChipButton>
+        ))}
+        {!showAll && foods.length > visible.length && (
+          <ChipButton onClick={() => setShowAll(true)}>+ Lainnya</ChipButton>
+        )}
+      </div>
+      {scored ? (
+        <Card className="flex flex-col gap-3 p-4">
+          <p className="flex items-center gap-3" aria-live="polite">
+            <span className="type-display text-text-brand">{mdd.score}/8</span>
+            <span className="type-small text-text-secondary">
+              kelompok pangan tercapai
+              <br />
+              target minimal {clinicalRules.mdd.minGroups}
+            </span>
+          </p>
+          <SegmentBar total={FOOD_GROUPS.length} filled={mdd.score} />
+          <ul className="flex flex-col gap-2">
+            {groups.map((g) => {
+              const items = eaten.filter((f) => f.group === g.id).map((f) => f.name);
+              const present = items.length > 0;
+              return (
+                <li key={g.id} className="flex items-center gap-2.5">
+                  <span
+                    aria-hidden
+                    className={`inline-flex size-6 shrink-0 items-center justify-center rounded-full border ${present ? "border-status-normal-fg bg-status-normal-bg text-status-normal-fg" : "border-border-strong"}`}
+                  >
+                    {present && <Check className="size-3.5" />}
+                  </span>
+                  <span className={`flex-1 ${present ? "type-label" : "type-small text-text-secondary"}`}>{g.label}</span>
+                  <span className="text-right type-small text-text-secondary">
+                    {present ? items.join(", ") : <span aria-label="belum ada">—</span>}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          {mdd.achieved ? (
+            <p className="rounded-md bg-status-normal-bg p-3 type-body-strong">Target hari ini tercapai.</p>
+          ) : (
+            <div className="rounded-md bg-bg-warm p-3">
+              <p className="type-body-strong">Tambah {mdd.remaining} kelompok lagi untuk mencapai target.</p>
+              {suggestion && <p className="type-body">Coba {suggestion.food.name.toLowerCase()} untuk makan berikutnya.</p>}
+            </div>
+          )}
+          {!mdd.achieved && suggestion?.hasRecipe && (
+            <ButtonLink variant="secondary" href={`/ibu/resep?bahan=${suggestion.food.key}`}>
+              Lihat resep dengan {suggestion.food.name.toLowerCase()}
+            </ButtonLink>
+          )}
+          <p className="type-caption text-text-secondary">Sumber: {clinicalRules.mdd.source}</p>
+        </Card>
+      ) : (
+        <Notice tone="info">Skor keragaman pangan dihitung untuk anak usia 6–23 bulan.</Notice>
+      )}
+      {state.error && <Notice tone="error">{state.error}</Notice>}
+      {state.success && <Notice tone="success">{state.success}</Notice>}
+      <SubmitButton>Simpan catatan hari ini</SubmitButton>
+    </form>
+  );
+}

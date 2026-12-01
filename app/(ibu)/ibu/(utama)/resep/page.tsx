@@ -1,0 +1,156 @@
+import { Search } from "lucide-react";
+import Link from "next/link";
+import { Disclaimer, TitleBar } from "@/components/ibu/app-bar";
+import { Chip, ChipLink } from "@/components/ui/chip";
+import { EmptyState } from "@/components/ui/empty-state";
+import { requireMother } from "@/lib/auth/require-role";
+import { foodItems, getFood, recipeHasAnimal, recipes } from "@/lib/content";
+import { today } from "@/lib/date";
+import { selectedChild } from "@/lib/db/queries/ibu";
+import { ageMonths, daysBetween } from "@/lib/domain/age";
+import { formatNumber } from "@/lib/domain/format";
+import { filterRecipes } from "@/lib/recommend";
+
+export const metadata = { title: "Resep MP-ASI" };
+
+const AGES = [
+  { key: "6-8", label: "6–8 bln", range: [6, 8] },
+  { key: "9-11", label: "9–11 bln", range: [9, 11] },
+  { key: "12-23", label: "12–23 bln", range: [12, 23] },
+] as const;
+const FEATURED_COUNT = 4;
+
+type Query = { usia?: string | string[]; bahan?: string | string[]; q?: string | string[] };
+const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
+
+export default async function RecipesPage({ searchParams }: { searchParams: Promise<Query> }) {
+  const profile = await requireMother();
+  const query = await searchParams;
+  const { child } = await selectedChild(profile.id);
+  const months = child ? ageMonths(daysBetween(child.birthDate, today())) : null;
+  const search = (first(query.q) ?? "").slice(0, 100);
+  const foods = [query.bahan ?? []].flat().filter((key) => getFood(key));
+  const fromProfile = AGES.find((a) => months !== null && months >= a.range[0] && months <= a.range[1]);
+  const usia = first(query.usia);
+  // Tanpa pilihan: pakai usia anak dari profil. "semua" mematikan filter usia.
+  const age = usia === undefined ? fromProfile : AGES.find((a) => a.key === usia);
+  const list = filterRecipes({ ageRange: age?.range ?? null, foods, search });
+
+  const href = (next: { usia?: string; bahan?: string[] }) => {
+    const params = new URLSearchParams();
+    params.set("usia", next.usia ?? age?.key ?? "semua");
+    for (const key of next.bahan ?? foods) params.append("bahan", key);
+    if (search) params.set("q", search);
+    return `/ibu/resep?${params}`;
+  };
+  const toggle = (key: string) => (foods.includes(key) ? foods.filter((f) => f !== key) : [...foods, key]);
+
+  const used = new Set(recipes().flatMap((r) => r.ingredients.map((i) => i.foodKey)));
+  const options = foodItems().filter((f) => used.has(f.key));
+  const shown = options.filter((f, i) => i < FEATURED_COUNT || foods.includes(f.key));
+  const rest = options.filter((f) => !shown.includes(f));
+
+  return (
+    <>
+      <TitleBar title="Resep MP-ASI" />
+      <main className="flex flex-col gap-4 px-4 py-4">
+        <form role="search" className="flex min-h-12 items-center gap-2 rounded-sm border border-border-strong bg-bg-surface px-4">
+          <Search aria-hidden className="size-5 text-text-secondary" />
+          <label htmlFor="q" className="sr-only">
+            Cari bahan atau resep
+          </label>
+          <input
+            id="q"
+            name="q"
+            type="search"
+            defaultValue={search}
+            placeholder="Cari bahan: telur, tempe, bayam…"
+            className="min-h-12 w-full min-w-0 flex-1 bg-transparent type-body placeholder:text-text-secondary"
+          />
+          <input type="hidden" name="usia" value={age?.key ?? "semua"} />
+          {foods.map((key) => (
+            <input key={key} type="hidden" name="bahan" value={key} />
+          ))}
+        </form>
+        <section className="flex flex-col gap-2">
+          <h2 className="type-label">Usia anak</h2>
+          <div className="flex flex-wrap gap-2">
+            {AGES.map((a) => (
+              <ChipLink key={a.key} selected={a === age} href={href({ usia: a === age ? "semua" : a.key })}>
+                {a.label}
+              </ChipLink>
+            ))}
+          </div>
+        </section>
+        <section className="flex flex-col gap-2">
+          <h2 className="type-label">Bahan yang ada di rumah</h2>
+          <div className="flex flex-wrap gap-2">
+            {shown.map((f) => (
+              <ChipLink key={f.key} selected={foods.includes(f.key)} href={href({ bahan: toggle(f.key) })}>
+                {f.name}
+              </ChipLink>
+            ))}
+          </div>
+          {rest.length > 0 && (
+            <details>
+              <summary className="inline-flex min-h-12 items-center rounded-full border border-border-default bg-bg-surface px-4 type-label">
+                + Bahan lain
+              </summary>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {rest.map((f) => (
+                  <ChipLink key={f.key} href={href({ bahan: toggle(f.key) })}>
+                    {f.name}
+                  </ChipLink>
+                ))}
+              </div>
+            </details>
+          )}
+        </section>
+        <p role="status" className="type-small text-text-secondary">
+          {list.length} resep cocok · pangan hewani ditampilkan lebih dulu
+        </p>
+        {list.length === 0 && (
+          <EmptyState
+            title="Belum ada resep yang cocok"
+            body="Kurangi pilihan bahan atau ganti usia."
+            action={
+              <Link href="/ibu/resep?usia=semua" className="inline-flex min-h-12 items-center type-body-strong text-text-brand">
+                Tampilkan semua resep
+              </Link>
+            }
+          />
+        )}
+        {list.map((r) => (
+          <Link
+            key={r.slug}
+            href={`/ibu/resep/${r.slug}`}
+            className="flex gap-3 rounded-lg border border-border-default bg-bg-surface p-3"
+          >
+            <span
+              aria-hidden
+              className="inline-flex size-22 shrink-0 items-center justify-center rounded-md bg-bg-warm type-caption text-text-secondary"
+            >
+              Foto
+            </span>
+            <span className="flex flex-1 flex-col items-start gap-1">
+              <span className="type-body-strong">{r.title}</span>
+              <span className="type-small text-text-secondary">
+                {r.ageMonths[0]}–{r.ageMonths[1]} bln · {r.minutes} menit
+              </span>
+              <span className="type-caption text-text-brand">
+                {r.nutrition
+                  ? `${formatNumber(r.nutrition.energyKcal, 0)} kkal · ${formatNumber(r.nutrition.proteinG)} g protein (TKPI)`
+                  : "Energi & protein: belum dihitung"}
+              </span>
+              <span className="flex flex-wrap gap-1.5">
+                {recipeHasAnimal(r) ? <Chip state="done">Hewani</Chip> : <Chip>Nabati</Chip>}
+                {r.draft && <Chip>Draf</Chip>}
+              </span>
+            </span>
+          </Link>
+        ))}
+        <Disclaimer />
+      </main>
+    </>
+  );
+}
