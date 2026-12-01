@@ -1,0 +1,37 @@
+import type { ReactNode } from "react";
+import { signOut } from "@/app/(auth)/actions";
+import { Button } from "@/components/ui/button";
+import { SidebarNav } from "@/components/ui/sidebar-nav";
+import { APP_NAME } from "@/config/app";
+import { requireRole, STAFF_ROLES } from "@/lib/auth/require-role";
+import { getPosyandu } from "@/lib/db/queries/kader";
+
+const ROLE_LABEL = { ibu: "Ibu", kader: "Kader", bidan: "Bidan", admin: "Admin" } as const;
+
+export default async function KaderLayout({ children }: { children: ReactNode }) {
+  const profile = await requireRole(STAFF_ROLES);
+  const posyandu = await getPosyandu(profile);
+  return (
+    <div className="min-h-dvh lg:flex">
+      <aside className="flex shrink-0 flex-col gap-2 border-border-default bg-bg-surface px-3 py-5 max-lg:border-b lg:min-h-dvh lg:w-sidebar lg:border-r">
+        <div className="flex items-center gap-2.5 px-2">
+          <span aria-hidden className="size-8 rounded-sm bg-action-primary" />
+          <span className="type-body-strong">{APP_NAME} · Kader</span>
+        </div>
+        <div className="rounded-md bg-bg-page p-3">
+          <p className="type-label">{posyandu?.name ?? "Semua Posyandu"}</p>
+          <p className="type-small text-text-secondary">
+            {ROLE_LABEL[profile.role]}: {profile.fullName}
+          </p>
+        </div>
+        <SidebarNav canSeeAnc={profile.role !== "kader"} />
+        <form action={signOut} className="lg:mt-auto">
+          <Button type="submit" variant="ghost" className="w-full">
+            Keluar
+          </Button>
+        </form>
+      </aside>
+      <main className="flex min-w-0 flex-1 flex-col gap-6 px-4 py-7 md:px-8">{children}</main>
+    </div>
+  );
+}

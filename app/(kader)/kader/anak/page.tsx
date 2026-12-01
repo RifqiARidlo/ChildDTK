@@ -1,0 +1,74 @@
+import { PageHeader } from "@/components/kader/page-header";
+import { Button, ButtonLink } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/empty-state";
+import { TextField } from "@/components/ui/field";
+import { requireRole, STAFF_ROLES } from "@/lib/auth/require-role";
+import { formatDate, today } from "@/lib/date";
+import { listChildren } from "@/lib/db/queries/kader";
+import { ageMonths, daysBetween } from "@/lib/domain/age";
+
+export const metadata = { title: "Daftar anak" };
+
+export default async function ChildrenPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+  const profile = await requireRole(STAFF_ROLES);
+  const { q } = await searchParams;
+  const search = (typeof q === "string" ? q : "").trim().slice(0, 100);
+  const rows = await listChildren(profile, search);
+  const date = today();
+  return (
+    <>
+      <PageHeader
+        title="Daftar anak"
+        subtitle={`${rows.length} anak · data contoh (fiktif)`}
+        action={<ButtonLink href="/kader/anak/tambah">+ Tambah anak</ButtonLink>}
+      />
+      <form role="search" className="flex flex-wrap items-end gap-3">
+        <div className="min-w-60 flex-1">
+          <TextField label="Cari nama anak" name="q" type="search" defaultValue={search} />
+        </div>
+        <Button type="submit" variant="secondary">
+          Cari
+        </Button>
+      </form>
+      {rows.length === 0 ? (
+        <EmptyState
+          title={search ? "Nama tidak ditemukan" : "Belum ada anak terdaftar"}
+          body={search ? "Coba ejaan lain." : "Tambahkan anak untuk mulai mengukur."}
+        />
+      ) : (
+        <Card className="overflow-x-auto">
+          <table className="w-full min-w-2xl border-collapse text-left">
+            <thead className="bg-bg-page type-label text-text-secondary">
+              <tr className="border-b border-border-default">
+                {["Nama anak", "Jenis kelamin", "Tanggal lahir", "Usia", "Nama ibu", "Aksi"].map((h) => (
+                  <th key={h} scope="col" className="px-4 py-2.5 font-semibold">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((child) => (
+                <tr key={child.id} className="border-b border-border-default last:border-b-0">
+                  <th scope="row" className="px-4 py-2.5 type-body-strong">
+                    {child.name}
+                  </th>
+                  <td className="px-4 py-2.5 type-small">{child.sex === "L" ? "Laki-laki" : "Perempuan"}</td>
+                  <td className="px-4 py-2.5 type-small">{formatDate(child.birthDate)}</td>
+                  <td className="px-4 py-2.5 type-small">{ageMonths(daysBetween(child.birthDate, date))} bln</td>
+                  <td className="px-4 py-2.5 type-small">{child.motherName}</td>
+                  <td className="px-4 py-2.5">
+                    <ButtonLink variant="ghost" href={`/kader/anak/${child.id}`}>
+                      Buka<span className="sr-only"> {child.name}</span>
+                    </ButtonLink>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Card>
+      )}
+    </>
+  );
+}
