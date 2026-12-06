@@ -1,0 +1,93 @@
+[
+  {
+    "title": "Permenkes No. 41 Tahun 2014 tentang Pedoman Gizi Seimbang",
+    "publisher": "Kementerian Kesehatan RI",
+    "year": 2014,
+    "usedFor": "Materi gizi seimbang, Isi Piringku, MP-ASI, 10 resep MP-ASI lokal",
+    "url": "https://peraturan.go.id/files/bn1110-2014.pdf"
+  },
+  {
+    "title": "Permenkes No. 2 Tahun 2020 tentang Standar Antropometri Anak",
+    "publisher": "Kementerian Kesehatan RI",
+    "year": 2020,
+    "usedFor": "Kategori status gizi, tanda tren pertumbuhan (peringatan dini)",
+    "url": "https://peraturan.go.id/files/bn7-2020.pdf"
+  },
+  {
+    "title": "WHO Child Growth Standards (tabel LMS z-score)",
+    "publisher": "World Health Organization",
+    "year": 2006,
+    "usedFor": "Perhitungan z-score PB/U–TB/U, BB/U, BB/PB–BB/TB",
+    "url": null
+  },
+  {
+    "title": "Pedoman Pelayanan Antenatal Terpadu",
+    "publisher": "Kementerian Kesehatan RI",
+    "year": 2020,
+    "usedFor": "Faktor risiko prenatal (usia, jarak kehamilan, Hb, LILA) dan batas trimester",
+    "url": "https://repository.kemkes.go.id/book/147"
+  },
+  {
+    "title": "Permenkes No. 21 Tahun 2021 tentang pelayanan kesehatan masa hamil, persalinan, dan sesudah melahirkan",
+    "publisher": "Kementerian Kesehatan RI",
+    "year": 2021,
+    "usedFor": "Tablet tambah darah dan pemeriksaan kehamilan",
+    "url": null
+  },
+  {
+    "title": "Permenkes No. 28 Tahun 2019 tentang Angka Kecukupan Gizi",
+    "publisher": "Kementerian Kesehatan RI",
+    "year": 2019,
+    "usedFor": "Kebutuhan gizi ibu hamil",
+    "url": null
+  },
+  {
+    "title": "Buku Kesehatan Ibu dan Anak (Buku KIA)",
+    "publisher": "Kementerian Kesehatan RI",
+    "year": 2021,
+    "usedFor": "Kenaikan berat badan minimal (KBM) dan materi ibu hamil",
+    "url": null
+  },
+  {
+    "title": "Tabel Komposisi Pangan Indonesia (TKPI) 2017",
+    "publisher": "Kementerian Kesehatan RI",
+    "year": 2018,
+    "usedFor": "Kode bahan pangan dan nilai gizi bahan",
+    "url": "https://repository.kemkes.go.id/book/777"
+  },
+  {
+    "title": "Buku Resep Makanan Lokal Bayi, Balita dan Ibu Hamil",
+    "publisher": "Kementerian Kesehatan RI",
+    "year": 2023,
+    "usedFor": "15 resep MP-ASI",
+    "url": "https://repository.kemkes.go.id/book/849"
+  },
+  {
+    "title": "Buku Resep Makanan Lokal Balita dan Ibu Hamil",
+    "publisher": "Kementerian Kesehatan RI",
+    "year": 2022,
+    "usedFor": "5 resep MP-ASI",
+    "url": null
+  },
+  {
+    "title": "Pemberian MPASI Harus Penuhi 4 Syarat Ini (rilis berita)",
+    "publisher": "Kementerian Kesehatan RI",
+    "year": 2024,
+    "usedFor": "Materi MP-ASI per usia dan makan responsif",
+    "url": "https://kemkes.go.id/id/pemberian-mpasi-harus-penuhi-4-syarat-ini"
+  },
+  {
+    "title": "Indicators for assessing infant and young child feeding practices",
+    "publisher": "WHO & UNICEF",
+    "year": 2021,
+    "usedFor": "Skor keragaman pangan (MDD) dan aturan praktik makan",
+    "url": "https://data.unicef.org/wp-content/uploads/2021/04/Indicators-for-assessing-infant-and-young-child-feeding-practices.pdf"
+  },
+  {
+    "title": "Guiding principles for complementary feeding of the breastfed child",
+    "publisher": "PAHO/WHO",
+    "year": 2003,
+    "usedFor": "Makan responsif",
+    "url": null
+  }
+]

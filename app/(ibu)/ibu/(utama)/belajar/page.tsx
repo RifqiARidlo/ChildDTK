@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Disclaimer, TitleBar } from "@/components/ibu/app-bar";
 import { byStage } from "@/components/ibu/learning-path";
 import { LessonLink } from "@/components/ibu/lesson-link";
@@ -88,6 +89,9 @@ export default async function LessonsPage() {
             </div>
           </section>
         ))}
+        <Link href="/sumber" className="inline-flex min-h-12 items-center type-body-strong text-action-primary">
+          Semua sumber pedoman
+        </Link>
         <Disclaimer pregnant={profile.onboardingTrack === "hamil"} />
       </main>
     </>

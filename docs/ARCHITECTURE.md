@@ -38,6 +38,7 @@ Dependensi lain: tanya pengguna dulu.
 ```
 app/
   (auth)/masuk/page.tsx, daftar/page.tsx
+  (publik)/isi-piringku, sumber         ← halaman publik tanpa sesi dan tanpa DB (O-22, W10)
   (ibu)/ibu/layout.tsx                 ← guard role=ibu, bilah atas desktop; (utama)/layout.tsx = bilah bawah HP
        onboarding/, beranda/, belajar/, belajar/[slug]/, belajar/[slug]/kuis/,
        resep/, resep/[slug]/, catat/

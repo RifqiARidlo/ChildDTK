@@ -65,6 +65,8 @@ Target: MVP yang bisa didemokan end-to-end oleh orang di luar tim, memakai data 
 
 - Layout per peran: ibu = bottom nav di HP, bilah atas di desktop (Beranda · Belajar · Resep · Catat; D-011); kader/bidan = sidebar di desktop, bilah atas di HP (Hari ini · Daftar anak · Peringatan · ANC · Laporan*).
 - Admin: menu **Kelola akun** (`/kader/akun`) untuk membuat akun dan mengubah peran/Posyandu (O-10, 6 Des 2026). Kriteria: hanya admin yang bisa membuka; admin tidak bisa menurunkan perannya sendiri; kader/bidan wajib punya Posyandu.
+- Halaman publik tanpa login (usulan disetujui pengguna 6 Des 2026): `/isi-piringku` (tujuan QR kartu P3, O-22) dan `/sumber` (daftar dokumen sumber, W10). Kriteria: tidak membaca database atau sesi; setiap kartu tetap menyebut sumber.
+- Isi Piringku interaktif (W2): ketuk bagian piring untuk membuka materi terkait dan 2 resep MP-ASI 12–24 bln yang memuat kelompok pangan itu. Jalur hamil hanya mendapat tautan materi.
 - State kosong, loading, dan error di setiap halaman data.
 - Disclaimer "edukasi umum, bukan diagnosis" di halaman ibu; "bukan keputusan klinis" di skor prenatal.
 

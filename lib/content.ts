@@ -5,10 +5,12 @@ import {
   foodFileSchema,
   lessonSchema,
   recipeSchema,
+  sourceDocSchema,
   tipSchema,
   type FoodItem,
   type Lesson,
   type Recipe,
+  type SourceDoc,
   type Tip,
 } from "./content-schema";
 
@@ -36,6 +38,7 @@ export const lessons = once((): Lesson[] => readDir("lessons", lessonSchema).sor
 export const recipes = once((): Recipe[] => readDir("recipes", recipeSchema));
 export const foodItems = once((): FoodItem[] => read("food-items.json", foodFileSchema).items);
 export const tips = once((): Tip[] => read("tips.json", tipSchema.array().min(1)));
+export const sourceDocs = once((): SourceDoc[] => read("sources.json", sourceDocSchema.array().min(1)));
 
 export const getLesson = (slug: string) => lessons().find((l) => l.slug === slug);
 export const getRecipe = (slug: string) => recipes().find((r) => r.slug === slug);

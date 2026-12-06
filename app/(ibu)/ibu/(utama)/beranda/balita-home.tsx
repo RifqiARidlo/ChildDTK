@@ -1,6 +1,7 @@
 import { BrandBar, Disclaimer, DraftNote } from "@/components/ibu/app-bar";
 import { ChildPicker } from "@/components/ibu/child-picker";
 import { IsiPiringku } from "@/components/ibu/isi-piringku";
+import { plateLinks } from "@/lib/isi-piringku";
 import { LearningPathPills } from "@/components/ibu/learning-path";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -179,7 +180,7 @@ export async function BalitaHome({ profile }: { profile: Profile }) {
             )}
           </Card>
 
-          {months >= features.isiPiringkuMinMonths && <IsiPiringku />}
+          {months >= features.isiPiringkuMinMonths && <IsiPiringku links={plateLinks({ withRecipes: true })} />}
         </div>
 
         {tip && (

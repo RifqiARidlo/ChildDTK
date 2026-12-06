@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { foodItems, getFood, lessons, recipeHasAnimal, recipes, tips } from "@/lib/content";
+import { foodItems, getFood, lessons, recipeHasAnimal, recipes, sourceDocs, tips } from "@/lib/content";
 import { lessonSchema, recipeSchema } from "@/lib/content-schema";
 
 const unique = (values: string[]) => expect(new Set(values).size).toBe(values.length);
@@ -62,5 +62,13 @@ describe("skema menolak konten cacat", () => {
     const broken = structuredClone(lessons().find((l) => l.cards.some((c) => c.table))!);
     broken.cards.find((c) => c.table)!.table!.rows[0]!.cells.pop();
     expect(lessonSchema.safeParse(broken).success).toBe(false);
+  });
+});
+
+describe("sumber pedoman", () => {
+  it("setiap dokumen valid dan judulnya unik", () => {
+    const docs = sourceDocs();
+    expect(docs.length).toBeGreaterThanOrEqual(10);
+    expect(new Set(docs.map((d) => d.title)).size).toBe(docs.length);
   });
 });

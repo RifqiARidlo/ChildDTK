@@ -128,6 +128,15 @@ export const recipeSchema = z.object({
   source,
 });
 
+/** Daftar dokumen sumber untuk halaman Sumber pedoman. `url` null bila belum ada salinan resmi yang bisa ditautkan. */
+export const sourceDocSchema = z.object({
+  title: z.string().min(1),
+  publisher: z.string().min(1),
+  year: z.number().int().min(1990).max(2100),
+  usedFor: z.string().min(1),
+  url: z.url().nullable(),
+});
+
 export const tipSchema = z.object({ draft: z.boolean().default(false), text: z.string().min(1), source });
 
 export type Lesson = z.infer<typeof lessonSchema>;
@@ -136,3 +145,4 @@ export type Stage = Lesson["stage"];
 export type FoodItem = z.infer<typeof foodItemSchema>;
 export type Recipe = z.infer<typeof recipeSchema>;
 export type Tip = z.infer<typeof tipSchema>;
+export type SourceDoc = z.infer<typeof sourceDocSchema>;

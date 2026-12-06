@@ -1,5 +1,6 @@
 import { BrandBar, Disclaimer } from "@/components/ibu/app-bar";
 import { IsiPiringku } from "@/components/ibu/isi-piringku";
+import { plateLinks } from "@/lib/isi-piringku";
 import { LessonLink } from "@/components/ibu/lesson-link";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -113,7 +114,7 @@ export async function HamilHome({ profile }: { profile: Profile }) {
             })}
             <AncReminderForm minDate={date} />
           </Card>
-          <IsiPiringku />
+          <IsiPiringku links={plateLinks({ withRecipes: false })} />
         </div>
         <div className="lg:col-span-2">
           <Disclaimer pregnant />
