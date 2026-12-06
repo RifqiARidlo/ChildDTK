@@ -63,6 +63,15 @@ Target: MVP yang bisa didemokan end-to-end oleh orang di luar tim, memakai data 
 | K-07 | Kuesioner praktik makan & ketahanan pangan + rekomendasi intervensi (indikator IYCF 2021: MDD, MMF termasuk anak tidak menyusu, EFF, ZVF, SwB, UFC) | belum ada frame | Tabel aturan kondisi → tindakan; setiap rekomendasi punya alasan dan sumber; aturan tanpa sumber berlabel "belum tervalidasi" |
 | K-08 | Laporan Posyandu per bulan: jumlah anak, yang diukur, jumlah per kategori status gizi, peringatan terbuka, unduh CSV (disetujui pengguna 6 Des 2026) | menu "Laporan" di Figma, isi belum ada frame | Hanya data di wilayah petugas; kategori teks dari Permenkes 2/2020; CSV memuat z-score + kategori per anak dan terbaca Excel berbahasa Indonesia |
 
+### 4.4 P3 — Set fisik Isi Piringku (usulan Mia, disetujui pengguna 6 Des 2026)
+
+Benda fisik, bukan kode: puzzle piring, piring silikon, kartu panduan, dan QR. Peran aplikasi hanya sebagai tujuan QR.
+
+| ID | Fitur | Kriteria selesai |
+|---|---|---|
+| P3-01 | QR kartu panduan membuka `/isi-piringku` (O-22) | Halaman terbuka tanpa login, tanpa data pribadi, tanpa kuis tersimpan |
+| P3-02 | Protokol uji set fisik (O-23) | Diuji ke penguji dewasa saja (lihat §5); hasil SUS dicatat tim P3 |
+
 ### 4.3 Lintas peran
 
 - Layout per peran: ibu = bottom nav di HP, bilah atas di desktop (Beranda · Belajar · Resep · Catat; D-011); kader/bidan = sidebar di desktop, bilah atas di HP (Hari ini · Daftar anak · Peringatan · ANC · Laporan).
