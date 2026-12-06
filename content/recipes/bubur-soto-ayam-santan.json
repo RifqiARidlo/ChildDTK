@@ -1,0 +1,70 @@
+{
+  "slug": "bubur-soto-ayam-santan",
+  "draft": false,
+  "title": "Bubur soto ayam santan",
+  "ageMonths": [
+    6,
+    8
+  ],
+  "minutes": null,
+  "portions": 3,
+  "ingredients": [
+    {
+      "foodKey": "nasi",
+      "grams": 60,
+      "tkpiCode": "AP001",
+      "text": "60 gr (6 sdm) nasi putih"
+    },
+    {
+      "foodKey": "ayam",
+      "grams": 45,
+      "tkpiCode": "FR005",
+      "text": "45 gr (4,5 sdm) daging ayam cincang"
+    },
+    {
+      "foodKey": "tahu",
+      "grams": 30,
+      "tkpiCode": "CP061",
+      "text": "30 gr (1 buah kecil) tahu"
+    },
+    {
+      "foodKey": "labu-siam",
+      "grams": 30,
+      "tkpiCode": "DR123",
+      "text": "30 gr (3 sdm) labu siam"
+    },
+    {
+      "foodKey": "wortel",
+      "grams": 15,
+      "tkpiCode": "DR166",
+      "text": "15 gr (1,5 sdm) wortel"
+    },
+    {
+      "foodKey": "jeruk",
+      "grams": 100,
+      "tkpiCode": "ER039",
+      "text": "100 gr (3 buah kecil) jeruk, diambil sarinya"
+    }
+  ],
+  "extras": [
+    "1 lembar daun salam, 1 batang sereh, 1 lembar daun jeruk",
+    "5 gr (1 sdm) minyak goreng",
+    "30 ml (3 sdm) santan",
+    "300 ml air kaldu ayam",
+    "Bumbu halus: 1 siung bawang merah, 1 siung bawang putih, 1 cm kunyit, 1 cm jahe"
+  ],
+  "steps": [
+    "Tumis bumbu halus sampai harum, masukkan ayam cincang sampai berubah warna.",
+    "Masukkan air kaldu ayam, santan, salam, sereh dan daun jeruk, masak sampai mendidih.",
+    "Masukkan nasi, tahu, labu siam dan wortel yang sudah diiris kecil-kecil, masak sampai semua bahan matang dan empuk.",
+    "Haluskan sampai tekstur yang diinginkan. Sajikan selagi hangat."
+  ],
+  "nutrition": {
+    "energyKcal": 96,
+    "proteinG": 4.6,
+    "fatG": 4.1,
+    "per": "porsi",
+    "basis": "buku"
+  },
+  "source": "Kemenkes RI (2023), Buku Resep Makanan Lokal Bayi, Balita dan Ibu Hamil, hlm. 12"
+}

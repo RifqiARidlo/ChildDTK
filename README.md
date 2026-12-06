@@ -66,7 +66,8 @@ pasang Login Connection GitHub di akun Vercel, lalu jalankan `vercel git connect
 
 Konten ada di `content/` (materi, resep, bahan, tips) dan divalidasi `lib/content-schema.ts`. Setiap kartu dan resep
 wajib punya `source`. File bertanda `"draft": true` adalah contoh yang belum ditinjau. Jalankan `npm run test` setelah
-mengubah konten. Nilai gizi resep tetap `null` sampai data TKPI resmi tersedia (O-07).
+mengubah konten. Data gizi resmi ada di `data/tkpi/` (TKPI 2017); asal resep dan aturan pemetaan bahan dicatat di
+`content/recipes/SOURCES.md` dan `data/tkpi/SOURCES.md`.
 
 ## Keputusan terbuka
 

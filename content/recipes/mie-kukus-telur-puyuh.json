@@ -1,0 +1,63 @@
+{
+  "slug": "mie-kukus-telur-puyuh",
+  "draft": false,
+  "title": "Mie kukus telur puyuh",
+  "ageMonths": [
+    9,
+    11
+  ],
+  "minutes": null,
+  "portions": 3,
+  "ingredients": [
+    {
+      "foodKey": "mi",
+      "grams": 85,
+      "tkpiCode": "AP022",
+      "text": "85 gr (3 bungkus) mie instan batita atau mie keriting"
+    },
+    {
+      "foodKey": "telur-puyuh",
+      "grams": 60,
+      "tkpiCode": "HR011",
+      "text": "60 gr (6 butir) telur puyuh"
+    },
+    {
+      "foodKey": "wortel",
+      "grams": 50,
+      "tkpiCode": "DR166",
+      "text": "50 gr (5 sdm) wortel parut"
+    },
+    {
+      "foodKey": "keju",
+      "grams": 50,
+      "tkpiCode": "JP003",
+      "text": "50 gr (5 sdm) keju parut"
+    },
+    {
+      "foodKey": "pepaya",
+      "grams": 150,
+      "tkpiCode": "ER073",
+      "text": "150 gr (6 potong kecil) pepaya"
+    }
+  ],
+  "extras": [
+    "10 gr (1 batang) bawang daun, iris",
+    "Minyak untuk menggoreng",
+    "Bumbu mie instan batita secukupnya",
+    "300 ml air"
+  ],
+  "steps": [
+    "Didihkan air sebanyak 300 ml, masukkan mie instan balita atau mie keriting, masak sampai lunak dan matang.",
+    "Tambahkan wortel parut, bawang daun, keju parut, dan bumbu mie instan batita secukupnya, aduk sampai merata.",
+    "Masukkan 1 sdm adonan mie ke dalam wadah tahan panas yang sudah diolesi minyak, lalu masukkan telur puyuh yang sudah direbus. Ulangi sampai adonan habis.",
+    "Kukus selama 15 menit. Setelah matang boleh langsung dimakan atau digoreng sampai kuning keemasan. Hidangkan."
+  ],
+  "nutrition": {
+    "energyKcal": 135,
+    "proteinG": 5.1,
+    "fatG": 7.6,
+    "per": "porsi",
+    "basis": "buku"
+  },
+  "source": "Kemenkes RI (2023), Buku Resep Makanan Lokal Bayi, Balita dan Ibu Hamil, hlm. 21"
+}

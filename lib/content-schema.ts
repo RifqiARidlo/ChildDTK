@@ -80,6 +80,8 @@ export const foodItemSchema = z.object({
   aliases: z.array(z.string()).default([]),
   /** Tampil langsung di layar Catat makan. */
   featured: z.boolean().default(false),
+  /** Kode bahan di data/tkpi/tkpi-2017.csv; null bila TKPI 2017 tidak memuat bahan ini. */
+  tkpiCode: z.string().nullable().default(null),
 });
 
 export const foodFileSchema = z.object({
@@ -93,21 +95,36 @@ export const recipeSchema = z.object({
   draft: z.boolean().default(false),
   title: z.string().min(1),
   ageMonths: ageRange,
-  minutes: z.number().int().positive(),
-  portions: z.number().int().positive(),
+  // null = sumber tidak mencantumkan waktu memasak.
+  minutes: z.number().int().positive().nullable(),
+  // null = sumber tidak menyebut jumlah porsi; nilai gizi berlaku per resep.
+  portions: z.number().int().positive().nullable(),
   ingredients: z
     .array(
       z.object({
         foodKey: slug,
-        // null = takaran menunggu tim resep.
+        // null = sumber tidak mencantumkan gram.
         grams: z.number().positive().nullable(),
         tkpiCode: z.string().nullable(),
+        /** Takaran persis seperti tertulis di sumber. */
+        text: z.string().min(1).optional(),
       }),
     )
     .min(1),
+  /** Bahan di luar 8 kelompok pangan (minyak, kaldu, bumbu), ditulis seperti di sumber. */
+  extras: z.array(z.string().min(1)).default([]),
   steps: z.array(z.string().min(1)).min(1),
-  // DECISION O-07: null sampai data TKPI tersedia.
-  nutrition: z.object({ energyKcal: z.number().positive(), proteinG: z.number().nonnegative() }).nullable(),
+  // DECISION O-07: null bila belum ada angka bersumber.
+  nutrition: z
+    .object({
+      energyKcal: z.number().positive(),
+      proteinG: z.number().nonnegative(),
+      fatG: z.number().nonnegative().optional(),
+      per: z.enum(["porsi", "resep"]),
+      basis: z.enum(["buku", "tkpi"]),
+    })
+    .nullable(),
+  note: z.string().min(1).optional(),
   source,
 });
 

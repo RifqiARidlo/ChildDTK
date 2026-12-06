@@ -1,0 +1,74 @@
+{
+  "slug": "tim-ikan-menado",
+  "draft": false,
+  "title": "Tim ikan Menado",
+  "ageMonths": [
+    12,
+    23
+  ],
+  "minutes": null,
+  "portions": null,
+  "ingredients": [
+    {
+      "foodKey": "jagung-muda",
+      "grams": 60,
+      "tkpiCode": "AR015",
+      "text": "60 gr jagung muda pipil, tumbuk kasar"
+    },
+    {
+      "foodKey": "labu-kuning",
+      "grams": null,
+      "tkpiCode": "DR122",
+      "text": "60 labu kuning, potong dadu"
+    },
+    {
+      "foodKey": "ikan",
+      "grams": null,
+      "tkpiCode": null,
+      "text": "30 ikan segar, cincang"
+    },
+    {
+      "foodKey": "telur-ayam",
+      "grams": 10,
+      "tkpiCode": "HR002",
+      "text": "10 gr (1 sdm) telur ayam"
+    },
+    {
+      "foodKey": "kangkung",
+      "grams": 15,
+      "tkpiCode": "DR100",
+      "text": "15 gr daun kangkung, iris tipis"
+    },
+    {
+      "foodKey": "tomat",
+      "grams": 10,
+      "tkpiCode": "DR161",
+      "text": "10 gr tomat, buang kulit"
+    },
+    {
+      "foodKey": "pisang",
+      "grams": null,
+      "tkpiCode": "ER074",
+      "text": "50 pisang ambon, potong tipis"
+    }
+  ],
+  "extras": [
+    "5 gr (1 sdt) minyak kelapa",
+    "100 cc (1/3 gelas belimbing) kaldu ayam"
+  ],
+  "steps": [
+    "Letakkan jagung muda pipil, labu kuning, ikan segar, dan telur ayam pada mangkok tim.",
+    "Tambahkan air kaldu, tim hingga matang.",
+    "Masukkan pisang ambon, daun kangkung, tomat, dan minyak kelapa, tim hingga matang.",
+    "Angkat, siap dihidangkan."
+  ],
+  "nutrition": {
+    "energyKcal": 234.3,
+    "proteinG": 10.7,
+    "fatG": 8.5,
+    "per": "resep",
+    "basis": "buku"
+  },
+  "note": "Untuk memenuhi kebutuhan dalam sehari perlu ditambahkan 1-2 kali selingan.",
+  "source": "Kemenkes RI (2022), Buku Resep Makanan Lokal Balita dan Ibu Hamil, hlm. 10"
+}

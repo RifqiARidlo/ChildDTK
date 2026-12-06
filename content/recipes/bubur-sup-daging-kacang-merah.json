@@ -1,0 +1,71 @@
+{
+  "slug": "bubur-sup-daging-kacang-merah",
+  "draft": false,
+  "title": "Bubur sup daging kacang merah",
+  "ageMonths": [
+    6,
+    8
+  ],
+  "minutes": null,
+  "portions": 3,
+  "ingredients": [
+    {
+      "foodKey": "nasi",
+      "grams": 50,
+      "tkpiCode": "AP001",
+      "text": "50 gr (6 sdm) nasi"
+    },
+    {
+      "foodKey": "ayam",
+      "grams": 30,
+      "tkpiCode": "FR005",
+      "text": "30 gr (3 sdm) daging ayam cincang"
+    },
+    {
+      "foodKey": "telur-ayam",
+      "grams": 25,
+      "tkpiCode": "HR002",
+      "text": "25 gr (1/2 butir) telur ayam"
+    },
+    {
+      "foodKey": "buncis",
+      "grams": 10,
+      "tkpiCode": "DR013",
+      "text": "10 gr (1 sdm) buncis"
+    },
+    {
+      "foodKey": "wortel",
+      "grams": 10,
+      "tkpiCode": "DR166",
+      "text": "10 gr (1 sdm) wortel"
+    },
+    {
+      "foodKey": "kacang-merah",
+      "grams": 10,
+      "tkpiCode": "CR026",
+      "text": "10 gr (1 sdm) kacang merah"
+    },
+    {
+      "foodKey": "jeruk",
+      "grams": 100,
+      "tkpiCode": "ER039",
+      "text": "100 g (2 buah) jeruk, diambil sarinya"
+    }
+  ],
+  "extras": [
+    "10 gr (1 batang) bawang daun, 1 batang seledri",
+    "300 ml kaldu ayam",
+    "2,5 gr (1/2 sdt) minyak untuk menumis",
+    "Bumbu halus: 2 siung bawang merah, 2 siung bawang putih"
+  ],
+  "steps": [
+    "Didihkan air kaldu ayam, masukkan kacang merah dan masak sampai empuk.",
+    "Tumis bumbu halus sampai harum, masukkan daging ayam cincang, masak sampai berubah warna.",
+    "Masukkan tumisan daging ayam ke dalam air kaldu, masak sampai daging empuk.",
+    "Masukkan nasi, buncis, dan wortel.",
+    "Tambahkan kocokan telur, aduk merata dan masak sampai matang.",
+    "Haluskan bubur sampai tekstur yang diinginkan, lalu sajikan."
+  ],
+  "nutrition": null,
+  "source": "Kemenkes RI (2023), Buku Resep Makanan Lokal Bayi, Balita dan Ibu Hamil, hlm. 13"
+}

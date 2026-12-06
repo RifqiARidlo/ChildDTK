@@ -1,0 +1,68 @@
+{
+  "slug": "bubur-kanju-rumbi-ayam-udang",
+  "draft": false,
+  "title": "Bubur kanju rumbi ayam dan udang",
+  "ageMonths": [
+    6,
+    8
+  ],
+  "minutes": null,
+  "portions": 3,
+  "ingredients": [
+    {
+      "foodKey": "nasi",
+      "grams": 60,
+      "tkpiCode": "AP001",
+      "text": "60 gr (6 sdm) nasi putih"
+    },
+    {
+      "foodKey": "ayam",
+      "grams": 30,
+      "tkpiCode": "FR005",
+      "text": "30 gr (3 sdm) daging ayam bagian dada"
+    },
+    {
+      "foodKey": "udang",
+      "grams": 20,
+      "tkpiCode": "GR084",
+      "text": "20 gr udang segar"
+    },
+    {
+      "foodKey": "wortel",
+      "grams": 15,
+      "tkpiCode": "DR166",
+      "text": "15 gr wortel"
+    },
+    {
+      "foodKey": "jagung-muda",
+      "grams": 15,
+      "tkpiCode": "AR015",
+      "text": "15 gr jagung pipil"
+    },
+    {
+      "foodKey": "pepaya",
+      "grams": 50,
+      "tkpiCode": "ER073",
+      "text": "50 gr (6 potong kecil) pepaya"
+    }
+  ],
+  "extras": [
+    "15 ml santan",
+    "350 ml kaldu ayam",
+    "2 lembar daun pandan",
+    "Bumbu halus: 1 siung bawang merah, 1 siung bawang putih, 1/2 buah kapulaga, 1 gr ketumbar, 1 cm kayu manis, 1 buah cengkeh, 1/4 sdt merica, 1/4 sdt jintan campur adas, 1/4 buah pekak, seujung jari buah pala"
+  ],
+  "steps": [
+    "Cuci daging ayam hingga bersih, kemudian rebus sampai setengah matang. Setelah matang, potong dadu daging ayam. Cuci dan bersihkan udang, buang bagian kepala, lalu rebus dalam air bekas rebusan ayam hingga udang berubah warna. Buang kulitnya dan potong udang menjadi 2 atau 3 bagian. Sisihkan.",
+    "Tumis bumbu halus, masukkan daun pandan. Aduk-aduk, tambahkan air kaldu, lalu masak nasi hingga lembek dan menyerupai bubur.",
+    "Tambahkan potongan ayam, udang, wortel dan jagung, masak sambil sesekali diaduk. Jika kurang air, tambahkan lagi dan aduk rata. Matikan api, saring sesuai tekstur yang diinginkan. Sajikan."
+  ],
+  "nutrition": {
+    "energyKcal": 87,
+    "proteinG": 5.1,
+    "fatG": 2.9,
+    "per": "porsi",
+    "basis": "buku"
+  },
+  "source": "Kemenkes RI (2023), Buku Resep Makanan Lokal Bayi, Balita dan Ibu Hamil, hlm. 14"
+}

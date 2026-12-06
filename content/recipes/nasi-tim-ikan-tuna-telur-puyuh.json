@@ -1,0 +1,73 @@
+{
+  "slug": "nasi-tim-ikan-tuna-telur-puyuh",
+  "draft": false,
+  "title": "Nasi tim ikan tuna telur puyuh",
+  "ageMonths": [
+    9,
+    11
+  ],
+  "minutes": null,
+  "portions": 3,
+  "ingredients": [
+    {
+      "foodKey": "nasi",
+      "grams": 115,
+      "tkpiCode": "AP001",
+      "text": "115 gr (12 sdm) nasi putih"
+    },
+    {
+      "foodKey": "ikan-tuna",
+      "grams": 30,
+      "tkpiCode": null,
+      "text": "30 gr (1 potong kecil) ikan tuna segar, haluskan"
+    },
+    {
+      "foodKey": "telur-puyuh",
+      "grams": 30,
+      "tkpiCode": "HR011",
+      "text": "30 gr (3 butir) telur puyuh"
+    },
+    {
+      "foodKey": "wortel",
+      "grams": 15,
+      "tkpiCode": "DR166",
+      "text": "15 gr (1 potong besar) wortel"
+    },
+    {
+      "foodKey": "tomat",
+      "grams": 10,
+      "tkpiCode": "DR161",
+      "text": "10 gr (1 buah sedang) tomat"
+    },
+    {
+      "foodKey": "pepaya",
+      "grams": 50,
+      "tkpiCode": "ER073",
+      "text": "50 gr (1/2 potong) pepaya, haluskan"
+    },
+    {
+      "foodKey": "semangka",
+      "grams": 180,
+      "tkpiCode": "ER105",
+      "text": "180 gr (1 potong besar) semangka"
+    }
+  ],
+  "extras": [
+    "7,5 gr (1,5 sdt) minyak kelapa",
+    "75 cc (1/3 gelas belimbing) kaldu ayam"
+  ],
+  "steps": [
+    "Masukkan nasi, ikan tuna, telur puyuh, minyak kelapa ke dalam mangkok tim.",
+    "Tambahkan air kaldu.",
+    "Masukkan wortel dan tomat, tim hingga matang.",
+    "Angkat, sajikan dengan saus pepaya."
+  ],
+  "nutrition": {
+    "energyKcal": 120,
+    "proteinG": 4.6,
+    "fatG": 4.3,
+    "per": "porsi",
+    "basis": "buku"
+  },
+  "source": "Kemenkes RI (2023), Buku Resep Makanan Lokal Bayi, Balita dan Ibu Hamil, hlm. 19"
+}

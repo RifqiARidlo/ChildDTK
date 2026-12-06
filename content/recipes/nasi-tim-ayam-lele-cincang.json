@@ -1,0 +1,63 @@
+{
+  "slug": "nasi-tim-ayam-lele-cincang",
+  "draft": false,
+  "title": "Nasi tim ayam lele cincang",
+  "ageMonths": [
+    9,
+    11
+  ],
+  "minutes": null,
+  "portions": 3,
+  "ingredients": [
+    {
+      "foodKey": "nasi",
+      "grams": 100,
+      "tkpiCode": "AP001",
+      "text": "100 gr (10 sdm) nasi putih"
+    },
+    {
+      "foodKey": "ayam",
+      "grams": 30,
+      "tkpiCode": "FR005",
+      "text": "30 gr (3 sdm) daging ayam cincang"
+    },
+    {
+      "foodKey": "ikan-lele",
+      "grams": 10,
+      "tkpiCode": null,
+      "text": "10 gr (1 sdm) daging ikan lele"
+    },
+    {
+      "foodKey": "wortel",
+      "grams": 10,
+      "tkpiCode": "DR166",
+      "text": "10 gr (1 sdm) wortel"
+    },
+    {
+      "foodKey": "semangka",
+      "grams": 180,
+      "tkpiCode": "ER105",
+      "text": "180 gr (1 potong besar) semangka"
+    }
+  ],
+  "extras": [
+    "5 ml (1 sdt) minyak goreng",
+    "10 ml (1 sdm) santan kental",
+    "1,5 sdm bawang bombay (iris halus)",
+    "200 ml kaldu ayam"
+  ],
+  "steps": [
+    "Masukkan nasi, daging ayam cincang, ikan lele, bawang bombay, minyak dan santan ke dalam mangkok tim.",
+    "Tambahkan air kaldu.",
+    "Masukkan wortel, masak hingga lunak dan matang.",
+    "Angkat dan sajikan."
+  ],
+  "nutrition": {
+    "energyKcal": 125,
+    "proteinG": 4.5,
+    "fatG": 4.9,
+    "per": "porsi",
+    "basis": "buku"
+  },
+  "source": "Kemenkes RI (2023), Buku Resep Makanan Lokal Bayi, Balita dan Ibu Hamil, hlm. 20"
+}

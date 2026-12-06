@@ -1,0 +1,76 @@
+{
+  "slug": "tim-bubur-manado-daging-udang",
+  "draft": false,
+  "title": "Tim bubur Manado daging dan udang",
+  "ageMonths": [
+    9,
+    11
+  ],
+  "minutes": null,
+  "portions": 3,
+  "ingredients": [
+    {
+      "foodKey": "nasi",
+      "grams": 50,
+      "tkpiCode": "AP001",
+      "text": "50 gr (5 sdm) nasi putih"
+    },
+    {
+      "foodKey": "labu-kuning",
+      "grams": 40,
+      "tkpiCode": "DR122",
+      "text": "40 gr (4 sdm) labu kuning, potong dadu"
+    },
+    {
+      "foodKey": "daging-sapi",
+      "grams": 40,
+      "tkpiCode": "FR025",
+      "text": "40 gr (4 sdm) daging sapi cincang"
+    },
+    {
+      "foodKey": "udang",
+      "grams": 30,
+      "tkpiCode": "GR084",
+      "text": "30 gr (3 ekor) udang kupas"
+    },
+    {
+      "foodKey": "jagung-muda",
+      "grams": 20,
+      "tkpiCode": "AR015",
+      "text": "20 gr (2 sdm) jagung pipil"
+    },
+    {
+      "foodKey": "bayam",
+      "grams": 10,
+      "tkpiCode": "DR008",
+      "text": "10 gr (1 sdm) bayam"
+    },
+    {
+      "foodKey": "buah-naga",
+      "grams": 180,
+      "tkpiCode": "ER012",
+      "text": "180 gr (1 potong) buah naga"
+    }
+  ],
+  "extras": [
+    "5 ml (1 sdt) minyak goreng",
+    "Garam secukupnya",
+    "10 gr (1 batang) daun bawang, diiris",
+    "100 cc (1/3 gelas belimbing) kaldu daging",
+    "Bumbu halus: 1 siung bawang merah, 1 siung bawang putih"
+  ],
+  "steps": [
+    "Tumis bumbu halus sampai harum.",
+    "Masukkan daging sapi dan udang, tumis hingga berubah warna, lalu tambahkan air kaldu, masak sampai mendidih.",
+    "Masukkan nasi, labu kuning, jagung dan bayam.",
+    "Masukkan daun bawang yang sudah diiris, masak hingga menyusut. Tambahkan garam secukupnya dan koreksi rasa. Sajikan."
+  ],
+  "nutrition": {
+    "energyKcal": 119,
+    "proteinG": 6.4,
+    "fatG": 4.4,
+    "per": "porsi",
+    "basis": "buku"
+  },
+  "source": "Kemenkes RI (2023), Buku Resep Makanan Lokal Bayi, Balita dan Ibu Hamil, hlm. 23"
+}

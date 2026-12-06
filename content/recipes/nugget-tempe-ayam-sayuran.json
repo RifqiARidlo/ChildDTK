@@ -1,0 +1,72 @@
+{
+  "slug": "nugget-tempe-ayam-sayuran",
+  "draft": false,
+  "title": "Nugget tempe ayam sayuran",
+  "ageMonths": [
+    12,
+    23
+  ],
+  "minutes": null,
+  "portions": 3,
+  "ingredients": [
+    {
+      "foodKey": "tempe",
+      "grams": 200,
+      "tkpiCode": "CP077",
+      "text": "200 gr tempe, dipotong kotak kecil, kukus"
+    },
+    {
+      "foodKey": "ayam",
+      "grams": 100,
+      "tkpiCode": "FR005",
+      "text": "100 gr daging ayam cincang, haluskan"
+    },
+    {
+      "foodKey": "telur-ayam",
+      "grams": 100,
+      "tkpiCode": "HR002",
+      "text": "100 gr (2 butir) telur ayam, kocok"
+    },
+    {
+      "foodKey": "wortel",
+      "grams": 50,
+      "tkpiCode": "DR166",
+      "text": "50 gr (5 sdm) wortel"
+    },
+    {
+      "foodKey": "keju",
+      "grams": 50,
+      "tkpiCode": "JP003",
+      "text": "50 gr (5 sdm) keju parut"
+    },
+    {
+      "foodKey": "semangka",
+      "grams": 270,
+      "tkpiCode": "ER105",
+      "text": "270 gr buah semangka"
+    }
+  ],
+  "extras": [
+    "10 gr (1 batang) bawang daun, iris halus",
+    "10 gr (1 sdm) bawang goreng halus",
+    "10 gr (1 sdm) bawang putih halus",
+    "20 gr (2 sdm) tepung terigu",
+    "20 gr (2 sdm) tepung tapioka",
+    "Bahan pelapis: 30 gr (3 sdm) tepung terigu, 100 ml air atau secukupnya, 100 gr (10 sdm) tepung panir",
+    "Minyak untuk menggoreng secukupnya"
+  ],
+  "steps": [
+    "Campurkan tempe, daging ayam cincang, wortel, keju, bawang daun, tepung terigu, tapioka, telur, bawang goreng, dan bawang putih halus. Aduk sampai tercampur rata.",
+    "Olesi loyang dengan minyak, masukkan adonan nugget dan ratakan. Kukus selama 30 menit atau sampai matang. Setelah dingin, potong sesuai ukuran yang diinginkan.",
+    "Cairkan terigu dengan air sampai cukup kental. Celupkan nugget ke terigu basah, lalu gulirkan pada tepung panir.",
+    "Sebaiknya simpan dulu di kulkas selama 30 menit, atau langsung goreng di minyak panas. Sajikan selagi hangat. Bisa juga dijadikan lauk."
+  ],
+  "nutrition": {
+    "energyKcal": 191,
+    "proteinG": 10.5,
+    "fatG": 9.0,
+    "per": "porsi",
+    "basis": "buku"
+  },
+  "source": "Kemenkes RI (2023), Buku Resep Makanan Lokal Bayi, Balita dan Ibu Hamil, hlm. 31"
+}

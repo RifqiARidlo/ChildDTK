@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { foodItems } from "@/lib/content";
+import { foodItems, recipeHasAnimal } from "@/lib/content";
 import { computeMdd } from "@/lib/domain/mdd";
 import { AGE_BANDS, ageBandLabel, filterRecipes, lessonsFor, nextLesson, suggestFood } from "@/lib/recommend";
 
@@ -7,16 +7,23 @@ const slugs = (patch: Partial<Parameters<typeof filterRecipes>[0]>) =>
   filterRecipes({ ageRange: null, foods: [], search: "", ...patch }).map((r) => r.slug);
 
 describe("filter resep", () => {
-  it("pangan hewani tampil lebih dulu", () =>
-    expect(slugs({})).toEqual(["bubur-tim-telur-bayam", "bubur-kacang-hijau-tempe"]));
+  it("pangan hewani tampil lebih dulu", () => {
+    const list = filterRecipes({ ageRange: null, foods: [], search: "" });
+    const animal = list.map(recipeHasAnimal);
+    expect(animal.indexOf(false) === -1 || animal.lastIndexOf(true) < animal.indexOf(false)).toBe(true);
+  });
   it("usia", () => {
-    expect(slugs({ ageRange: [9, 11] })).toHaveLength(2);
-    expect(slugs({ ageRange: [12, 23] })).toEqual([]);
+    expect(slugs({ ageRange: [6, 8] })).toHaveLength(6);
+    expect(slugs({ ageRange: [9, 11] })).toHaveLength(6);
+    expect(slugs({ ageRange: [12, 23] })).toHaveLength(8);
   });
   it("bahan dan pencarian digabung", () => {
-    expect(slugs({ foods: ["tempe"] })).toEqual(["bubur-kacang-hijau-tempe"]);
-    expect(slugs({ search: "TELUR" })).toEqual(["bubur-tim-telur-bayam"]);
-    expect(slugs({ foods: ["tempe"], search: "telur" })).toEqual([]);
+    expect(slugs({ foods: ["tempe"] }).sort()).toEqual(
+      ["bubur-ikan-jagung", "nasi-ikan-kuah-kuning", "nugget-tempe-ayam-sayuran"].sort(),
+    );
+    expect(slugs({ search: "KANJU" })).toEqual(["bubur-kanju-rumbi-ayam-udang"]);
+    expect(slugs({ foods: ["tempe"], search: "nugget" })).toEqual(["nugget-tempe-ayam-sayuran"]);
+    expect(slugs({ foods: ["tempe"], search: "kanju" })).toEqual([]);
   });
 });
 

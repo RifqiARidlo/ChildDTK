@@ -43,7 +43,7 @@ Target: MVP yang bisa didemokan end-to-end oleh orang di luar tim, memakai data 
 | I-03 | Kuis 3 soal per materi + penjelasan per jawaban | `57:82` | Lulus bila ≥2/3 benar; boleh ulang tanpa batas; progres materi tersimpan |
 | I-09 | Hasil kuis + langkah berikutnya | belum ada frame | Menampilkan skor, status lulus, tombol ke resep / materi berikutnya |
 | I-04 | Daftar resep MP-ASI pangan lokal + filter usia, bahan, pencarian | `57:115` | ≥30 resep; filter usia 6–9 · 9–12 · 12–24 bln (Permenkes 41/2014, D-009); filter bekerja kombinasi; urutan: pangan hewani dulu, lalu jumlah bahan cocok |
-| I-08 | Detail resep: bahan, langkah, porsi, energi & protein per porsi, sumber | belum ada frame | Nilai gizi dihitung dari TKPI atau ditampilkan "belum dihitung" (lihat O-07) |
+| I-08 | Detail resep: bahan, langkah, porsi, energi & protein per porsi, sumber | belum ada frame | Nilai gizi dari buku resep Kemenkes atau dihitung dari TKPI 2017; bila tidak ada, "belum dihitung" (O-07 diputuskan) |
 | I-05 | Catat makan + skor keragaman 8 kelompok | `58:136` | Pemetaan bahan → kelompok untuk ≥100 bahan; skor benar di 10 kasus uji; saran resep untuk kelompok kosong |
 | I-06 | Beranda ibu hamil: usia kehamilan dari HPHT, pengingat TTD & ANC in-app, materi per trimester | `58:272` | Usia kehamilan & trimester benar; pengingat bisa diatur dan ditandai selesai |
 

@@ -1,0 +1,61 @@
+{
+  "slug": "nasi-soto-ayam-kuah-kuning",
+  "draft": false,
+  "title": "Nasi soto ayam kuah kuning",
+  "ageMonths": [
+    12,
+    23
+  ],
+  "minutes": null,
+  "portions": 3,
+  "ingredients": [
+    {
+      "foodKey": "nasi",
+      "grams": 150,
+      "tkpiCode": "AP001",
+      "text": "150 gr (15 sdm) nasi"
+    },
+    {
+      "foodKey": "ayam",
+      "grams": 100,
+      "tkpiCode": "FR005",
+      "text": "100 gr (2 potong) ayam dengan tulang"
+    },
+    {
+      "foodKey": "telur-puyuh",
+      "grams": 60,
+      "tkpiCode": "HR011",
+      "text": "60 gr (6 butir) telur puyuh"
+    },
+    {
+      "foodKey": "taoge",
+      "grams": 30,
+      "tkpiCode": "DR148",
+      "text": "30 gr (3 sdm) toge"
+    }
+  ],
+  "extras": [
+    "10 gr (1 sdm) soun",
+    "10 gr (1 sdm) minyak goreng",
+    "Bumbu: 1 lembar daun salam, 1 batang serai (digeprek), 1 lembar daun jeruk, 1/2 cm lengkuas (digeprek), 1500 air untuk merebus, garam dan gula secukupnya, merica secukupnya",
+    "Bumbu halus: 1 butir kemiri, 1 siung bawang merah, 1 siung bawang putih, 1/2 cm jahe, 1/2 cm kunyit, 1.4 sdt jinten, 1/2 sdt ketumbar",
+    "Pelengkap: 1/2 sdt irisan daun bawang, 1/2 sdt irisan seledri, 1/3 sdt irisan bawang goreng"
+  ],
+  "steps": [
+    "Rebus ayam hingga setengah matang, tambahkan serai geprek, daun salam, daun jeruk, dan lengkuas yang digeprek.",
+    "Tumis bumbu halus hingga harum dan matang, lalu masukkan ke dalam rebusan ayam.",
+    "Tambahkan garam, gula dan merica. Masak hingga ayam matang dan empuk, lalu koreksi rasa.",
+    "Angkat daging ayam dan suwir-suwir.",
+    "Siapkan mangkuk, isi dengan soun yang sudah direndam, toge, suwiran daging ayam, dan telur puyuh rebus.",
+    "Tambahkan kuah soto, lalu taburkan daun bawang, seledri, dan bawang goreng.",
+    "Sajikan dengan nasi hangat dan lengkapi dengan buah."
+  ],
+  "nutrition": {
+    "energyKcal": 263,
+    "proteinG": 9.5,
+    "fatG": 10.9,
+    "per": "porsi",
+    "basis": "buku"
+  },
+  "source": "Kemenkes RI (2023), Buku Resep Makanan Lokal Bayi, Balita dan Ibu Hamil, hlm. 28"
+}

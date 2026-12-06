@@ -141,11 +141,12 @@ export default async function RecipesPage({ searchParams }: { searchParams: Prom
                 <span className="flex flex-1 flex-col items-start gap-1">
                   <span className="type-body-strong">{r.title}</span>
                   <span className="type-small text-text-secondary">
-                    {ageBandLabel(r.ageMonths)} · {r.minutes} menit
+                    {ageBandLabel(r.ageMonths)}
+                    {r.minutes && ` · ${r.minutes} menit`}
                   </span>
                   <span className="type-caption text-text-brand">
                     {r.nutrition
-                      ? `${formatNumber(r.nutrition.energyKcal, 0)} kkal · ${formatNumber(r.nutrition.proteinG)} g protein (TKPI)`
+                      ? `${formatNumber(r.nutrition.energyKcal, 0)} kkal · ${formatNumber(r.nutrition.proteinG)} g protein per ${r.nutrition.per}`
                       : "Energi & protein: belum dihitung"}
                   </span>
                   <span className="flex flex-wrap gap-1.5">

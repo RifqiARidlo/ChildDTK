@@ -1,0 +1,82 @@
+{
+  "slug": "sup-telur-puyuh-ikan-air-tawar-labu-kuning",
+  "draft": false,
+  "title": "Sup telur puyuh ikan air tawar labu kuning",
+  "ageMonths": [
+    12,
+    23
+  ],
+  "minutes": null,
+  "portions": 3,
+  "ingredients": [
+    {
+      "foodKey": "nasi",
+      "grams": 150,
+      "tkpiCode": "AP001",
+      "text": "150 gr (15 sdm) nasi putih"
+    },
+    {
+      "foodKey": "kentang",
+      "grams": 70,
+      "tkpiCode": "BR013",
+      "text": "70 gr (7 sdm) kentang, potong dadu"
+    },
+    {
+      "foodKey": "labu-kuning",
+      "grams": 50,
+      "tkpiCode": "DR122",
+      "text": "50 gr (5 sdm) labu kuning, potong dadu"
+    },
+    {
+      "foodKey": "ikan-nila",
+      "grams": 120,
+      "tkpiCode": null,
+      "text": "120 gr (12 sdm) ikan nila kukus, disuwir"
+    },
+    {
+      "foodKey": "telur-puyuh",
+      "grams": 60,
+      "tkpiCode": "HR011",
+      "text": "60 gr (6 butir) telur puyuh, rebus"
+    },
+    {
+      "foodKey": "kacang-merah",
+      "grams": 15,
+      "tkpiCode": "CR026",
+      "text": "15 gr (3 sdt) kacang merah"
+    },
+    {
+      "foodKey": "tomat",
+      "grams": 45,
+      "tkpiCode": "DR161",
+      "text": "45 gr (4,5 sdm) tomat, potong dadu"
+    },
+    {
+      "foodKey": "pepaya",
+      "grams": 150,
+      "tkpiCode": "ER073",
+      "text": "150 gr (6 potong) pepaya"
+    }
+  ],
+  "extras": [
+    "10 gr (1 batang) bawang daun",
+    "5 gr (1 sdt) bawang merah goreng",
+    "5 gr (1 sdt) bawang putih goreng",
+    "150 ml kaldu ayam",
+    "Garam, gula, merica secukupnya"
+  ],
+  "steps": [
+    "Rebus kaldu ayam hingga mendidih, masukkan kentang, kacang merah, dan labu kuning hingga setengah matang.",
+    "Masukkan suwiran ikan nila kukus, bawang merah goreng dan bawang putih goreng, masak hingga matang.",
+    "Tambahkan tomat, bawang daun, bawang goreng, dan telur puyuh, aduk perlahan.",
+    "Tambahkan garam, gula dan merica secukupnya, aduk rata. Angkat dan sajikan dengan buah."
+  ],
+  "nutrition": {
+    "energyKcal": 261,
+    "proteinG": 13.6,
+    "fatG": 9.1,
+    "per": "porsi",
+    "basis": "buku"
+  },
+  "source": "Kemenkes RI (2023), Buku Resep Makanan Lokal Bayi, Balita dan Ibu Hamil, hlm. 29"
+}

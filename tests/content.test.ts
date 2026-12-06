@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { foodItems, getFood, lessons, recipeHasAnimal, recipes, tips } from "@/lib/content";
 import { lessonSchema, recipeSchema } from "@/lib/content-schema";
@@ -20,9 +22,27 @@ describe("content/", () => {
   });
   it("8 kelompok pangan terwakili", () => expect(new Set(foodItems().map((f) => f.group)).size).toBe(8));
   it("penanda pangan hewani resep", () => {
-    const bySlug = Object.fromEntries(recipes().map((r) => [r.slug, recipeHasAnimal(r)]));
-    expect(bySlug["bubur-tim-telur-bayam"]).toBe(true);
-    expect(bySlug["bubur-kacang-hijau-tempe"]).toBe(false);
+    const recipe = recipes().find((r) => r.slug === "bubur-ikan-jagung")!;
+    expect(recipeHasAnimal(recipe)).toBe(true);
+    expect(recipeHasAnimal({ ...recipe, ingredients: recipe.ingredients.filter((i) => i.foodKey === "tempe") })).toBe(
+      false,
+    );
+  });
+  it("≥ 100 bahan dipetakan (I-05)", () => expect(foodItems().length).toBeGreaterThanOrEqual(100));
+  it("kode TKPI bahan dan resep ada di data/tkpi/tkpi-2017.csv", () => {
+    const codes = new Set(
+      readFileSync(path.join(process.cwd(), "data/tkpi/tkpi-2017.csv"), "utf8")
+        .split("\n")
+        .slice(1)
+        .map((line) => line.split(",")[0]),
+    );
+    for (const f of foodItems()) if (f.tkpiCode) expect(codes.has(f.tkpiCode), f.key).toBe(true);
+    for (const r of recipes())
+      for (const i of r.ingredients) if (i.tkpiCode) expect(codes.has(i.tkpiCode), `${r.slug}/${i.foodKey}`).toBe(true);
+  });
+  it("nilai gizi dari buku hanya untuk resep bersumber buku Kemenkes", () => {
+    for (const r of recipes())
+      if (r.nutrition?.basis === "buku") expect(r.source, r.slug).toMatch(/^Kemenkes RI \(20\d\d\), Buku Resep/);
   });
 });
 

@@ -1,0 +1,62 @@
+{
+  "slug": "bubur-ikan-jagung",
+  "draft": false,
+  "title": "Bubur ikan jagung",
+  "ageMonths": [
+    6,
+    8
+  ],
+  "minutes": null,
+  "portions": null,
+  "ingredients": [
+    {
+      "foodKey": "jagung",
+      "grams": 15,
+      "tkpiCode": "AP011",
+      "text": "15 gr tepung jagung"
+    },
+    {
+      "foodKey": "ikan",
+      "grams": 10,
+      "tkpiCode": null,
+      "text": "10 gr (1 sdm) ikan, haluskan"
+    },
+    {
+      "foodKey": "tempe",
+      "grams": 5,
+      "tkpiCode": "CP077",
+      "text": "5 gr (1 sdt) tempe, haluskan"
+    },
+    {
+      "foodKey": "pisang-kepok",
+      "grams": 25,
+      "tkpiCode": "ER081",
+      "text": "25 gr pisang kepok, potong kecil"
+    },
+    {
+      "foodKey": "kangkung",
+      "grams": 20,
+      "tkpiCode": "DR100",
+      "text": "20 gr daun kangkung, iris tipis"
+    }
+  ],
+  "extras": [
+    "1 sdt minyak kelapa",
+    "Air matang secukupnya"
+  ],
+  "steps": [
+    "Rebus ikan, tempe, dan pisang hingga matang.",
+    "Sesaat akan matang, masukkan daun kangkung, angkat lalu saring.",
+    "Cairkan tepung jagung dengan sedikit air, lalu masak dengan air dan tambahkan minyak.",
+    "Setelah matang dan kental, masukkan hasil saringan langkah 2, aduk hingga rata, siap dihidangkan."
+  ],
+  "nutrition": {
+    "energyKcal": 190.6,
+    "proteinG": 7.5,
+    "fatG": 6.8,
+    "per": "resep",
+    "basis": "buku"
+  },
+  "note": "Untuk memenuhi kebutuhan dalam sehari perlu ditambahkan 1-2 kali selingan.",
+  "source": "Kemenkes RI (2022), Buku Resep Makanan Lokal Balita dan Ibu Hamil, hlm. 6"
+}

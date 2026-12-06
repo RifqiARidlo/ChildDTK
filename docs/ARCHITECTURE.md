@@ -57,7 +57,7 @@ content/
   lessons/*.json   recipes/*.json   food-items.json   (lihat §6)
 data/
   who/   file resmi WHO + SOURCES.md (URL, tanggal unduh)
-  tkpi/  bila tersedia (O-07) + SOURCES.md
+  tkpi/  tkpi-2017.csv + parse_tkpi.py + SOURCES.md (O-07)
 drizzle/                               ← migrasi
 scripts/seed.ts                        ← akun demo + data fiktif
 tests/  domain/*.test.ts, fixtures/who-anthro-cases.csv (O-08)
@@ -113,12 +113,14 @@ Konten edukasi dan resep disimpan sebagai JSON di repo supaya bisa direview tim 
   "quiz": [{ "q": "...", "options": ["...","...","..."], "answer": 1, "explanation": "..." }] }
 
 // content/food-items.json
-[{ "key": "telur-ayam", "name": "Telur ayam", "group": 6, "animalSource": true, "aliases": ["telur"] }]
+[{ "key": "telur-ayam", "name": "Telur", "group": 6, "animalSource": true, "aliases": ["telur ayam"], "tkpiCode": "HR002" }]
 
-// content/recipes/bubur-tim-telur-bayam.json
-{ "slug": "...", "title": "...", "ageMonths": [9, 11], "minutes": 20, "portions": 1,
-  "ingredients": [{ "foodKey": "telur-ayam", "grams": 30, "tkpiCode": null }],
-  "steps": ["..."], "nutrition": null, "source": "..." }
+// content/recipes/nasi-tim-ikan-telur-sayuran.json
+{ "slug": "...", "title": "...", "ageMonths": [9, 11], "minutes": null, "portions": 3,
+  "ingredients": [{ "foodKey": "telur-puyuh", "grams": 30, "tkpiCode": "HR011", "text": "30 gr (3 butir) telur puyuh, kocok" }],
+  "extras": ["300 ml kaldu ayam"], "steps": ["..."],
+  "nutrition": { "energyKcal": 117, "proteinG": 4.8, "fatG": 4.5, "per": "porsi", "basis": "buku" },
+  "note": "...", "source": "Kemenkes RI (2023), Buku Resep ..., hlm. 22" }
 ```
 
 Validasi semua file konten dengan skema Zod saat build/test; konten tanpa `source` = gagal test.

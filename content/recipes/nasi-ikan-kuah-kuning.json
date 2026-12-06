@@ -1,0 +1,71 @@
+{
+  "slug": "nasi-ikan-kuah-kuning",
+  "draft": false,
+  "title": "Nasi ikan kuah kuning",
+  "ageMonths": [
+    12,
+    23
+  ],
+  "minutes": null,
+  "portions": 3,
+  "ingredients": [
+    {
+      "foodKey": "nasi",
+      "grams": 150,
+      "tkpiCode": "AP001",
+      "text": "150 gr (15 sdm) nasi"
+    },
+    {
+      "foodKey": "ikan-kembung",
+      "grams": 360,
+      "tkpiCode": "GR050",
+      "text": "360 gr (3 ekor) ikan kembung"
+    },
+    {
+      "foodKey": "labu-siam",
+      "grams": 75,
+      "tkpiCode": "DR123",
+      "text": "75 gr (7,5 sdm) labu siam"
+    },
+    {
+      "foodKey": "tempe",
+      "grams": 75,
+      "tkpiCode": "CP077",
+      "text": "75 gr (7,5 sdm) tempe"
+    },
+    {
+      "foodKey": "tomat",
+      "grams": 60,
+      "tkpiCode": "DR161",
+      "text": "60 gr (1 buah besar) tomat"
+    },
+    {
+      "foodKey": "semangka",
+      "grams": 270,
+      "tkpiCode": "ER105",
+      "text": "270 gr semangka"
+    }
+  ],
+  "extras": [
+    "15 ml (1,5 sdm) minyak goreng",
+    "Bumbu: 2 lembar daun salam, 1 batang sereh (digeprek), 2 cm laos (digeprek), garam secukupnya, gula secukupnya, 35 ml (3,5 sdm) santan, 750 ml air, 2 buah jeruk nipis",
+    "Bumbu halus: 5 siung bawang merah, 3 siung bawang putih, 3 buah kemiri, 2 cm jahe, 2 cm kunyit"
+  ],
+  "steps": [
+    "Bersihkan ikan, lumuri dengan garam dan jeruk nipis atau cuka, biarkan 10 menit, lalu bilas dengan air sampai bersih.",
+    "Lumuri kembali ikan kembung dengan garam dan jeruk nipis, biarkan 5 menit.",
+    "Panaskan minyak, goreng ikan kembung sampai matang, sisihkan.",
+    "Tumis bumbu halus, tambahkan sereh, salam dan laos, tunggu sampai air mendidih.",
+    "Masukkan potongan labu siam dan tempe, masak sampai matang.",
+    "Tambahkan santan dan masukkan ikan goreng.",
+    "Tambahkan garam dan gula secukupnya, masukkan tomat, dan koreksi rasa. Sajikan dengan nasi hangat."
+  ],
+  "nutrition": {
+    "energyKcal": 267,
+    "proteinG": 28.5,
+    "fatG": 10.7,
+    "per": "porsi",
+    "basis": "buku"
+  },
+  "source": "Kemenkes RI (2023), Buku Resep Makanan Lokal Bayi, Balita dan Ibu Hamil, hlm. 30"
+}

@@ -1,0 +1,83 @@
+{
+  "slug": "nasi-sup-telur-puyuh-bola-tahu-ayam",
+  "draft": false,
+  "title": "Nasi sup telur puyuh bola tahu ayam",
+  "ageMonths": [
+    12,
+    23
+  ],
+  "minutes": null,
+  "portions": 3,
+  "ingredients": [
+    {
+      "foodKey": "nasi",
+      "grams": 150,
+      "tkpiCode": "AP001",
+      "text": "150 gr (15 sdm) nasi putih"
+    },
+    {
+      "foodKey": "tahu",
+      "grams": 45,
+      "tkpiCode": "CP061",
+      "text": "45 gr (1 potong kecil) tahu putih"
+    },
+    {
+      "foodKey": "ayam",
+      "grams": 60,
+      "tkpiCode": "FR005",
+      "text": "60 gr (± 5 sdm) daging ayam cincang"
+    },
+    {
+      "foodKey": "telur-puyuh",
+      "grams": 60,
+      "tkpiCode": "HR011",
+      "text": "60 gr (6 butir) telur puyuh rebus"
+    },
+    {
+      "foodKey": "wortel",
+      "grams": 30,
+      "tkpiCode": "DR166",
+      "text": "30 gr (3 sdm) wortel"
+    },
+    {
+      "foodKey": "jagung-muda",
+      "grams": 30,
+      "tkpiCode": "AR015",
+      "text": "30 gr (3 sdm) jagung pipil kuning"
+    },
+    {
+      "foodKey": "brokoli",
+      "grams": 30,
+      "tkpiCode": null,
+      "text": "30 gr (3 sdm) brokoli"
+    },
+    {
+      "foodKey": "melon",
+      "grams": 135,
+      "tkpiCode": "ER067",
+      "text": "135 gr (3 potong) melon"
+    }
+  ],
+  "extras": [
+    "Air secukupnya",
+    "10 gr (1 batang) seledri, diiris",
+    "10 gr (1 batang) daun bawang, diiris",
+    "15 gr (± 1,5 sdm) tepung tapioka",
+    "Garam, gula, dan merica secukupnya",
+    "10 gr (1 sdm) bawang goreng"
+  ],
+  "steps": [
+    "Rebus air sampai mendidih. Sambil menunggu, campurkan tahu, daging ayam cincang, bumbu halus, garam, gula, dan merica, lalu haluskan. Tambahkan tapioka, uleni hingga tercampur rata dan bisa dibentuk.",
+    "Ambil adonan sebanyak satu sendok teh, bentuk bulat, dan langsung masukkan ke air mendidih.",
+    "Ulangi sampai adonan habis. Setelah semua bola-bola tahu ayam mengapung, masukkan wortel dan jagung terlebih dulu, tunggu sejenak, lalu masukkan brokoli dan telur puyuh rebus.",
+    "Masukkan garam, gula, merica, irisan bawang daun dan seledri. Setelah sayuran matang, koreksi rasa. Sajikan dengan nasi dan taburan bawang goreng."
+  ],
+  "nutrition": {
+    "energyKcal": 260,
+    "proteinG": 10.4,
+    "fatG": 10.7,
+    "per": "porsi",
+    "basis": "buku"
+  },
+  "source": "Kemenkes RI (2023), Buku Resep Makanan Lokal Bayi, Balita dan Ibu Hamil, hlm. 27"
+}

@@ -1,0 +1,67 @@
+{
+  "slug": "nasi-tim-ikan-telur-sayuran",
+  "draft": false,
+  "title": "Nasi tim ikan telur sayuran",
+  "ageMonths": [
+    9,
+    11
+  ],
+  "minutes": null,
+  "portions": 3,
+  "ingredients": [
+    {
+      "foodKey": "nasi",
+      "grams": 100,
+      "tkpiCode": "AP001",
+      "text": "100 gr (10 sdm) nasi putih"
+    },
+    {
+      "foodKey": "telur-puyuh",
+      "grams": 30,
+      "tkpiCode": "HR011",
+      "text": "30 gr (3 butir) telur puyuh, kocok"
+    },
+    {
+      "foodKey": "ikan-kembung",
+      "grams": 30,
+      "tkpiCode": "GR050",
+      "text": "30 gr (3 sdm) ikan kembung fillet"
+    },
+    {
+      "foodKey": "sawi",
+      "grams": 10,
+      "tkpiCode": "DR141",
+      "text": "10 gr (1 sdm) sawi hijau, iris"
+    },
+    {
+      "foodKey": "tomat",
+      "grams": 20,
+      "tkpiCode": "DR161",
+      "text": "20 gr (2 sdm) tomat, cincang"
+    },
+    {
+      "foodKey": "semangka",
+      "grams": 180,
+      "tkpiCode": "ER105",
+      "text": "180 gr buah semangka"
+    }
+  ],
+  "extras": [
+    "300 ml kaldu ayam",
+    "7,5 ml (1,5 sdt) minyak kelapa"
+  ],
+  "steps": [
+    "Masak kaldu, nasi, minyak kelapa, dan ikan kembung hingga lunak dan menjadi bubur.",
+    "Masukkan sawi hijau dan tomat.",
+    "Masukkan telur puyuh yang sudah dikocok, aduk perlahan hingga rata dan matang.",
+    "Angkat dan sajikan."
+  ],
+  "nutrition": {
+    "energyKcal": 117,
+    "proteinG": 4.8,
+    "fatG": 4.5,
+    "per": "porsi",
+    "basis": "buku"
+  },
+  "source": "Kemenkes RI (2023), Buku Resep Makanan Lokal Bayi, Balita dan Ibu Hamil, hlm. 22"
+}

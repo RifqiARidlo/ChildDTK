@@ -1,0 +1,63 @@
+{
+  "slug": "nugget-sayuran",
+  "draft": false,
+  "title": "Nugget sayuran (selingan)",
+  "ageMonths": [
+    12,
+    23
+  ],
+  "minutes": null,
+  "portions": 2,
+  "ingredients": [
+    {
+      "foodKey": "ubi-jalar-merah",
+      "grams": 150,
+      "tkpiCode": "BR030",
+      "text": "150 gr ubi jalar merah rebus, haluskan"
+    },
+    {
+      "foodKey": "telur-ayam",
+      "grams": 50,
+      "tkpiCode": "HR002",
+      "text": "50 gr (1 butir) telur ayam, kocok"
+    },
+    {
+      "foodKey": "ayam",
+      "grams": 30,
+      "tkpiCode": "FR005",
+      "text": "30 gr daging ayam"
+    },
+    {
+      "foodKey": "bayam",
+      "grams": null,
+      "tkpiCode": "DR008",
+      "text": "1 cangkir bayam, cincang kasar"
+    },
+    {
+      "foodKey": "wortel",
+      "grams": 20,
+      "tkpiCode": "DR166",
+      "text": "20 gr (2 sdm) wortel, parut kasar"
+    }
+  ],
+  "extras": [
+    "3 siung bawang putih, cincang",
+    "Garam secukupnya",
+    "Minyak untuk menggoreng"
+  ],
+  "steps": [
+    "Campur bayam, wortel, ubi, telur, daging ayam, bawang putih dan garam hingga rata.",
+    "Ambil 1 sendok makan bahan, bentuk bulat pipih dengan tangan. Ulangi untuk sisa bahan.",
+    "Celupkan nugget ke dalam kocokan telur, lalu goreng di wajan berisi minyak panas hingga berubah warna dan matang. Angkat dan tiriskan. Ulangi untuk sisa bahan.",
+    "Sajikan selagi hangat."
+  ],
+  "nutrition": {
+    "energyKcal": 270.5,
+    "proteinG": 10.6,
+    "fatG": 15.7,
+    "per": "porsi",
+    "basis": "buku"
+  },
+  "note": "Makanan selingan ini dapat dijadikan makanan utama dengan menambahkan protein seperti ayam, ikan, tahu, tempe, dan kacang lainnya. Porsi dan tekstur makanan disesuaikan dengan usia anak.",
+  "source": "Kemenkes RI (2022), Buku Resep Makanan Lokal Balita dan Ibu Hamil, hlm. 13"
+}

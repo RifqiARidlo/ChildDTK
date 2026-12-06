@@ -1,0 +1,63 @@
+{
+  "slug": "bubur-singkong-ikan-ayam-saus-jeruk",
+  "draft": false,
+  "title": "Bubur singkong isi ikan dan ayam dengan saus jeruk",
+  "ageMonths": [
+    6,
+    8
+  ],
+  "minutes": null,
+  "portions": 3,
+  "ingredients": [
+    {
+      "foodKey": "singkong",
+      "grams": 75,
+      "tkpiCode": "BR016",
+      "text": "75 gr singkong putih, rebus dan haluskan"
+    },
+    {
+      "foodKey": "ikan-kembung",
+      "grams": 15,
+      "tkpiCode": "GR050",
+      "text": "15 gr (2 sdm datar) daging ikan kembung, cincang halus"
+    },
+    {
+      "foodKey": "ayam",
+      "grams": 15,
+      "tkpiCode": "FR005",
+      "text": "15 gr daging ayam, cincang rebus"
+    },
+    {
+      "foodKey": "bayam",
+      "grams": 20,
+      "tkpiCode": "DR008",
+      "text": "20 gr (2 sdm) bayam segar, potong halus"
+    },
+    {
+      "foodKey": "jeruk",
+      "grams": 100,
+      "tkpiCode": "ER039",
+      "text": "100 gr (3 buah kecil) jeruk manis, diambil sarinya"
+    }
+  ],
+  "extras": [
+    "250 ml air kaldu ayam",
+    "5 gr (1 sdt) minyak kelapa",
+    "Bumbu: 1 lembar daun salam, 1 batang sereh",
+    "Bumbu halus: 1 siung bawang merah, 1 siung bawang putih"
+  ],
+  "steps": [
+    "Tumis bumbu halus, lalu masukkan daun salam dan sereh.",
+    "Tambahkan air kaldu, masukkan singkong putih, daging ikan, daging ayam cincang rebus, aduk-aduk hingga setengah matang.",
+    "Masukkan daun bayam, aduk hingga matang. Jika airnya mengental dapat ditambahkan air matang.",
+    "Angkat, lalu saring halus atau diblender. Sebelum disajikan tambahkan saus jeruk."
+  ],
+  "nutrition": {
+    "energyKcal": 91,
+    "proteinG": 3.1,
+    "fatG": 3.5,
+    "per": "porsi",
+    "basis": "buku"
+  },
+  "source": "Kemenkes RI (2023), Buku Resep Makanan Lokal Bayi, Balita dan Ibu Hamil, hlm. 11"
+}

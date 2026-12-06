@@ -1,0 +1,76 @@
+{
+  "slug": "puding-kentang-ayam-telur",
+  "draft": false,
+  "title": "Puding kentang ayam dan telur",
+  "ageMonths": [
+    6,
+    8
+  ],
+  "minutes": null,
+  "portions": 3,
+  "ingredients": [
+    {
+      "foodKey": "kentang",
+      "grams": 100,
+      "tkpiCode": "BR013",
+      "text": "100 gr kentang, dikukus dan dihaluskan"
+    },
+    {
+      "foodKey": "ayam",
+      "grams": 30,
+      "tkpiCode": "FR005",
+      "text": "30 gr (3 sdm) daging ayam cincang"
+    },
+    {
+      "foodKey": "telur-puyuh",
+      "grams": 10,
+      "tkpiCode": "HR011",
+      "text": "10 gr (1 butir) telur puyuh"
+    },
+    {
+      "foodKey": "tahu",
+      "grams": 15,
+      "tkpiCode": "CP061",
+      "text": "15 gr (1 buah) tahu kecil, dipotong dadu kecil"
+    },
+    {
+      "foodKey": "wortel",
+      "grams": 15,
+      "tkpiCode": "DR166",
+      "text": "15 gr (1,5 sdm) wortel parut"
+    },
+    {
+      "foodKey": "labu-kuning",
+      "grams": 10,
+      "tkpiCode": "DR122",
+      "text": "10 gr (1 sdm) labu kuning"
+    },
+    {
+      "foodKey": "jeruk",
+      "grams": 100,
+      "tkpiCode": "ER039",
+      "text": "100 gr (2 buah) jeruk, diambil sarinya"
+    }
+  ],
+  "extras": [
+    "15 ml santan",
+    "1 batang sereh, 1 lembar daun salam",
+    "1 sdm minyak",
+    "50 ml air kaldu ayam",
+    "Bumbu halus: 2 siung bawang merah, 2 siung bawang putih"
+  ],
+  "steps": [
+    "Tumis bumbu halus sampai harum, tambahkan daun salam dan sereh.",
+    "Masukkan ayam cincang, masak sampai berubah warna, lalu masukkan kentang, labu kuning, tahu dan wortel, aduk sampai merata.",
+    "Tambahkan santan dan air kaldu, aduk merata, lalu matikan api.",
+    "Kocok telur lepas, campurkan pada tumisan tadi. Siapkan wadah tahan panas yang diolesi minyak, masukkan adonan, kukus kurang lebih 20 menit. Sajikan selagi hangat."
+  ],
+  "nutrition": {
+    "energyKcal": 95,
+    "proteinG": 4.0,
+    "fatG": 3.6,
+    "per": "porsi",
+    "basis": "buku"
+  },
+  "source": "Kemenkes RI (2023), Buku Resep Makanan Lokal Bayi, Balita dan Ibu Hamil, hlm. 15"
+}

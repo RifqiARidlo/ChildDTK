@@ -1,0 +1,68 @@
+{
+  "slug": "soto-lamongan-jeruk",
+  "draft": false,
+  "title": "Soto Lamongan dan jeruk",
+  "ageMonths": [
+    12,
+    23
+  ],
+  "minutes": null,
+  "portions": 1,
+  "ingredients": [
+    {
+      "foodKey": "nasi",
+      "grams": 50,
+      "tkpiCode": "AP001",
+      "text": "50 gr nasi"
+    },
+    {
+      "foodKey": "ayam",
+      "grams": 25,
+      "tkpiCode": "FR005",
+      "text": "25 gr (2,5 sdm) daging ayam cincang"
+    },
+    {
+      "foodKey": "telur-puyuh",
+      "grams": null,
+      "tkpiCode": "HR011",
+      "text": "1 butir telur puyuh"
+    },
+    {
+      "foodKey": "wortel",
+      "grams": null,
+      "tkpiCode": "DR166",
+      "text": "1 sdm wortel"
+    },
+    {
+      "foodKey": "jeruk",
+      "grams": 50,
+      "tkpiCode": "ER039",
+      "text": "1 buah (50 g) jeruk"
+    }
+  ],
+  "extras": [
+    "10 gr (1 sdm) soun",
+    "1/2 sdt minyak goreng",
+    "Bumbu: 1 lembar daun salam, 1 batang serai, 1 lembar daun jeruk, 1/2 cm lengkuas, 1500 air untuk merebus, garam secukupnya, merica secukupnya",
+    "Bumbu yang dihaluskan: 1 butir kemiri, 1 siung bawang merah, 1 siung bawang merah, 1/2 cm jahe, 1/2 cm kunyit, 1.4 sdt jinten, 1/2 sdt ketumbar",
+    "Pelengkap: 1/2 sdt irisan daun bawang, 1/2 sdt irisan seledri, 1/3 sdt irisan bawang goreng"
+  ],
+  "steps": [
+    "Rebus ayam hingga setengah matang, tambahkan serai geprek, daun salam, daun jeruk, dan lengkuas yang digeprek.",
+    "Tumis bumbu hingga harum dan matang, lalu masukkan ke dalam rebusan ayam.",
+    "Tambahkan garam dan merica. Masak hingga ayam matang dan empuk, lalu koreksi rasa.",
+    "Angkat daging ayam dan suwir-suwir.",
+    "Siapkan mangkuk, isi dengan soun yang sudah direndam, irisan wortel rebus, suwiran daging ayam, dan telur rebus.",
+    "Tambahkan kuah soto, lalu taburkan daun bawang, seledri, dan bawang goreng.",
+    "Sajikan dengan nasi hangat dan lengkapi dengan buah."
+  ],
+  "nutrition": {
+    "energyKcal": 268.5,
+    "proteinG": 10.5,
+    "fatG": 8.9,
+    "per": "porsi",
+    "basis": "buku"
+  },
+  "note": "Untuk memenuhi kebutuhan dalam sehari perlu ditambahkan 1-2 kali selingan.",
+  "source": "Kemenkes RI (2022), Buku Resep Makanan Lokal Balita dan Ibu Hamil, hlm. 11"
+}

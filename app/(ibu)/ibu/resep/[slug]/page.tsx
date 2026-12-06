@@ -26,7 +26,13 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
           </span>
           <h1 className="type-heading-lg lg:type-hero">{recipe.title}</h1>
           <p className="type-body text-text-secondary">
-            {ageBandLabel(recipe.ageMonths)} · {recipe.minutes} menit · {recipe.portions} porsi
+            {[
+              ageBandLabel(recipe.ageMonths),
+              recipe.minutes && `${recipe.minutes} menit`,
+              recipe.portions && `${recipe.portions} porsi`,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
           </p>
           {recipeHasAnimal(recipe) ? <Chip state="done">Hewani</Chip> : <Chip>Nabati</Chip>}
         </div>
@@ -34,15 +40,31 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
           <Card className="flex flex-col gap-2 p-4 lg:p-5">
             <h2 className="type-title">Bahan</h2>
             <ul className="flex flex-col gap-2">
-              {recipe.ingredients.map((i) => (
-                <li key={i.foodKey} className="flex justify-between gap-3 type-body">
-                  <span>{getFood(i.foodKey)?.name ?? i.foodKey}</span>
-                  <span className="text-text-secondary">
-                    {i.grams === null ? "takaran menunggu tim" : `${formatNumber(i.grams, 0)} g`}
-                  </span>
-                </li>
-              ))}
+              {recipe.ingredients.map((i) =>
+                i.text ? (
+                  <li key={i.foodKey} className="type-body">
+                    {i.text}
+                  </li>
+                ) : (
+                  <li key={i.foodKey} className="flex justify-between gap-3 type-body">
+                    <span>{getFood(i.foodKey)?.name ?? i.foodKey}</span>
+                    <span className="text-text-secondary">
+                      {i.grams === null ? "takaran belum ada" : `${formatNumber(i.grams, 0)} g`}
+                    </span>
+                  </li>
+                ),
+              )}
             </ul>
+            {recipe.extras.length > 0 && (
+              <>
+                <h3 className="mt-2 type-body-strong">Bahan pelengkap &amp; bumbu</h3>
+                <ul className="flex list-disc flex-col gap-1 pl-5 type-small text-text-secondary">
+                  {recipe.extras.map((e) => (
+                    <li key={e}>{e}</li>
+                  ))}
+                </ul>
+              </>
+            )}
           </Card>
           <Card className="flex flex-col gap-2 p-4 lg:p-5">
             <h2 className="type-title">Langkah</h2>
@@ -51,18 +73,25 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
                 <li key={step}>{step}</li>
               ))}
             </ol>
+            {recipe.note && <p className="rounded-md bg-bg-page p-3 type-small">Catatan: {recipe.note}</p>}
           </Card>
         </div>
         <div className="flex flex-col gap-4 lg:sticky lg:top-24">
           <Card tone="subtle" className="flex flex-col gap-2 p-4 lg:p-5">
-            <h2 className="type-title">Energi &amp; protein per porsi</h2>
+            <h2 className="type-title">Energi &amp; protein per {recipe.nutrition?.per ?? "porsi"}</h2>
             {recipe.nutrition ? (
-              <p className="type-body">
-                {formatNumber(recipe.nutrition.energyKcal, 0)} kkal · {formatNumber(recipe.nutrition.proteinG)} g
-                protein (TKPI)
-              </p>
+              <>
+                <p className="type-body">
+                  {formatNumber(recipe.nutrition.energyKcal, 0)} kkal · {formatNumber(recipe.nutrition.proteinG)} g
+                  protein
+                  {recipe.nutrition.fatG !== undefined && ` · ${formatNumber(recipe.nutrition.fatG)} g lemak`}
+                </p>
+                <p className="type-caption text-text-secondary">
+                  {recipe.nutrition.basis === "buku" ? "Angka dari buku resep sumber." : "Dihitung dari TKPI 2017."}
+                </p>
+              </>
             ) : (
-              <p className="type-body">Belum dihitung. Menunggu data TKPI resmi.</p>
+              <p className="type-body">Belum dihitung.</p>
             )}
           </Card>
           <p className="type-caption text-text-secondary">Sumber: {recipe.source}</p>
