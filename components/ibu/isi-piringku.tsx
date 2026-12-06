@@ -14,14 +14,14 @@ function slice(from: number, to: number): string {
   return `M50 50 L${point(from)} A48 48 0 0 1 ${point(to)} Z`;
 }
 
-/** DECISION O-05: hanya tampil bila features.isiPiringkuBalita aktif. */
+/** DECISION O-05: hanya untuk anak ≥ 24 bulan dan ibu hamil. Proporsi versi dewasa, lihat O-21. */
 export function IsiPiringku() {
   const starts = PARTS.map((_, i) => PARTS.slice(0, i).reduce((sum, p) => sum + p.share, 0));
   return (
-    <Card className="flex flex-col gap-3 p-4">
+    <Card className="flex flex-col gap-3 p-4 lg:p-5">
       <h2 className="type-title">Isi Piringku</h2>
-      <div className="flex items-center gap-4">
-        <svg viewBox="0 0 100 100" aria-hidden className="size-28 shrink-0">
+      <div className="flex items-center gap-4 lg:gap-6">
+        <svg viewBox="0 0 100 100" aria-hidden className="size-28 shrink-0 lg:size-40">
           {PARTS.map((p, i) => (
             <path
               key={p.label}
@@ -33,14 +33,21 @@ export function IsiPiringku() {
         </svg>
         <ul className="flex flex-col">
           {PARTS.map((p) => (
-            <li key={p.label}>
-              <Link href="/ibu/resep" className="inline-flex min-h-12 items-center gap-2 type-body">
-                <span aria-hidden className={`size-3 rounded-full ${p.dot}`} />
-                {p.label}
-              </Link>
+            <li key={p.label} className="inline-flex min-h-9 items-center gap-2 type-body">
+              <span aria-hidden className={`size-3 rounded-full ${p.dot}`} />
+              {p.label}
             </li>
           ))}
         </ul>
+      </div>
+      <p className="type-caption text-text-secondary">Sumber: Permenkes No. 41/2014 hlm. 83 · Kemenkes, Isi Piringku</p>
+      <div className="flex flex-wrap gap-2">
+        <Link
+          href="/ibu/belajar/isi-piringku"
+          className="inline-flex min-h-12 items-center type-body-strong text-action-primary"
+        >
+          Pelajari Materi 2
+        </Link>
       </div>
     </Card>
   );

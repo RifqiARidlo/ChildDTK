@@ -16,6 +16,8 @@ export const lessonSchema = z.object({
   stage: z.enum(["pahami", "praktikkan", "pantau"]),
   order: z.number().int().positive(),
   title: z.string().min(1),
+  /** Label pendek untuk jalur belajar, mis. "MP-ASI per usia". */
+  shortTitle: z.string().min(1).max(24),
   ageMonths: ageRange.optional(),
   trimesters: z.array(z.union([z.literal(1), z.literal(2), z.literal(3)])).optional(),
   minutes: z.number().int().positive(),
@@ -50,7 +52,10 @@ export const lessonSchema = z.object({
         .object({
           q: z.string().min(1),
           /** `why` = penjelasan yang tampil untuk pilihan itu (D-012). */
-          options: z.array(z.object({ text: z.string().min(1), why: z.string().min(1).optional() })).min(2).max(4),
+          options: z
+            .array(z.object({ text: z.string().min(1), why: z.string().min(1).optional() }))
+            .min(2)
+            .max(4),
           answer: z.number().int().min(0),
           explanation: z.string().min(1).optional(),
         })

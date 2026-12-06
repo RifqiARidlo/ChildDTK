@@ -1,4 +1,5 @@
 import { BrandBar, Disclaimer } from "@/components/ibu/app-bar";
+import { IsiPiringku } from "@/components/ibu/isi-piringku";
 import { LessonLink } from "@/components/ibu/lesson-link";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -27,7 +28,7 @@ export async function HamilHome({ profile }: { profile: Profile }) {
     return (
       <>
         <BrandBar />
-        <main className="px-4 py-5">
+        <main className="px-4 py-5 lg:px-8 lg:py-8">
           <EmptyState
             title="Belum ada data kehamilan"
             body="Isi hari pertama haid terakhir untuk mulai."
@@ -40,75 +41,83 @@ export async function HamilHome({ profile }: { profile: Profile }) {
   const context = { track: "hamil", months: null, trimester: gestation.trimester } as const;
   const list = lessonsFor(context);
   const completed = new Set(progress.filter((p) => p.completedAt).map((p) => p.lessonSlug));
+  const suggested = list.find((l) => !completed.has(l.slug))?.slug;
 
   return (
     <>
       <BrandBar remindersHref="#pengingat" />
-      <main className="flex flex-col gap-4 px-4 py-5">
-        <div className="flex flex-col gap-1">
-          <h1 className="type-heading-lg">Halo, {profile.fullName}</h1>
-          <p className="type-small text-text-secondary">Jalur ibu hamil · 1000 Hari Pertama Kehidupan</p>
+      <main className="flex flex-col gap-4 px-4 py-5 lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start lg:gap-6 lg:px-8 lg:py-8">
+        <div className="flex flex-col gap-1 lg:col-span-2">
+          <h1 className="type-heading-lg lg:type-hero">Halo, {profile.fullName}</h1>
+          <p className="type-body text-text-secondary">Jalur ibu hamil · 1000 Hari Pertama Kehidupan</p>
         </div>
+        <div className="flex flex-col gap-4 lg:gap-6">
+          <Card tone="warm" className="flex flex-col items-start gap-2 p-4 lg:p-6">
+            <p className="type-caption text-text-secondary">USIA KEHAMILAN</p>
+            <h2 className="type-title">
+              Minggu ke-{gestation.weeks} · Trimester {gestation.trimester}
+            </h2>
+            <ProgressBar value={gestation.progress} label="Perjalanan kehamilan" />
+            <p className="type-small text-text-secondary">
+              Perkiraan lahir: {formatDate(gestation.dueDate)}, dihitung dari HPHT {formatDate(pregnancy.lmpDate)}
+            </p>
+            {clinicalRules.pregnancy.provisional && <ProvisionalBadge>Perhitungan sementara</ProvisionalBadge>}
+          </Card>
 
-        <Card tone="warm" className="flex flex-col items-start gap-2 p-4">
-          <p className="type-caption text-text-secondary">USIA KEHAMILAN</p>
-          <h2 className="type-title">
-            Minggu ke-{gestation.weeks} · Trimester {gestation.trimester}
-          </h2>
-          <ProgressBar value={gestation.progress} label="Perjalanan kehamilan" />
-          <p className="type-small text-text-secondary">
-            Perkiraan lahir: {formatDate(gestation.dueDate)}, dihitung dari HPHT {formatDate(pregnancy.lmpDate)}
-          </p>
-          {clinicalRules.pregnancy.provisional && <ProvisionalBadge>Perhitungan sementara</ProvisionalBadge>}
-        </Card>
-
-        <Card id="pengingat" className="flex flex-col gap-3 p-4">
-          <h2 className="type-title">Pengingat hari ini</h2>
-          {reminders.length === 0 && <p className="type-body text-text-secondary">Belum ada pengingat.</p>}
-          {reminders.map((r) => {
-            const done = r.type === "ttd" ? r.doneOn === date : r.doneOn !== null;
-            return (
-              <div
-                key={r.id}
-                className={`flex items-center gap-3 rounded-md p-3 ${done ? "bg-status-normal-bg" : "bg-bg-page"}`}
-              >
-                <div className="flex-1">
-                  <p className="type-body-strong">
-                    {r.type === "ttd" ? "Tablet tambah darah" : "Kontrol ANC berikutnya"}
-                  </p>
-                  <p className="type-small text-text-secondary">
-                    {r.dueOn ? `${formatDate(r.dueOn)} · ` : ""}
-                    {r.label}
-                  </p>
-                  {r.type === "anc" && (
-                    <form action={deleteReminder}>
-                      <input type="hidden" name="id" value={r.id} />
-                      <Button type="submit" variant="ghost" className="-ml-5">
-                        Hapus
-                      </Button>
-                    </form>
-                  )}
+          <section className="flex flex-col gap-3">
+            <h2 className="type-title">Materi untuk trimester {gestation.trimester}</h2>
+            {list.length === 0 && <p className="type-body text-text-secondary">Materi sedang disiapkan.</p>}
+            <div className="grid gap-3 xl:grid-cols-2">
+              {list.map((l) => (
+                <LessonLink key={l.slug} lesson={l} done={completed.has(l.slug)} suggested={l.slug === suggested} />
+              ))}
+            </div>
+          </section>
+        </div>
+        <div className="flex flex-col gap-4 lg:sticky lg:top-24 lg:gap-6">
+          <Card id="pengingat" className="flex flex-col gap-3 p-4 lg:p-5">
+            <h2 className="type-title">Pengingat hari ini</h2>
+            {reminders.length === 0 && <p className="type-body text-text-secondary">Belum ada pengingat.</p>}
+            {reminders.map((r) => {
+              const done = r.type === "ttd" ? r.doneOn === date : r.doneOn !== null;
+              return (
+                <div
+                  key={r.id}
+                  className={`flex items-center gap-3 rounded-md p-3 ${done ? "bg-status-normal-bg" : "bg-bg-page"}`}
+                >
+                  <div className="flex-1">
+                    <p className="type-body-strong">
+                      {r.type === "ttd" ? "Tablet tambah darah" : "Kontrol ANC berikutnya"}
+                    </p>
+                    <p className="type-small text-text-secondary">
+                      {r.dueOn ? `${formatDate(r.dueOn)} · ` : ""}
+                      {r.label}
+                    </p>
+                    {r.type === "anc" && (
+                      <form action={deleteReminder}>
+                        <input type="hidden" name="id" value={r.id} />
+                        <Button type="submit" variant="ghost" className="-ml-5">
+                          Hapus
+                        </Button>
+                      </form>
+                    )}
+                  </div>
+                  <form action={toggleReminder}>
+                    <input type="hidden" name="id" value={r.id} />
+                    <ChipButton type="submit" state={done ? "done" : "default"} aria-pressed={done}>
+                      Sudah
+                    </ChipButton>
+                  </form>
                 </div>
-                <form action={toggleReminder}>
-                  <input type="hidden" name="id" value={r.id} />
-                  <ChipButton type="submit" state={done ? "done" : "default"} aria-pressed={done}>
-                    Sudah
-                  </ChipButton>
-                </form>
-              </div>
-            );
-          })}
-          <AncReminderForm minDate={date} />
-        </Card>
-
-        <section className="flex flex-col gap-3">
-          <h2 className="type-title">Materi untuk trimester {gestation.trimester}</h2>
-          {list.length === 0 && <p className="type-body text-text-secondary">Materi sedang disiapkan.</p>}
-          {list.map((l) => (
-            <LessonLink key={l.slug} lesson={l} done={completed.has(l.slug)} />
-          ))}
-        </section>
-        <Disclaimer pregnant />
+              );
+            })}
+            <AncReminderForm minDate={date} />
+          </Card>
+          <IsiPiringku />
+        </div>
+        <div className="lg:col-span-2">
+          <Disclaimer pregnant />
+        </div>
       </main>
     </>
   );

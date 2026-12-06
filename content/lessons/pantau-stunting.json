@@ -7,6 +7,7 @@
   "stage": "pantau",
   "order": 10,
   "title": "Pantau tumbuh kembang dan cegah stunting",
+  "shortTitle": "Pantau stunting",
   "minutes": 3,
   "cards": [
     {

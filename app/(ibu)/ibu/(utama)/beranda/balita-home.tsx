@@ -1,11 +1,12 @@
 import { BrandBar, Disclaimer, DraftNote } from "@/components/ibu/app-bar";
 import { ChildPicker } from "@/components/ibu/child-picker";
 import { IsiPiringku } from "@/components/ibu/isi-piringku";
+import { LearningPathPills } from "@/components/ibu/learning-path";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Chip } from "@/components/ui/chip";
 import { EmptyState } from "@/components/ui/empty-state";
-import { ProgressBar } from "@/components/ui/progress-bar";
+import { ProgressBar, ProgressRing } from "@/components/ui/progress-bar";
 import { clinicalRules } from "@/config/clinical-rules";
 import { features } from "@/config/features";
 import type { Profile } from "@/lib/auth/require-role";
@@ -23,7 +24,7 @@ export async function BalitaHome({ profile }: { profile: Profile }) {
     return (
       <>
         <BrandBar />
-        <main className="px-4 py-5">
+        <main className="px-4 py-5 lg:px-8 lg:py-8">
           <EmptyState
             title="Belum ada data anak"
             body="Isi nama dan tanggal lahir anak untuk mulai."
@@ -35,24 +36,29 @@ export async function BalitaHome({ profile }: { profile: Profile }) {
   }
   const [keys, progress] = await Promise.all([foodKeysOn(child.id, date), listProgress(profile.id)]);
   const months = ageMonths(daysBetween(child.birthDate, date));
+  const context = { track: "balita", months, trimester: null } as const;
   const completed = new Set(progress.filter((p) => p.completedAt).map((p) => p.lessonSlug));
-  const track = lessonsFor({ track: "balita", months, trimester: null });
+  const track = lessonsFor(context);
   const doneCount = track.filter((l) => completed.has(l.slug)).length;
-  const lesson = nextLesson({ track: "balita", months, trimester: null }, completed);
+  const lesson = nextLesson(context, completed);
   const mdd = computeMdd(foodItems().filter((f) => keys.includes(f.key)));
   const suggestion = suggestFood(mdd, foodItems());
   const groups = [...FOOD_GROUPS].sort(
     (a, b) => Number(mdd.emptyGroups.includes(a.id)) - Number(mdd.emptyGroups.includes(b.id)),
   );
   const tip = tips()[daysBetween("2026-01-01", date) % tips().length] ?? tips()[0];
+  const target = clinicalRules.mdd.minGroups;
+  const targetAt = `${(target / FOOD_GROUPS.length) * 100}%`;
 
   return (
     <>
       <BrandBar />
-      <main className="flex flex-col gap-4 px-4 py-5">
-        <div className="flex flex-col items-start gap-1">
-          <h1 className="type-heading-lg">Halo, {profile.fullName}</h1>
-          <p className="type-body text-text-secondary">Belajar gizi seimbang untuk si kecil, 3 menit sehari.</p>
+      <main className="flex flex-col gap-4 px-4 py-5 lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-6 lg:px-8 lg:py-8">
+        <div className="flex flex-col items-start gap-1 lg:col-span-2 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <h1 className="type-heading-lg lg:type-hero">Halo, {profile.fullName}</h1>
+            <p className="type-body text-text-secondary">Belajar gizi seimbang untuk si kecil, 3 menit sehari.</p>
+          </div>
           <ChildPicker
             selectedId={child.id}
             options={all.map((c) => ({
@@ -62,78 +68,131 @@ export async function BalitaHome({ profile }: { profile: Profile }) {
           />
         </div>
 
-        {lesson && (
-          <Card tone="subtle" className="flex flex-col gap-2 p-4">
-            <p className="type-caption text-action-primary">LANJUTKAN BELAJAR</p>
-            <h2 className="type-title">
-              Materi {lesson.order} · {lesson.title}
-            </h2>
-            <p className="type-small text-text-secondary">
-              {lesson.cards.length} kartu · sekitar {lesson.minutes} menit · {doneCount}/{track.length} materi selesai
-            </p>
-            <ProgressBar value={track.length ? doneCount / track.length : 0} label="Materi selesai" />
-            <ButtonLink href={`/ibu/belajar/${lesson.slug}`}>Lanjut belajar</ButtonLink>
-          </Card>
-        )}
-
-        <Card className="flex flex-col gap-3 p-4">
-          <h2 className="type-title">Keragaman pangan hari ini</h2>
-          {mddApplies(months) ? (
-            <>
-              <p className="flex items-center gap-3">
-                <span className="type-display text-text-brand">{mdd.score}/8</span>
-                <span className="type-small text-text-secondary">
-                  kelompok pangan
-                  <br />
-                  target minimal {clinicalRules.mdd.minGroups}
-                </span>
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {groups.map((g) => (
-                  <Chip key={g.id} state={mdd.presentGroups.includes(g.id) ? "done" : "default"}>
-                    {g.shortLabel}
-                  </Chip>
-                ))}
+        <div className="flex flex-col gap-4 lg:gap-6">
+          <Card tone="subtle" className="flex items-center gap-6 p-4 lg:p-6">
+            <div className="flex flex-1 flex-col gap-2">
+              {lesson ? (
+                <>
+                  <p className="type-caption text-action-primary">LANJUTKAN BELAJAR</p>
+                  <h2 className="type-title lg:type-heading">
+                    Materi {lesson.order} · {lesson.title}
+                  </h2>
+                  <p className="type-small text-text-secondary">
+                    {lesson.cards.length} kartu · sekitar {lesson.minutes} menit, lalu kuis {lesson.quiz.length} soal
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="type-caption text-action-primary">JALUR BELAJAR</p>
+                  <h2 className="type-title lg:type-heading">Semua materi untuk usia ini sudah selesai</h2>
+                  <p className="type-small text-text-secondary">Ulangi kuis kapan saja untuk mengingat lagi.</p>
+                </>
+              )}
+              <div className="lg:hidden">
+                <ProgressBar value={track.length ? doneCount / track.length : 0} label="Materi selesai" />
+                <p className="mt-1 type-caption text-text-secondary">
+                  {doneCount} dari {track.length} materi selesai
+                </p>
               </div>
-              {mdd.achieved ? (
-                <div className="rounded-md bg-status-normal-bg p-3">
-                  <p className="type-body-strong">Target hari ini tercapai.</p>
-                </div>
-              ) : (
-                suggestion && (
-                  <div className="rounded-md bg-bg-warm p-3">
-                    <p className="type-body-strong">Tinggal {mdd.remaining} kelompok lagi.</p>
-                    <p className="type-body">Coba {suggestion.food.name.toLowerCase()} untuk makan berikutnya.</p>
-                  </div>
-                )
-              )}
-              {!mdd.achieved && suggestion?.hasRecipe ? (
-                <ButtonLink variant="secondary" href={`/ibu/resep?bahan=${suggestion.food.key}`}>
-                  Lihat resep {suggestion.food.name.toLowerCase()}
+              <div className="mt-1 flex flex-wrap gap-3">
+                {lesson && <ButtonLink href={`/ibu/belajar/${lesson.slug}`}>Lanjut belajar</ButtonLink>}
+                <ButtonLink variant="secondary" href="/ibu/belajar" className="max-lg:hidden">
+                  Lihat semua materi
                 </ButtonLink>
-              ) : (
-                <ButtonLink variant="secondary" href="/ibu/catat">
-                  Catat makan
-                </ButtonLink>
-              )}
-              <p className="type-caption text-text-secondary">Sumber: {clinicalRules.mdd.source}</p>
-            </>
-          ) : (
-            <p className="type-body">Skor keragaman pangan dihitung untuk anak usia 6–23 bulan.</p>
-          )}
-        </Card>
+              </div>
+            </div>
+            <div className="max-lg:hidden">
+              <ProgressRing done={doneCount} total={track.length} label="Materi selesai" />
+            </div>
+          </Card>
 
-        {features.isiPiringkuBalita && <IsiPiringku />}
+          <Card className="hidden flex-col gap-4 p-6 lg:flex">
+            <h2 className="type-title">Jalur belajar untuk {months} bulan</h2>
+            <LearningPathPills lessons={track} done={completed} current={lesson?.slug ?? null} />
+          </Card>
+        </div>
+
+        <div className="flex flex-col gap-4 lg:gap-6">
+          <Card className="flex flex-col gap-3 p-4 lg:p-5">
+            <h2 className="type-title">Keragaman pangan hari ini</h2>
+            {mddApplies(months) ? (
+              <>
+                <p className="flex items-center gap-3">
+                  <span className="type-display text-text-brand">{mdd.score}/8</span>
+                  <span className="type-small text-text-secondary">
+                    kelompok pangan
+                    <br />
+                    target hari ini: minimal {target}
+                  </span>
+                </p>
+                <div className="relative pb-5">
+                  <ProgressBar value={mdd.score / FOOD_GROUPS.length} label="Kelompok pangan hari ini" />
+                  <span aria-hidden className="absolute -top-1 h-4 w-0.5 bg-accent-warm" style={{ left: targetAt }} />
+                  <span
+                    aria-hidden
+                    className="absolute top-4 -translate-x-1/2 type-caption text-status-risiko-fg"
+                    style={{ left: targetAt }}
+                  >
+                    target {target}
+                  </span>
+                </div>
+                {keys.length === 0 ? (
+                  <p className="rounded-md bg-bg-page p-3 type-body">
+                    Belum ada catatan hari ini. Catat makan pertama si kecil.
+                  </p>
+                ) : (
+                  <div className="flex flex-wrap gap-2">
+                    {groups.map((g) => (
+                      <Chip key={g.id} state={mdd.presentGroups.includes(g.id) ? "done" : "default"}>
+                        {g.shortLabel}
+                        {!mdd.presentGroups.includes(g.id) && <span className="sr-only"> (belum)</span>}
+                      </Chip>
+                    ))}
+                  </div>
+                )}
+                {mdd.achieved ? (
+                  <p className="rounded-md bg-status-normal-bg p-3 type-body-strong">Target hari ini tercapai.</p>
+                ) : (
+                  keys.length > 0 &&
+                  suggestion && (
+                    <p className="rounded-md bg-bg-warm p-3 type-body">
+                      <span className="type-body-strong">Tinggal {mdd.remaining} kelompok lagi. </span>
+                      Coba {suggestion.food.name.toLowerCase()} untuk makan berikutnya.
+                    </p>
+                  )
+                )}
+                <div className="flex flex-wrap gap-3">
+                  {!mdd.achieved && keys.length > 0 && suggestion?.hasRecipe ? (
+                    <ButtonLink href={`/ibu/resep?bahan=${suggestion.food.key}`}>
+                      Lihat resep {suggestion.food.name.toLowerCase()}
+                    </ButtonLink>
+                  ) : (
+                    <ButtonLink variant={keys.length ? "secondary" : "primary"} href="/ibu/catat">
+                      Catat makan
+                    </ButtonLink>
+                  )}
+                </div>
+                <p className="type-caption text-text-secondary">Sumber: {clinicalRules.mdd.source}</p>
+              </>
+            ) : (
+              <p className="type-body">Skor keragaman pangan dihitung untuk anak usia 6–23 bulan.</p>
+            )}
+          </Card>
+
+          {months >= features.isiPiringkuMinMonths && <IsiPiringku />}
+        </div>
 
         {tip && (
-          <Card tone="warm" className="flex flex-col gap-1 p-4">
-            <h2 className="type-label">Tips hari ini</h2>
+          <Card tone="warm" className="flex flex-col gap-1 p-4 lg:col-span-2 lg:p-6">
+            <h2 className="type-title">Tips hari ini</h2>
             <p className="type-body">{tip.text}</p>
             <p className="type-caption text-text-secondary">Sumber: {tip.source}</p>
             {tip.draft && <DraftNote />}
           </Card>
         )}
-        <Disclaimer />
+        <div className="lg:col-span-2">
+          <Disclaimer />
+        </div>
       </main>
     </>
   );

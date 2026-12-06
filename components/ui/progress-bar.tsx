@@ -14,6 +14,35 @@ export function ProgressBar({ value, label }: { value: number; label: string }) 
   );
 }
 
+/** Lingkar progres "4/10 selesai" (wireframe W2). */
+export function ProgressRing({ done, total, label }: { done: number; total: number; label: string }) {
+  const value = total ? Math.min(1, done / total) : 0;
+  const circumference = 2 * Math.PI * 42;
+  return (
+    <div role="img" aria-label={`${label}: ${done} dari ${total}`} className="relative size-28 shrink-0">
+      <svg viewBox="0 0 100 100" aria-hidden className="size-full -rotate-90">
+        <circle cx="50" cy="50" r="42" fill="none" strokeWidth="9" className="stroke-bg-surface" />
+        <circle
+          cx="50"
+          cy="50"
+          r="42"
+          fill="none"
+          strokeWidth="9"
+          strokeLinecap="round"
+          strokeDasharray={`${value * circumference} ${circumference}`}
+          className="stroke-border-brand"
+        />
+      </svg>
+      <span aria-hidden className="absolute inset-0 flex flex-col items-center justify-center">
+        <span className="type-heading text-action-primary">
+          {done}/{total}
+        </span>
+        <span className="type-caption text-text-secondary">selesai</span>
+      </span>
+    </div>
+  );
+}
+
 /** Titik posisi kartu/soal: yang aktif lebih panjang. */
 export function StepDots({ total, current }: { total: number; current: number }) {
   return (

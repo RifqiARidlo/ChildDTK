@@ -37,7 +37,7 @@ Dependensi lain: tanya pengguna dulu.
 ```
 app/
   (auth)/masuk/page.tsx, daftar/page.tsx
-  (ibu)/ibu/layout.tsx                 ← bottom nav, guard role=ibu
+  (ibu)/ibu/layout.tsx                 ← guard role=ibu, bilah atas desktop; (utama)/layout.tsx = bilah bawah HP
        onboarding/, beranda/, belajar/, belajar/[slug]/, belajar/[slug]/kuis/,
        resep/, resep/[slug]/, catat/
   (kader)/kader/layout.tsx             ← sidebar, guard role=kader|bidan|admin

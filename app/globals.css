@@ -42,6 +42,7 @@
   --font-body: var(--font-inter), sans-serif;
 
   --container-phone: 480px;
+  --container-page: 1180px;
   --container-dialog: 400px;
 }
 
@@ -50,6 +51,9 @@
 }
 @utility w-sidebar {
   width: 264px;
+}
+@utility type-hero {
+  font: 700 40px/48px var(--font-heading);
 }
 @utility type-display {
   font: 700 32px/40px var(--font-heading);

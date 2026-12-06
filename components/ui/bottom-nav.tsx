@@ -4,7 +4,7 @@ import { BookOpen, House, NotebookPen, Utensils } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const ITEMS = [
+export const IBU_NAV = [
   { href: "/ibu/beranda", label: "Beranda", Icon: House },
   { href: "/ibu/belajar", label: "Belajar", Icon: BookOpen },
   { href: "/ibu/resep", label: "Resep", Icon: Utensils },
@@ -16,9 +16,9 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Navigasi utama"
-      className="sticky bottom-0 grid grid-cols-4 border-t border-border-default bg-bg-surface py-1"
+      className="sticky bottom-0 z-10 grid grid-cols-4 border-t border-border-default bg-bg-surface py-1 lg:hidden"
     >
-      {ITEMS.map(({ href, label, Icon }) => {
+      {IBU_NAV.map(({ href, label, Icon }) => {
         const active = pathname.startsWith(href);
         return (
           <Link

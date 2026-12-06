@@ -20,7 +20,7 @@ export default async function FoodLogPage() {
     return (
       <>
         <TitleBar title="Catat makan" />
-        <main className="px-4 py-5">
+        <main className="px-4 py-5 lg:px-8 lg:py-8">
           <EmptyState
             title="Belum ada data anak"
             body="Catat makan bisa dipakai setelah data anak diisi."
@@ -34,8 +34,8 @@ export default async function FoodLogPage() {
   const months = ageMonths(daysBetween(child.birthDate, date));
   return (
     <>
-      <TitleBar title="Catat makan" />
-      <main className="flex flex-col gap-4 px-4 py-4">
+      <TitleBar title="Catat makan" subtitle="Skor keragaman dihitung dari 8 kelompok pangan WHO/UNICEF." />
+      <main className="flex flex-col gap-4 px-4 py-4 lg:px-8 lg:py-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="type-body-strong">Hari ini · {formatLongDate(date)}</p>
           <ChildPicker

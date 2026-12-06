@@ -30,61 +30,103 @@ export function LessonCards({ slug, cards, months }: { slug: string; cards: Less
       onTouchStart={(e) => setTouchX(e.touches[0]?.clientX ?? null)}
       onTouchEnd={onTouchEnd}
     >
-      <StepDots total={cards.length} current={index} />
+      <div className="lg:hidden">
+        <StepDots total={cards.length} current={index} />
+      </div>
       <div aria-live="polite">
-        <Card className="flex flex-col gap-3 p-5">
-          <p className="type-caption text-text-brand">
-            KARTU {index + 1} DARI {cards.length}
-            {card.table && " · TABEL PER USIA"}
-          </p>
-          <h1 className="type-heading">{card.title}</h1>
+        <Card className="flex flex-col gap-3 p-5 lg:gap-4 lg:p-7">
+          <div className="flex items-center justify-between gap-3">
+            <p className="type-caption text-action-primary">
+              KARTU {index + 1} DARI {cards.length}
+              {card.table && " · TABEL PER USIA"}
+            </p>
+            <div className="max-lg:hidden">
+              <StepDots total={cards.length} current={index} />
+            </div>
+          </div>
+          <h2 className="type-heading lg:type-heading-lg">{card.title}</h2>
           <p className="type-body">{card.body}</p>
           {card.table && (
-            <div className="overflow-hidden rounded-md border border-border-default">
-              <table className="w-full border-collapse text-left">
-                <thead className="bg-bg-page type-label">
-                  <tr>
-                    {card.table.columns.map((c) => (
-                      <th key={c} scope="col" className="px-3 py-2.5 font-semibold">
-                        {c}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {card.table.rows.map((r) => {
-                    const active = r === personal;
-                    return (
-                      <tr key={r.cells[0]} className={active ? "bg-bg-subtle type-label" : "type-small"}>
-                        {r.cells.map((cell, i) => (
-                          <td key={i} className="px-3 py-2.5 align-top">
-                            {cell}
-                            {active && i === 0 && <span className="sr-only"> (usia anak Anda)</span>}
-                          </td>
+            <>
+              <ul className="flex flex-col gap-2 sm:hidden">
+                {card.table.rows.map((r) => {
+                  const active = r === personal;
+                  return (
+                    <li
+                      key={r.cells[0]}
+                      className={`rounded-md p-3 ${active ? "border-thick border-border-brand bg-bg-subtle" : "border border-border-default"}`}
+                    >
+                      <p className="type-body-strong">
+                        {r.cells[0]}
+                        {active && <span className="type-caption text-action-primary"> · usia anak Anda</span>}
+                      </p>
+                      <dl className="mt-1 flex flex-col gap-1">
+                        {r.cells.slice(1).map((cell, i) => (
+                          <div key={i}>
+                            <dt className="type-caption text-text-secondary">{card.table?.columns[i + 1]}</dt>
+                            <dd className="type-small">{cell}</dd>
+                          </div>
                         ))}
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+                      </dl>
+                    </li>
+                  );
+                })}
+              </ul>
+              <div className="relative overflow-hidden rounded-md border border-border-default max-sm:hidden">
+                <table className="w-full border-collapse text-left">
+                  <thead className="bg-bg-page type-label text-text-secondary">
+                    <tr>
+                      {card.table.columns.map((c) => (
+                        <th key={c} scope="col" className="px-3 py-2.5 font-semibold">
+                          {c}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {card.table.rows.map((r) => {
+                      const active = r === personal;
+                      return (
+                        <tr
+                          key={r.cells[0]}
+                          className={`border-t border-border-default ${active ? "bg-bg-subtle type-label" : "type-small"}`}
+                        >
+                          {r.cells.map((cell, i) => (
+                            <td key={i} className="px-3 py-3 align-top">
+                              {cell}
+                              {active && i === 0 && (
+                                <span className="block type-caption text-action-primary">usia anak Anda</span>
+                              )}
+                            </td>
+                          ))}
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </>
           )}
           {personal && (
             <p className="rounded-md bg-bg-subtle p-3 type-body">
-              Anak Anda {months} bulan: {personal.personal}
+              <span className="type-body-strong">Anak Anda {months} bulan:</span> {personal.personal}
             </p>
           )}
           <p className="rounded-sm bg-bg-page p-3 type-caption text-text-secondary">Sumber: {card.source}</p>
         </Card>
       </div>
-      <div className="grid grid-cols-2 gap-3">
-        <Button variant="secondary" disabled={index === 0} onClick={() => setIndex(index - 1)}>
+      <div className="grid grid-cols-2 gap-3 lg:flex lg:justify-start">
+        <Button variant="secondary" disabled={index === 0} onClick={() => setIndex(index - 1)} className="lg:min-w-40">
           Kembali
         </Button>
         {last ? (
-          <ButtonLink href={`/ibu/belajar/${slug}/kuis`}>Mulai kuis</ButtonLink>
+          <ButtonLink href={`/ibu/belajar/${slug}/kuis`} className="lg:min-w-40">
+            Mulai kuis
+          </ButtonLink>
         ) : (
-          <Button onClick={() => setIndex(index + 1)}>Lanjut</Button>
+          <Button onClick={() => setIndex(index + 1)} className="lg:min-w-40">
+            Lanjut
+          </Button>
         )}
       </div>
     </div>
