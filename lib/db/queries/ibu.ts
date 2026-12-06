@@ -2,7 +2,7 @@ import "server-only";
 import { and, asc, desc, eq, isNull } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { db } from "@/lib/db/client";
-import { children, foodLogs, lessonProgress, pregnancies, reminders } from "@/lib/db/schema";
+import { children, foodLogs, lessonProgress, measurements, pregnancies, reminders } from "@/lib/db/schema";
 
 export const CHILD_COOKIE = "anak";
 
@@ -57,4 +57,11 @@ export function listReminders(profileId: string) {
     .from(reminders)
     .where(eq(reminders.profileId, profileId))
     .orderBy(asc(reminders.type), asc(reminders.dueOn));
+}
+
+/** Stretch 1: hasil ukur dari kader untuk anak milik ibu ini (hanya-baca). Urut dari terlama. */
+export async function myChildMeasurements(profileId: string, childId: string) {
+  const child = await getMyChild(profileId, childId);
+  if (!child) return [];
+  return db().select().from(measurements).where(eq(measurements.childId, child.id)).orderBy(asc(measurements.measuredOn));
 }

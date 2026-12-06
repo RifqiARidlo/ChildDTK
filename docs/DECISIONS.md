@@ -61,6 +61,6 @@ Dokumen hidup. Setiap keputusan klinis/produk yang memengaruhi kode tercatat di 
 
 _Isi di sini bila agent/tim menemukan ide di luar PRD._
 
-- Menu ibu versi wireframe Nayla: Beranda · Pantau Tumbuh · Edukasi (sub-tab Materi, Resep MP-ASI, Catat Makan) · Lainnya (jalur ibu hamil, Set Isi Piringku P3, Sumber pedoman W10, Tentang). "Pantau Tumbuh" untuk ibu belum ada di PRD.
+- Menu ibu versi wireframe Nayla: Beranda · Pantau Tumbuh · Edukasi (sub-tab Materi, Resep MP-ASI, Catat Makan) · Lainnya (jalur ibu hamil, Set Isi Piringku P3, Sumber pedoman W10, Tentang). "Pantau Tumbuh" untuk ibu belum ada di PRD. **Disesuaikan 6 Des 2026:** navigasi tetap D-011 (Figma); "Pantau Tumbuh" dibuat sebagai halaman `/ibu/tumbuh` + kartu beranda, "Sumber pedoman" di `/sumber` (tautan dari Belajar). Sub-tab Edukasi dan menu Lainnya tidak dibuat.
 - Aturan praktik makan tambahan dari IYCF 2021: tidak makan sayur/buah kemarin (ZVF), minuman manis (SwB), makanan tidak sehat (UFC); pertanyaan status menyusu untuk frekuensi makan anak yang tidak menyusu (O-11).
 - PRD §4.4 "P3 — Set fisik" (puzzle, piring silikon, kartu panduan, QR, protokol uji) dari draf Mia.

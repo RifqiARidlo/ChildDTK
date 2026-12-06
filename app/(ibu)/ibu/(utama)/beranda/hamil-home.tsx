@@ -1,6 +1,5 @@
 import { BrandBar, Disclaimer } from "@/components/ibu/app-bar";
 import { IsiPiringku } from "@/components/ibu/isi-piringku";
-import { plateLinks } from "@/lib/isi-piringku";
 import { LessonLink } from "@/components/ibu/lesson-link";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -13,6 +12,7 @@ import type { Profile } from "@/lib/auth/require-role";
 import { formatDate, today } from "@/lib/date";
 import { activePregnancy, listProgress, listReminders } from "@/lib/db/queries/ibu";
 import { gestationalAge } from "@/lib/domain/age";
+import { plateLinks } from "@/lib/isi-piringku";
 import { lessonsFor } from "@/lib/recommend";
 import { deleteReminder, toggleReminder } from "../../actions";
 import { AncReminderForm } from "./anc-reminder-form";

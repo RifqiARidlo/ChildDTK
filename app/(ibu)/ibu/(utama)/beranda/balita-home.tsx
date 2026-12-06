@@ -1,7 +1,8 @@
+import Link from "next/link";
 import { BrandBar, Disclaimer, DraftNote } from "@/components/ibu/app-bar";
 import { ChildPicker } from "@/components/ibu/child-picker";
+import { GrowthSummary } from "@/components/ibu/growth-summary";
 import { IsiPiringku } from "@/components/ibu/isi-piringku";
-import { plateLinks } from "@/lib/isi-piringku";
 import { LearningPathPills } from "@/components/ibu/learning-path";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -12,10 +13,11 @@ import { clinicalRules } from "@/config/clinical-rules";
 import { features } from "@/config/features";
 import type { Profile } from "@/lib/auth/require-role";
 import { foodItems, tips } from "@/lib/content";
-import { today } from "@/lib/date";
-import { foodKeysOn, listProgress, selectedChild } from "@/lib/db/queries/ibu";
+import { formatDate, today } from "@/lib/date";
+import { foodKeysOn, listProgress, myChildMeasurements, selectedChild } from "@/lib/db/queries/ibu";
 import { ageMonths, daysBetween } from "@/lib/domain/age";
 import { computeMdd, FOOD_GROUPS, mddApplies } from "@/lib/domain/mdd";
+import { plateLinks } from "@/lib/isi-piringku";
 import { lessonsFor, nextLesson, suggestFood } from "@/lib/recommend";
 
 export async function BalitaHome({ profile }: { profile: Profile }) {
@@ -35,7 +37,12 @@ export async function BalitaHome({ profile }: { profile: Profile }) {
       </>
     );
   }
-  const [keys, progress] = await Promise.all([foodKeysOn(child.id, date), listProgress(profile.id)]);
+  const [keys, progress, growth] = await Promise.all([
+    foodKeysOn(child.id, date),
+    listProgress(profile.id),
+    myChildMeasurements(profile.id, child.id),
+  ]);
+  const lastMeasured = growth.at(-1);
   const months = ageMonths(daysBetween(child.birthDate, date));
   const context = { track: "balita", months, trimester: null } as const;
   const completed = new Set(progress.filter((p) => p.completedAt).map((p) => p.lessonSlug));
@@ -178,6 +185,21 @@ export async function BalitaHome({ profile }: { profile: Profile }) {
             ) : (
               <p className="type-body">Skor keragaman pangan dihitung untuk anak usia 6–23 bulan.</p>
             )}
+          </Card>
+
+          <Card className="flex flex-col gap-2 p-4 lg:p-5">
+            <h2 className="type-title">Pantau tumbuh</h2>
+            {lastMeasured ? (
+              <>
+                <p className="type-small text-text-secondary">Hasil ukur kader, {formatDate(lastMeasured.measuredOn)}</p>
+                <GrowthSummary measurement={lastMeasured} />
+              </>
+            ) : (
+              <p className="type-body">Belum ada hasil ukur dari Posyandu. Bawa anak ditimbang setiap bulan.</p>
+            )}
+            <Link href="/ibu/tumbuh" className="inline-flex min-h-12 items-center type-body-strong text-action-primary">
+              {lastMeasured ? "Lihat grafik dan riwayat" : "Buka Pantau tumbuh"}
+            </Link>
           </Card>
 
           {months >= features.isiPiringkuMinMonths && <IsiPiringku links={plateLinks({ withRecipes: true })} />}

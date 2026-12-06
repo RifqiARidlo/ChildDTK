@@ -46,6 +46,7 @@ Target: MVP yang bisa didemokan end-to-end oleh orang di luar tim, memakai data 
 | I-08 | Detail resep: bahan, langkah, porsi, energi & protein per porsi, sumber | belum ada frame | Nilai gizi dari buku resep Kemenkes atau dihitung dari TKPI 2017; bila tidak ada, "belum dihitung" (O-07 diputuskan) |
 | I-05 | Catat makan + skor keragaman 8 kelompok | `58:136` | Pemetaan bahan → kelompok untuk ≥100 bahan; skor benar di 10 kasus uji; saran resep untuk kelompok kosong |
 | I-06 | Beranda ibu hamil: usia kehamilan dari HPHT, pengingat TTD & ANC in-app, materi per trimester | `58:272` | Usia kehamilan & trimester benar; pengingat bisa diatur dan ditandai selesai |
+| I-10 | Pantau tumbuh: hasil ukur terakhir dari kader (kategori teks + z-score, bahasa sehari-hari), grafik PB/TB, riwayat; hanya-baca (usulan menu Nayla, disesuaikan ke navigasi D-011) | belum ada frame — ikuti gaya I-01 | Hanya anak milik ibu itu; kosong bila belum diukur kader; tidak ada tombol ubah |
 
 *Isi Piringku hanya untuk anak ≥ 24 bulan dan jalur ibu hamil (O-05, diputuskan 6 Des 2026).
 
@@ -83,7 +84,7 @@ Laporan (K-08) masuk cakupan sejak 6 Des 2026.
 
 ## 6. Stretch (hanya bila MVP lulus dan pengguna setuju)
 
-1. Ibu melihat hasil ukur anak dari kader (read-only).
+1. ~~Ibu melihat hasil ukur anak dari kader (read-only).~~ Dikerjakan 6 Des 2026 atas persetujuan pengguna: halaman **Pantau tumbuh** (`/ibu/tumbuh`) dan kartu di beranda balita.
 2. Endpoint penerima data alat ukur IoT + ekspor FHIR Observation.
 3. Chatbot tanya-jawab dari materi terkurasi (RAG) dengan penolakan di luar cakupan.
 4. PWA offline untuk materi.
