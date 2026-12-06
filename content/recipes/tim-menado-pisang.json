@@ -1,0 +1,73 @@
+{
+  "slug": "tim-menado-pisang",
+  "draft": false,
+  "title": "Tim Menado pisang",
+  "ageMonths": [
+    9,
+    11
+  ],
+  "minutes": null,
+  "portions": null,
+  "ingredients": [
+    {
+      "foodKey": "jagung-muda",
+      "grams": 25,
+      "tkpiCode": "AR015",
+      "text": "25 gr jagung muda, tumbuk kasar"
+    },
+    {
+      "foodKey": "labu-kuning",
+      "grams": 25,
+      "tkpiCode": "DR122",
+      "text": "25 gr labu kuning, potong dadu"
+    },
+    {
+      "foodKey": "pisang",
+      "grams": 25,
+      "tkpiCode": "ER074",
+      "text": "25 gr pisang ambon, potong tipis"
+    },
+    {
+      "foodKey": "ikan",
+      "grams": 20,
+      "tkpiCode": null,
+      "text": "20 gr ikan segar, cincang"
+    },
+    {
+      "foodKey": "tahu",
+      "grams": 25,
+      "tkpiCode": "CP061",
+      "text": "25 gr tahu, potong-potong"
+    },
+    {
+      "foodKey": "kangkung",
+      "grams": 15,
+      "tkpiCode": "DR100",
+      "text": "15 gr daun kangkung, iris tipis"
+    },
+    {
+      "foodKey": "tomat",
+      "grams": 10,
+      "tkpiCode": "DR161",
+      "text": "10 gr tomat, buang kulit"
+    }
+  ],
+  "extras": [
+    "1 sdt minyak kelapa",
+    "75 cc (1/3 gelas belimbing) kaldu"
+  ],
+  "steps": [
+    "Letakkan jagung muda, labu kuning, ikan segar, dan tahu pada mangkok tim.",
+    "Tambahkan air kaldu, tim hingga matang.",
+    "Masukkan pisang ambon, daun kangkung, tomat, dan minyak kelapa, tim hingga matang.",
+    "Angkat, siap dihidangkan."
+  ],
+  "nutrition": {
+    "energyKcal": 151.7,
+    "proteinG": 7.8,
+    "fatG": 7.6,
+    "per": "resep",
+    "basis": "buku"
+  },
+  "source": "Permenkes No. 41/2014 tentang Pedoman Gizi Seimbang, Tabel Resep MP-ASI Lokal, hlm. 67"
+}

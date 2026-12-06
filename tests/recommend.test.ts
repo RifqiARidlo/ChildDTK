@@ -13,13 +13,20 @@ describe("filter resep", () => {
     expect(animal.indexOf(false) === -1 || animal.lastIndexOf(true) < animal.indexOf(false)).toBe(true);
   });
   it("usia", () => {
-    expect(slugs({ ageRange: [6, 8] })).toHaveLength(6);
-    expect(slugs({ ageRange: [9, 11] })).toHaveLength(6);
+    expect(slugs({ ageRange: [6, 8] })).toHaveLength(11);
+    expect(slugs({ ageRange: [9, 11] })).toHaveLength(11);
     expect(slugs({ ageRange: [12, 23] })).toHaveLength(8);
   });
   it("bahan dan pencarian digabung", () => {
     expect(slugs({ foods: ["tempe"] }).sort()).toEqual(
-      ["bubur-ikan-jagung", "nasi-ikan-kuah-kuning", "nugget-tempe-ayam-sayuran"].sort(),
+      [
+        "bubur-ikan-jagung",
+        "bubur-tepung-jagung-ikan-tempe",
+        "nasi-ikan-kuah-kuning",
+        "nasi-tim-kangkung-saus-pepaya",
+        "nasi-tim-tempe",
+        "nugget-tempe-ayam-sayuran",
+      ].sort(),
     );
     expect(slugs({ search: "KANJU" })).toEqual(["bubur-kanju-rumbi-ayam-udang"]);
     expect(slugs({ foods: ["tempe"], search: "nugget" })).toEqual(["nugget-tempe-ayam-sayuran"]);

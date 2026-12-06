@@ -1,0 +1,61 @@
+{
+  "slug": "bubur-singkong-ikan-tahu-saus-jeruk",
+  "draft": false,
+  "title": "Bubur singkong ikan dan tahu saus jeruk",
+  "ageMonths": [
+    6,
+    8
+  ],
+  "minutes": null,
+  "portions": null,
+  "ingredients": [
+    {
+      "foodKey": "singkong",
+      "grams": 30,
+      "tkpiCode": "BR016",
+      "text": "30 gr singkong putih, rebus dan haluskan"
+    },
+    {
+      "foodKey": "ikan",
+      "grams": 10,
+      "tkpiCode": null,
+      "text": "10 gr (1 sdm datar) daging ikan, cincang halus"
+    },
+    {
+      "foodKey": "tahu",
+      "grams": 10,
+      "tkpiCode": "CP061",
+      "text": "10 gr (1 sdm datar) tahu, haluskan"
+    },
+    {
+      "foodKey": "bayam",
+      "grams": 20,
+      "tkpiCode": "DR008",
+      "text": "20 gr daun bayam, potong halus"
+    },
+    {
+      "foodKey": "jeruk",
+      "grams": 50,
+      "tkpiCode": "ER039",
+      "text": "50 gr jeruk manis, ambil sarinya, sisihkan"
+    }
+  ],
+  "extras": [
+    "1 1/2 sdt minyak kelapa",
+    "100 cc (1/2 gelas belimbing) kaldu asli",
+    "Kaldu: tulang ayam/ceker ayam/kepala dan tulang ikan/potongan wortel, daun bawang, seledri, bawang bombay/kulit udang; tambahkan air secukupnya, didihkan, lalu kecilkan api dan biarkan 1–2 jam"
+  ],
+  "steps": [
+    "Rebus air kaldu, masukkan singkong putih, daging ikan, tahu, dan minyak kelapa, aduk-aduk hingga setengah matang.",
+    "Masukkan daun bayam, aduk hingga matang. Jika airnya mengental dapat ditambahkan air matang.",
+    "Angkat, lalu saring halus atau diblender. Sebelum disajikan tambahkan saus jeruk."
+  ],
+  "nutrition": {
+    "energyKcal": 155.9,
+    "proteinG": 4.6,
+    "fatG": 8.2,
+    "per": "resep",
+    "basis": "buku"
+  },
+  "source": "Permenkes No. 41/2014 tentang Pedoman Gizi Seimbang, Tabel Resep MP-ASI Lokal, hlm. 64"
+}

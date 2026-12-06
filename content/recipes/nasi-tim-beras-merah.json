@@ -1,0 +1,55 @@
+{
+  "slug": "nasi-tim-beras-merah",
+  "draft": false,
+  "title": "Nasi tim beras merah",
+  "ageMonths": [
+    9,
+    11
+  ],
+  "minutes": null,
+  "portions": null,
+  "ingredients": [
+    {
+      "foodKey": "nasi-beras-merah",
+      "grams": 20,
+      "tkpiCode": null,
+      "text": "20 gr beras merah, masak dengan air hingga lunak"
+    },
+    {
+      "foodKey": "ikan",
+      "grams": 20,
+      "tkpiCode": null,
+      "text": "20 gr ikan segar, cincang"
+    },
+    {
+      "foodKey": "wortel",
+      "grams": 15,
+      "tkpiCode": "DR166",
+      "text": "15 gr wortel, parut"
+    },
+    {
+      "foodKey": "tomat",
+      "grams": 10,
+      "tkpiCode": "DR161",
+      "text": "10 gr tomat, buang kulitnya"
+    }
+  ],
+  "extras": [
+    "75 cc (1/3 gelas belimbing) santan encer",
+    "Dapat ditambahkan daun bawang, seledri, bawang bombay"
+  ],
+  "steps": [
+    "Letakkan nasi merah dan ikan segar pada wadah tim.",
+    "Tambahkan santan, tim hingga matang.",
+    "Tambahkan wortel dan tomat, tim hingga matang.",
+    "Siap dihidangkan."
+  ],
+  "nutrition": {
+    "energyKcal": 176.8,
+    "proteinG": 6.1,
+    "fatG": 8.6,
+    "per": "resep",
+    "basis": "buku"
+  },
+  "source": "Permenkes No. 41/2014 tentang Pedoman Gizi Seimbang, Tabel Resep MP-ASI Lokal, hlm. 68"
+}

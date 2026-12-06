@@ -40,10 +40,12 @@ describe("content/", () => {
     for (const r of recipes())
       for (const i of r.ingredients) if (i.tkpiCode) expect(codes.has(i.tkpiCode), `${r.slug}/${i.foodKey}`).toBe(true);
   });
-  it("nilai gizi dari buku hanya untuk resep bersumber buku Kemenkes", () => {
+  it("nilai gizi dari buku hanya untuk resep bersumber buku Kemenkes atau PGS", () => {
     for (const r of recipes())
-      if (r.nutrition?.basis === "buku") expect(r.source, r.slug).toMatch(/^Kemenkes RI \(20\d\d\), Buku Resep/);
+      if (r.nutrition?.basis === "buku")
+        expect(r.source, r.slug).toMatch(/^(Kemenkes RI \(20\d\d\), Buku Resep|Permenkes No\. 41\/2014)/);
   });
+  it("≥ 30 resep (I-04)", () => expect(recipes().length).toBeGreaterThanOrEqual(30));
 });
 
 describe("skema menolak konten cacat", () => {

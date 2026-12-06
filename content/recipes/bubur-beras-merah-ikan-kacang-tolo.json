@@ -1,0 +1,60 @@
+{
+  "slug": "bubur-beras-merah-ikan-kacang-tolo",
+  "draft": false,
+  "title": "Bubur beras merah ikan dan kacang tolo",
+  "ageMonths": [
+    6,
+    8
+  ],
+  "minutes": null,
+  "portions": null,
+  "ingredients": [
+    {
+      "foodKey": "nasi-beras-merah",
+      "grams": null,
+      "tkpiCode": "AP005",
+      "text": "15 gr beras merah / 30 gr nasi beras merah"
+    },
+    {
+      "foodKey": "ikan",
+      "grams": 10,
+      "tkpiCode": null,
+      "text": "10 gr (1 sdm datar) ikan, haluskan"
+    },
+    {
+      "foodKey": "kacang-tolo",
+      "grams": 10,
+      "tkpiCode": "CR033",
+      "text": "10 gr (1 sdm) kacang tolo, haluskan"
+    },
+    {
+      "foodKey": "bayam",
+      "grams": 20,
+      "tkpiCode": "DR008",
+      "text": "20 gr daun bayam, iris tipis"
+    },
+    {
+      "foodKey": "jeruk",
+      "grams": 50,
+      "tkpiCode": "ER039",
+      "text": "50 gr (1 buah sedang) jeruk manis, ambil airnya, sisihkan"
+    }
+  ],
+  "extras": [
+    "1 sdt minyak kelapa"
+  ],
+  "steps": [
+    "Masak beras merah hingga matang.",
+    "Masukkan ikan dan kacang tolo, aduk hingga matang.",
+    "Sesaat sebelum matang, masukkan daun bayam dan minyak kelapa, aduk hingga matang.",
+    "Angkat, hidangkan dengan perasan air jeruk."
+  ],
+  "nutrition": {
+    "energyKcal": 150,
+    "proteinG": 4.9,
+    "fatG": 6.0,
+    "per": "resep",
+    "basis": "buku"
+  },
+  "source": "Permenkes No. 41/2014 tentang Pedoman Gizi Seimbang, Tabel Resep MP-ASI Lokal, hlm. 62"
+}

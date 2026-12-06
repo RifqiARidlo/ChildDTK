@@ -87,7 +87,7 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
                   {recipe.nutrition.fatG !== undefined && ` · ${formatNumber(recipe.nutrition.fatG)} g lemak`}
                 </p>
                 <p className="type-caption text-text-secondary">
-                  {recipe.nutrition.basis === "buku" ? "Angka dari buku resep sumber." : "Dihitung dari TKPI 2017."}
+                  {recipe.nutrition.basis === "buku" ? "Angka dari sumber resep." : "Dihitung dari TKPI 2017."}
                 </p>
               </>
             ) : (

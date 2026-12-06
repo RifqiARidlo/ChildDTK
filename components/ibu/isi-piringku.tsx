@@ -40,7 +40,7 @@ export function IsiPiringku() {
           ))}
         </ul>
       </div>
-      <p className="type-caption text-text-secondary">Sumber: Permenkes No. 41/2014 hlm. 83 · Kemenkes, Isi Piringku</p>
+      <p className="type-caption text-text-secondary">Sumber: Permenkes No. 41/2014 hlm. 84 · Kemenkes, Isi Piringku</p>
       <div className="flex flex-wrap gap-2">
         <Link
           href="/ibu/belajar/isi-piringku"
