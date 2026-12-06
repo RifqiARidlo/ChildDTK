@@ -1,10 +1,10 @@
 "use client";
 
-import { Calendar, ChartLine, ClipboardList, TriangleAlert, Users } from "lucide-react";
+import { Calendar, ChartLine, ClipboardList, TriangleAlert, UserCog, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export function SidebarNav({ canSeeAnc }: { canSeeAnc: boolean }) {
+export function SidebarNav({ canSeeAnc, isAdmin }: { canSeeAnc: boolean; isAdmin: boolean }) {
   const pathname = usePathname();
   const items = [
     { href: "/kader/hari-ini", label: "Hari ini", Icon: Calendar, disabledNote: null },
@@ -17,6 +17,7 @@ export function SidebarNav({ canSeeAnc }: { canSeeAnc: boolean }) {
       disabledNote: canSeeAnc ? null : "khusus bidan",
     },
     { href: "/kader/laporan", label: "Laporan", Icon: ChartLine, disabledNote: "segera" },
+    ...(isAdmin ? [{ href: "/kader/akun", label: "Kelola akun", Icon: UserCog, disabledNote: null }] : []),
   ];
   return (
     <nav

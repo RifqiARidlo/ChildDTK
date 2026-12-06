@@ -49,16 +49,20 @@ export function SelectField({
   error,
   helper,
   children,
+  id,
+  hideLabel = false,
   ...props
-}: FieldProps & ComponentProps<"select">) {
-  const describedBy = `${name}-help`;
+}: FieldProps & { hideLabel?: boolean } & ComponentProps<"select">) {
+  // `id` dipakai bila nama yang sama muncul berkali-kali di satu halaman (mis. per baris tabel).
+  const fieldId = id ?? name;
+  const describedBy = `${fieldId}-help`;
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={name} className="type-label">
+      <label htmlFor={fieldId} className={hideLabel ? "sr-only" : "type-label"}>
         {label}
       </label>
       <select
-        id={name}
+        id={fieldId}
         name={name}
         aria-invalid={Boolean(error)}
         aria-describedby={describedBy}

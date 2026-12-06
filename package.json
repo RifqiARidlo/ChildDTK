@@ -12,7 +12,8 @@
     "test:coverage": "vitest run --coverage",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "seed": "tsx --env-file=.env.local scripts/seed.ts"
+    "seed": "tsx --env-file=.env.local scripts/seed.ts",
+    "akun:buat": "tsx --env-file=.env.local scripts/create-account.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

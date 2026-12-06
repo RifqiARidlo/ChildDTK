@@ -42,6 +42,9 @@ Kata sandi semua akun = nilai `SEED_PASSWORD`.
 | `ibu.balita@example.com` | Ibu, jalur balita |
 | `ibu.hamil@example.com` | Ibu, jalur hamil |
 
+Admin bisa membuat akun lain dan mengubah peran di menu **Kelola akun** (`/kader/akun`). Supabase mengirim email
+konfirmasi untuk akun yang dibuat di sana; bila batas email tercapai, pakai `npm run akun:buat`.
+
 ## Perintah
 
 | Perintah | Guna |
@@ -50,6 +53,7 @@ Kata sandi semua akun = nilai `SEED_PASSWORD`.
 | `npm run test:coverage` | Cakupan `lib/domain` |
 | `npm run db:generate` / `npm run db:migrate` | Buat / jalankan migrasi |
 | `npm run seed` | Isi ulang data contoh |
+| `AKUN_PASSWORD=… npm run akun:buat -- --email … --nama "…" --peran kader [--posyandu <uuid>]` | Buat akun terkonfirmasi tanpa email (lokal; butuh `SUPABASE_SERVICE_ROLE_KEY` di `.env.local`) |
 
 Pratinjau komponen: `/dev/komponen` (hanya mode development).
 

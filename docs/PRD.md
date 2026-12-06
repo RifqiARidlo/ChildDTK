@@ -27,9 +27,9 @@ Target: MVP yang bisa didemokan end-to-end oleh orang di luar tim, memakai data 
 | Peran | Cara dapat akun | Bisa melihat |
 |---|---|---|
 | `ibu` | Daftar sendiri (email + kata sandi) | Hanya data dirinya, anaknya, kehamilannya |
-| `kader` | Dibuat admin (seed/script) | Data anak di Posyandu-nya |
-| `bidan` | Dibuat admin | Data anak & kehamilan di Posyandu-nya + form ANC |
-| `admin` | Seed | Semua (untuk demo & manajemen akun) |
+| `kader` | Dibuat admin (menu Kelola akun, seed, atau `npm run akun:buat`) | Data anak di Posyandu-nya |
+| `bidan` | Dibuat admin (menu Kelola akun) | Data anak & kehamilan di Posyandu-nya + form ANC |
+| `admin` | Seed, atau dibuat admin lain | Semua (untuk demo & manajemen akun) |
 
 ## 4. Cakupan MVP
 
@@ -64,6 +64,7 @@ Target: MVP yang bisa didemokan end-to-end oleh orang di luar tim, memakai data 
 ### 4.3 Lintas peran
 
 - Layout per peran: ibu = bottom nav di HP, bilah atas di desktop (Beranda · Belajar · Resep · Catat; D-011); kader/bidan = sidebar di desktop, bilah atas di HP (Hari ini · Daftar anak · Peringatan · ANC · Laporan*).
+- Admin: menu **Kelola akun** (`/kader/akun`) untuk membuat akun dan mengubah peran/Posyandu (O-10, 6 Des 2026). Kriteria: hanya admin yang bisa membuka; admin tidak bisa menurunkan perannya sendiri; kader/bidan wajib punya Posyandu.
 - State kosong, loading, dan error di setiap halaman data.
 - Disclaimer "edukasi umum, bukan diagnosis" di halaman ibu; "bukan keputusan klinis" di skor prenatal.
 

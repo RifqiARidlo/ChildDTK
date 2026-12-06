@@ -29,6 +29,7 @@ Satu deploy, satu database, dua area berbasis peran. Tidak ada service Python/ML
 | Validasi | `zod` | Semua input Server Action |
 | Test | `vitest` | Unit test `lib/domain`; e2e opsional |
 | Grafik | SVG buatan sendiri (polyline dari tabel LMS) | Tanpa library chart |
+| Alat pendukung (O-18, disetujui pengguna 6 Des 2026) | `@supabase/supabase-js` (peer `@supabase/ssr`; seed dan `akun:buat`), `tsx`, `@vitest/coverage-v8`, `eslint` + `eslint-config-next` | |
 
 Dependensi lain: tanya pengguna dulu.
 
@@ -60,6 +61,7 @@ data/
   tkpi/  tkpi-2017.csv + parse_tkpi.py + SOURCES.md (O-07)
 drizzle/                               ← migrasi
 scripts/seed.ts                        ← akun demo + data fiktif
+scripts/create-account.ts              ← `npm run akun:buat`: akun terkonfirmasi tanpa email (lokal, kunci service role)
 tests/  domain/*.test.ts, fixtures/who-anthro-cases.csv (O-08)
 ```
 

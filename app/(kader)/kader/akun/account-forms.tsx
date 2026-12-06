@@ -1,0 +1,133 @@
+"use client";
+
+import { useActionState } from "react";
+import { Notice } from "@/components/ui/card";
+import { SelectField, TextField } from "@/components/ui/field";
+import { SubmitButton } from "@/components/ui/submit-button";
+import { EMPTY_STATE } from "@/lib/form-state";
+import { createAccount, updateAccount } from "./actions";
+
+type Option = { id: string; name: string };
+
+export const ROLE_OPTIONS = [
+  { value: "ibu", label: "Ibu" },
+  { value: "kader", label: "Kader" },
+  { value: "bidan", label: "Bidan" },
+  { value: "admin", label: "Admin" },
+] as const;
+
+function PosyanduOptions({ posyandu }: { posyandu: Option[] }) {
+  return (
+    <>
+      <option value="">Tidak ada (ibu/admin)</option>
+      {posyandu.map((p) => (
+        <option key={p.id} value={p.id}>
+          {p.name}
+        </option>
+      ))}
+    </>
+  );
+}
+
+function RoleOptions() {
+  return ROLE_OPTIONS.map((r) => (
+    <option key={r.value} value={r.value}>
+      {r.label}
+    </option>
+  ));
+}
+
+export function CreateAccountForm({ posyandu }: { posyandu: Option[] }) {
+  const [state, action] = useActionState(createAccount, EMPTY_STATE);
+  const { values = {}, fieldErrors = {} } = state;
+  return (
+    <form action={action} className="flex flex-col gap-5" key={state.success ?? JSON.stringify(values)}>
+      {state.error && <Notice tone="error">{state.error}</Notice>}
+      {state.success && <Notice tone="success">{state.success}</Notice>}
+      <div className="grid gap-5 md:grid-cols-2">
+        <TextField label="Nama lengkap" name="fullName" defaultValue={values.fullName} error={fieldErrors.fullName} />
+        <TextField
+          label="Email"
+          name="email"
+          type="email"
+          autoComplete="off"
+          defaultValue={values.email}
+          error={fieldErrors.email}
+        />
+        <TextField
+          label="Kata sandi awal"
+          name="password"
+          type="password"
+          autoComplete="new-password"
+          helper="Minimal 8 karakter. Berikan ke pemilik akun secara langsung."
+          error={fieldErrors.password}
+        />
+        <SelectField label="Peran" name="role" defaultValue={values.role ?? "kader"} error={fieldErrors.role}>
+          <RoleOptions />
+        </SelectField>
+        <SelectField
+          label="Posyandu"
+          name="posyanduId"
+          defaultValue={values.posyanduId ?? posyandu[0]?.id ?? ""}
+          helper="Wajib untuk kader dan bidan."
+          error={fieldErrors.posyanduId}
+        >
+          <PosyanduOptions posyandu={posyandu} />
+        </SelectField>
+      </div>
+      <div className="flex justify-end">
+        <SubmitButton>Buat akun</SubmitButton>
+      </div>
+    </form>
+  );
+}
+
+export function AccountRowForm({
+  id,
+  name,
+  role,
+  posyanduId,
+  posyandu,
+  isSelf,
+}: {
+  id: string;
+  name: string;
+  role: string;
+  posyanduId: string | null;
+  posyandu: Option[];
+  isSelf: boolean;
+}) {
+  const [state, action] = useActionState(updateAccount, EMPTY_STATE);
+  return (
+    <form action={action} className="flex flex-wrap items-start gap-3">
+      <input type="hidden" name="id" value={id} />
+      <div className="min-w-36">
+        <SelectField
+          id={`role-${id}`}
+          hideLabel
+          label={`Peran ${name}`}
+          name="role"
+          defaultValue={role}
+          disabled={isSelf}
+        >
+          <RoleOptions />
+        </SelectField>
+        {isSelf && <input type="hidden" name="role" value={role} />}
+      </div>
+      <div className="min-w-48">
+        <SelectField
+          id={`posyandu-${id}`}
+          hideLabel
+          label={`Posyandu ${name}`}
+          name="posyanduId"
+          defaultValue={posyanduId ?? ""}
+        >
+          <PosyanduOptions posyandu={posyandu} />
+        </SelectField>
+      </div>
+      <SubmitButton variant="secondary">Simpan</SubmitButton>
+      {state.error && <p className="w-full type-small text-status-bahaya-fg" role="alert">{state.error}</p>}
+      {state.success && <p className="w-full type-small text-status-normal-fg" role="status">{state.success}</p>}
+    </form>
+  );
+}

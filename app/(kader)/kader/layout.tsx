@@ -34,7 +34,7 @@ export default async function KaderLayout({ children }: { children: ReactNode })
             {ROLE_LABEL[profile.role]}: {profile.fullName}
           </p>
         </div>
-        <SidebarNav canSeeAnc={profile.role !== "kader"} />
+        <SidebarNav canSeeAnc={profile.role !== "kader"} isAdmin={profile.role === "admin"} />
         <form action={signOut} className="max-lg:hidden lg:mt-auto">
           <Button type="submit" variant="ghost" className="w-full">
             Keluar
