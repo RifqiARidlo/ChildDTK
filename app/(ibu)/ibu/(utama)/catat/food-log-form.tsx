@@ -44,6 +44,16 @@ export function FoodLogForm({
     if (!next.delete(key)) next.add(key);
     setSelected(next);
   };
+  const chip = (f: Food) => (
+    <ChipButton
+      key={f.key}
+      state={selected.has(f.key) ? "selected" : "default"}
+      aria-pressed={selected.has(f.key)}
+      onClick={() => toggle(f.key)}
+    >
+      {f.name}
+    </ChipButton>
+  );
 
   return (
     <form
@@ -58,21 +68,21 @@ export function FoodLogForm({
         <p className="type-body text-text-secondary">
           Ketuk semua yang dimakan si kecil hari ini. Satu bahan cukup sekali.
         </p>
-        <div className="flex flex-wrap gap-2">
-          {visible.map((f) => (
-            <ChipButton
-              key={f.key}
-              state={selected.has(f.key) ? "selected" : "default"}
-              aria-pressed={selected.has(f.key)}
-              onClick={() => toggle(f.key)}
-            >
-              {f.name}
-            </ChipButton>
-          ))}
-          {!showAll && foods.length > visible.length && (
-            <ChipButton onClick={() => setShowAll(true)}>+ Lainnya</ChipButton>
-          )}
-        </div>
+        {showAll ? (
+          FOOD_GROUPS.map((g) => (
+            <fieldset key={g.id} className="flex flex-col gap-2">
+              <legend className="mb-2 type-label text-text-secondary">{g.label}</legend>
+              <div className="flex flex-wrap gap-2">{foods.filter((f) => f.group === g.id).map(chip)}</div>
+            </fieldset>
+          ))
+        ) : (
+          <div className="flex flex-wrap gap-2">
+            {visible.map(chip)}
+            {foods.length > visible.length && (
+              <ChipButton onClick={() => setShowAll(true)}>+ Lainnya ({foods.length - visible.length} bahan)</ChipButton>
+            )}
+          </div>
+        )}
       </div>
       <div className="flex flex-col gap-4 lg:sticky lg:top-24">
         {scored ? (
