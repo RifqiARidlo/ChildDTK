@@ -75,6 +75,8 @@ export async function getMeasurement(childId: string, id: string): Promise<Measu
 
 export function toEwsVisit(m: Measurement): EwsVisit {
   return {
+    measuredOn: m.measuredOn,
+    ageDays: m.ageDays,
     weightKg: m.weightKg,
     z: {
       lhfa: m.flags.lhfa ? null : m.zLhfa,

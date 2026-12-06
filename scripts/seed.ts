@@ -246,6 +246,8 @@ async function main() {
             );
           }
           history.push({
+            measuredOn,
+            ageDays: r.ageDays,
             weightKg: size.weightKg,
             z: { lhfa: r.scores.lhfa.z, wfa: r.scores.wfa.z, wflh: r.scores.wflh.z },
           });

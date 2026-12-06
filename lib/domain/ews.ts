@@ -1,11 +1,18 @@
 import { clinicalRules, type Indicator } from "@/config/clinical-rules";
+import { ageMonths } from "./age";
 import { classify, indicatorLabel, indicatorLongLabel } from "./classify";
 import { formatNumber, formatWeight, formatZ } from "./format";
+import type { Sex } from "./who-tables";
 
 export type AlertLevel = "waspada" | "risiko" | "bahaya";
 export type RuleCode = keyof typeof clinicalRules.ews.recommendations;
 
-export type EwsVisit = { weightKg: number | null; z: Record<Indicator, number | null> };
+export type EwsVisit = {
+  measuredOn: string;
+  ageDays: number;
+  weightKg: number | null;
+  z: Record<Indicator, number | null>;
+};
 
 export type EwsAlert = {
   ruleCode: RuleCode;
@@ -19,8 +26,32 @@ export type EwsAlert = {
 const EPS = 1e-9;
 const ORDER: Record<AlertLevel, number> = { bahaya: 0, risiko: 1, waspada: 2 };
 
+/** KBM (gram) untuk usia bulan saat ditimbang; null bila tabel tidak punya nilai. */
+export function minimumGain(sex: Sex, months: number): { grams: number; provisional: boolean } | null {
+  const { kbm, after24 } = clinicalRules.ews.weightGain;
+  if (months > 24) return after24;
+  const band = kbm[sex].find((b) => months >= b.minMonths && months <= b.maxMonths);
+  return band ? { grams: band.grams, provisional: false } : null;
+}
+
+function monthIndex(date: string): number {
+  return Number(date.slice(0, 4)) * 12 + Number(date.slice(5, 7));
+}
+
+type Gain = { gained: boolean; grams: number; kbm: number; provisional: boolean };
+
+/** Kenaikan BB terhadap penimbangan bulan lalu (KMS); null bila tidak bisa dinilai. */
+export function weightGain(sex: Sex, from: EwsVisit | undefined, to: EwsVisit | undefined): Gain | null {
+  if (!from || !to || from.weightKg === null || to.weightKg === null) return null;
+  if (monthIndex(to.measuredOn) - monthIndex(from.measuredOn) !== 1) return null;
+  const min = minimumGain(sex, ageMonths(to.ageDays));
+  if (!min) return null;
+  const grams = Math.round((to.weightKg - from.weightKg) * 1000);
+  return { gained: grams >= min.grams, grams, kbm: min.grams, provisional: min.provisional };
+}
+
 /** `visits` urut dari terlama; elemen terakhir adalah kunjungan yang dinilai. */
-export function evaluateEws(visits: readonly EwsVisit[], usesHeight: boolean): EwsAlert[] {
+export function evaluateEws(visits: readonly EwsVisit[], usesHeight: boolean, sex: Sex): EwsAlert[] {
   const current = visits.at(-1);
   if (!current) return [];
   const previous = visits.at(-2);
@@ -51,7 +82,7 @@ export function evaluateEws(visits: readonly EwsVisit[], usesHeight: boolean): E
         "Z_NEAR_MINUS2",
         "waspada",
         `Waspada · ${label} mendekati −2 SD`,
-        `${label} ${formatZ(z)}, di bawah ${formatNumber(ews.nearMinus2.value)} SD (ambang sementara).`,
+        `${label} ${formatZ(z)}, di bawah ${formatNumber(ews.nearMinus2.value)} SD${ews.nearMinus2.provisional ? " (ambang sementara)" : ""}.`,
         ews.nearMinus2.provisional,
       );
     }
@@ -68,19 +99,19 @@ export function evaluateEws(visits: readonly EwsVisit[], usesHeight: boolean): E
     }
   }
 
-  const [w0, w1, w2] = visits.slice(-3).map((v) => v.weightKg);
-  if (w0 != null && w1 != null && w2 != null) {
-    const { minGainKg, provisional } = ews.weightGainDefinition;
-    const gained = (from: number, to: number) => to - from > minGainKg + EPS;
-    if (!gained(w0, w1) && !gained(w1, w2)) {
-      add(
-        "WT_NOT_GAIN_2X",
-        "waspada",
-        "Waspada · BB tidak naik 2×",
-        `BB ${[w0, w1, w2].map(formatWeight).join(" → ")} kg pada 3 kunjungan terakhir (definisi "naik" masih sementara).`,
-        provisional,
-      );
-    }
+  const last = weightGain(sex, visits.at(-2), current);
+  if (last && !last.gained) {
+    const before = weightGain(sex, visits.at(-3), visits.at(-2));
+    const twice = before !== null && !before.gained;
+    const series = (twice ? visits.slice(-3) : visits.slice(-2)).map((v) => formatWeight(v.weightKg ?? 0));
+    const change = last.grams >= 0 ? `naik ${last.grams} g` : `turun ${-last.grams} g`;
+    add(
+      twice ? "WT_NOT_GAIN_2X" : "WT_NOT_GAIN_1X",
+      twice ? "risiko" : "waspada",
+      twice ? "Risiko · BB tidak naik 2× berturut-turut" : "Waspada · BB tidak naik",
+      `BB ${series.join(" → ")} kg; bulan ini ${change}, di bawah KBM ${last.kbm} g (${ews.weightGain.source}).`,
+      last.provisional || (twice && before.provisional),
+    );
   }
 
   return alerts.sort((a, b) => ORDER[a.level] - ORDER[b.level]);

@@ -49,11 +49,22 @@ describe("MDD: 10 kasus", () => {
   it("berlaku 6–23 bulan", () => expect([5, 6, 23, 24].map(mddApplies)).toEqual([false, true, true, false]));
 });
 
-const visit = (lhfa: number | null, wflh: number | null = 0, weightKg: number | null = null): EwsVisit => ({
+type Point = Pick<EwsVisit, "weightKg" | "z">;
+const visit = (lhfa: number | null, wflh: number | null = 0, weightKg: number | null = null): Point => ({
   weightKg,
   z: { lhfa, wfa: null, wflh },
 });
-const codes = (visits: EwsVisit[]) => evaluateEws(visits, false).map((a) => a.ruleCode);
+/** Satu kunjungan per bulan kalender, mulai usia `startMonths` bulan. */
+const monthly = (points: Point[], startMonths = 14): EwsVisit[] =>
+  points.map((p, i) => ({
+    ...p,
+    measuredOn: `2026-${String(i + 1).padStart(2, "0")}-15`,
+    ageDays: Math.ceil((startMonths + i) * 30.4375) + 1,
+  }));
+const run = (points: Point[], sex: "L" | "P" = "L", startMonths = 14) =>
+  evaluateEws(monthly(points, startMonths), false, sex);
+const codes = (points: Point[]) => run(points).map((a) => a.ruleCode);
+const kg = (...weights: (number | null)[]) => weights.map((k) => visit(0, 0, k));
 
 describe("early warning", () => {
   it("kosong tanpa kunjungan atau tanpa z", () => {
@@ -69,37 +80,70 @@ describe("early warning", () => {
     expect(codes([visit(-2.01)])).toEqual(["CLS_RISIKO"]);
     expect(codes([visit(-2)])).toEqual(["Z_NEAR_MINUS2"]);
   });
-  it("Z_NEAR_MINUS2", () => {
+  it("Z_NEAR_MINUS2 (O-02, sudah diputuskan)", () => {
     expect(codes([visit(-1.51)])).toEqual(["Z_NEAR_MINUS2"]);
     expect(codes([visit(-1.5)])).toEqual([]);
+    const [alert] = run([visit(-1.6)]);
+    expect(alert?.provisional).toBe(false);
+    expect(alert?.reason).not.toContain("sementara");
+  });
+  it("BB/U ikut memicu (O-14)", () => {
+    const wfa = (z: number): Point => ({ weightKg: null, z: { lhfa: null, wfa: z, wflh: null } });
+    expect(codes([wfa(-2.1)])).toEqual(["CLS_RISIKO"]);
+    expect(codes([wfa(-1.6)])).toEqual(["Z_NEAR_MINUS2"]);
   });
   it("Z_DROP tepat di ambang terpicu", () => {
     expect(codes([visit(-0.9), visit(-1.4)])).toEqual(["Z_DROP"]);
     expect(codes([visit(-0.9), visit(-1.39)])).toEqual([]);
     expect(codes([visit(null), visit(-1.4)])).toEqual([]);
   });
-  it("Z_DROP berisi angka nyata", () => {
-    const [alert] = evaluateEws([visit(-0.9), visit(-1.5)], false);
+  it("Z_DROP berisi angka nyata dan tetap sementara", () => {
+    const [alert] = run([visit(-0.9), visit(-1.5)]);
     expect(alert?.reason).toContain("−0,90 SD ke −1,50 SD");
     expect(alert?.provisional).toBe(true);
   });
-  it("WT_NOT_GAIN_2X", () => {
-    const w = (...kg: (number | null)[]) => codes(kg.map((k) => visit(0, 0, k)));
-    expect(w(9, 9, 9)).toEqual(["WT_NOT_GAIN_2X"]);
-    expect(w(9, 8.9, 8.8)).toEqual(["WT_NOT_GAIN_2X"]);
-    expect(w(8.8, 9, 9)).toEqual([]);
-    expect(w(9, 9, 9.1)).toEqual([]);
-    expect(w(9, 9)).toEqual([]);
-    expect(w(9, null, 9)).toEqual([]);
-    expect(w(8, 9, 9, 9)).toEqual(["WT_NOT_GAIN_2X"]);
+  it("BB tidak naik memakai KBM (O-03)", () => {
+    // Usia 14–16 bulan: KBM 200 g.
+    expect(codes(kg(9, 9.2))).toEqual([]);
+    expect(codes(kg(9, 9.19))).toEqual(["WT_NOT_GAIN_1X"]);
+    expect(codes(kg(9, 9.02))).toEqual(["WT_NOT_GAIN_1X"]);
+    expect(codes(kg(9, 9.1, 9.2))).toEqual(["WT_NOT_GAIN_2X"]);
+    expect(codes(kg(8.8, 9, 9.1))).toEqual(["WT_NOT_GAIN_1X"]);
+    expect(codes(kg(9, 9, 9.2))).toEqual([]);
+    expect(codes(kg(9))).toEqual([]);
+    expect(codes(kg(9, null, 9))).toEqual([]);
+    expect(codes(kg(8, 9, 9, 9))).toEqual(["WT_NOT_GAIN_2X"]);
   });
-  it("alasan BB menampilkan deret angka", () => {
-    const alerts = evaluateEws([9, 9, 9].map((k) => visit(0, 0, k)), false);
-    expect(alerts[0]?.reason).toContain("BB 9,0 → 9,0 → 9,0 kg");
+  it("level: tidak naik 1× waspada, 2× risiko", () => {
+    expect(run(kg(9, 9)).map((a) => a.level)).toEqual(["waspada"]);
+    expect(run(kg(9, 9, 9)).map((a) => a.level)).toEqual(["risiko"]);
+  });
+  it("KBM per jenis kelamin dan usia", () => {
+    // Bulan ke-3: laki-laki 600 g, perempuan 900 g (KMS Buku KIA, dibaca tim).
+    const at3 = (sex: "L" | "P") => run(kg(5, 5.7), sex, 2).map((a) => a.ruleCode);
+    expect(at3("L")).toEqual([]);
+    expect(at3("P")).toEqual(["WT_NOT_GAIN_1X"]);
+    // Perempuan bulan 0 tidak punya KBM, jadi tidak dinilai.
+    expect(evaluateEws(monthly(kg(3, 3), 0).map((v, i) => ({ ...v, ageDays: i * 20 })), false, "P")).toEqual([]);
+  });
+  it("tidak dinilai bila bukan penimbangan bulan lalu", () => {
+    const [a, b] = monthly(kg(9, 9));
+    expect(evaluateEws([a!, { ...b!, measuredOn: "2026-03-15" }], false, "L")).toEqual([]);
+    expect(evaluateEws([a!, { ...b!, measuredOn: "2026-01-30" }], false, "L")).toEqual([]);
+  });
+  it("usia > 24 bulan memakai KBM sementara", () => {
+    const [alert] = run(kg(12, 12.1), "L", 30);
+    expect(alert?.ruleCode).toBe("WT_NOT_GAIN_1X");
+    expect(alert?.provisional).toBe(true);
+  });
+  it("alasan BB menampilkan deret angka dan KBM", () => {
+    const [alert] = run(kg(9, 9, 9));
+    expect(alert?.reason).toContain("BB 9,0 → 9,0 → 9,0 kg");
+    expect(alert?.reason).toContain("KBM 200 g");
   });
   it("urut bahaya, risiko, waspada", () => {
-    const alerts = evaluateEws([visit(-1, 0, 9), visit(-1.2, 0, 9), visit(-2.4, -3.2, 9)], true);
-    expect(alerts.map((a) => a.level)).toEqual(["bahaya", "risiko", "waspada", "waspada", "waspada"]);
+    const alerts = evaluateEws(monthly([visit(-1, 0, 9), visit(-1.2, 0, 9), visit(-2.4, -3.2, 9)]), true, "L");
+    expect(alerts.map((a) => a.level)).toEqual(["bahaya", "risiko", "risiko", "waspada", "waspada"]);
   });
 });
 

@@ -162,15 +162,21 @@ Mapping ke warna GSM: normal/gizi baik → `status-normal`; pendek/kurang → `s
 - Output juga: daftar kelompok kosong, `hasAnimalSource`.
 
 ### 7.6 Early warning — `ews.ts`
-Dijalankan setelah setiap pengukuran disimpan. Semua ambang dari `config/clinical-rules.ts`:
+Dijalankan setelah setiap pengukuran disimpan. Semua ambang dari `config/clinical-rules.ts`.
+
+Indikator pemicu: PB/U–TB/U, BB/U, dan BB/PB–BB/TB (O-14).
 
 | Kode | Aturan | Level | Status |
 |---|---|---|---|
-| `CLS_BAHAYA` | Kategori bahaya (z < −3) di PB/U–TB/U atau BB/PB–BB/TB | bahaya | Ditetapkan (Permenkes) |
+| `CLS_BAHAYA` | Kategori bahaya (z < −3) | bahaya | Ditetapkan (Permenkes) |
 | `CLS_RISIKO` | Kategori risiko (−3 ≤ z < −2) | risiko | Ditetapkan |
-| `WT_NOT_GAIN_2X` | BB tidak naik 2 kunjungan berturut-turut | waspada | Definisi "naik" = O-03 |
-| `Z_DROP` | Penurunan z (PB/U–TB/U atau BB/PB) antarkunjungan ≥ ambang | waspada | Ambang = O-02 (provisional) |
-| `Z_NEAR_MINUS2` | −2 ≤ z < ambang dekat (mis. −1,5) | waspada | Ambang = O-02 (provisional) |
+| `WT_NOT_GAIN_2X` | Kenaikan BB < KBM pada 2 penimbangan bulanan berturut-turut | risiko | O-03 diputuskan; KBM > 24 bulan sementara |
+| `WT_NOT_GAIN_1X` | Kenaikan BB sejak penimbangan bulan lalu < KBM | waspada | O-03 diputuskan; KBM > 24 bulan sementara |
+| `Z_DROP` | Penurunan z antarkunjungan ≥ 0,5 SD | waspada | O-02: angka belum bersumber (provisional) |
+| `Z_NEAR_MINUS2` | −2 ≤ z < −1,5 | waspada | O-02 diputuskan |
+
+KBM (Kenaikan BB Minimal) disimpan per jenis kelamin dan rentang bulan di `clinicalRules.ews.weightGain`. BB hanya dinilai
+bila penimbangan sebelumnya jatuh di bulan kalender tepat sebelumnya, seperti di KMS; selain itu tidak dinilai.
 
 Setiap alert menyimpan `reason` berisi angka nyata (mis. "BB 9,0 → 9,0 → 9,0 kg") dan `recommendation` dari tabel di config.
 

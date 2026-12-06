@@ -41,6 +41,10 @@ export function assessMeasurement(input: AssessInput): Assessment {
     // Nilai yang tidak masuk akal tidak boleh memicu peringatan klinis.
     z[key] = r.flagged ? null : r.z;
   }
-  const alerts = evaluateEws([...input.history, { weightKg: input.weightKg, z }], scores.usesHeight);
+  const alerts = evaluateEws(
+    [...input.history, { measuredOn: input.measuredOn, ageDays, weightKg: input.weightKg, z }],
+    scores.usesHeight,
+    input.sex,
+  );
   return { ageDays, scores, categories, flags, alerts };
 }

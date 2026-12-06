@@ -23,13 +23,15 @@ Dokumen hidup. Setiap keputusan klinis/produk yang memengaruhi kode tercatat di 
 | D-012 | Kuis: lulus ≥ 2 dari 3, label "Mantap" untuk 3 dari 3, penjelasan per pilihan jawaban. Skor percobaan pertama disimpan terpisah dari skor terbaik (bahan evaluasi pre-post M4) | Dokumen Nayla, "Aturan tampilan" dan "Data yang perlu disiapkan" | 6 Des 2026 |
 | D-013 | Tabel kader di HP (< 768 px) tampil sebagai daftar kartu; di tablet/desktop tetap tabel. Navigasi kader di HP menjadi bilah atas yang bisa digeser | Permintaan pengguna (tampilan HP kurang bagus); menutup default O-20 | 6 Des 2026 |
 | O-01 | Nama aplikasi **SapaTumbuh** (`APP_NAME`). Maskot belum ditentukan | Diputuskan pengguna (PIC repo) | 6 Des 2026 |
+| D-014 | Peringatan dini (O-02, sebagian): z < −1,5 SD = Waspada "mendekati −2 SD". Penurunan z ≥ 0,5 SD tetap dipakai tetapi masih sementara (O-02) | Jawaban tim (Indyra): mengikuti Buku KIA dan pedoman KMS Kemenkes. Halaman rujukan belum dicantumkan | 6 Des 2026 |
+| D-015 | "BB naik" (O-03) = kenaikan BB sejak penimbangan bulan lalu ≥ KBM. Tidak naik 1× = Waspada, 2× berturut-turut = Risiko. KBM per jenis kelamin: perempuan 1–3 bln 900 g · 4–6 bln 600 g · 7–9 bln 450 g · 10–11 bln 300 g · 12–24 bln 200 g (bulan 0 tidak ada); laki-laki 0–2 bln 900 g · 3–5 bln 600 g · 6–8 bln 450 g · 9–11 bln 300 g · 12–24 bln 200 g. Usia > 24 bulan: 200 g, masih `provisional` | Jawaban tim dari KMS Buku KIA (dua halaman KMS tercetak beda di bulan 3, 6, 9, jadi disimpan per jenis kelamin). Kriteria "grafik mengikuti garis pertumbuhan" belum dihitung aplikasi; yang dihitung hanya KBM. Penimbangan yang tidak berurutan bulan tidak dinilai | 6 Des 2026 |
+| D-016 | Indikator pemicu peringatan (O-14): PB/U–TB/U, BB/PB–BB/TB, **dan BB/U** | Jawaban tim: aturan rujukan KMS memakai posisi BB di kurva, jadi BB/U dipakai di lapangan | 6 Des 2026 |
 
 ## B. Masih terbuka (diskusikan dengan tim / dosen / nakes)
 
 | ID | Pertanyaan | Default di kode (sementara) | Lokasi | Pemilik | Kenapa penting |
 |---|---|---|---|---|---|
-| O-02 | Ambang early warning: (a) penurunan z antarkunjungan, (b) batas "mendekati −2 SD" | (a) 0,5 SD · (b) −1,5 SD · `provisional: true` | `clinicalRules.ews.zDrop`, `clinicalRules.ews.nearMinus2` | Indyra + dosen/nakes | Terlalu sensitif = alarm palsu; terlalu longgar = terlambat |
-| O-03 | Definisi "BB naik": sekadar bertambah (> 0 g) atau memakai Kenaikan Berat Badan Minimal (KBM) per usia | > 0 g, `provisional: true` | `clinicalRules.ews.weightGainDefinition` | Indyra + bidan | Definisi berbeda → aturan "BB tidak naik 2×" berbeda hasil |
+| O-02 | Ambang penurunan z antarkunjungan (Z_DROP) | 0,5 SD · `provisional: true` | `clinicalRules.ews.zDrop` | Indyra + dosen/nakes | Batas −1,5 SD sudah diputuskan (D-014). Angka 0,5 SD dipakai tim tetapi belum ditemukan sumber resminya (Indyra, 6 Des 2026) |
 | O-04 | Ambang faktor prenatal: tinggi ibu, usia ibu, jarak kehamilan | tinggi < 150 cm · usia < 20 atau > 35 th · jarak < 24 bln · semua `provisional: true` | `clinicalRules.prenatal.*` | Karenina + bidan | Hanya LILA < 23,5 cm dan Hb < 11 g/dL yang sudah lazim |
 | O-06 | Verifikasi tabel kategori Permenkes No. 2 Tahun 2020 terhadap teks resmi | Tabel di `ARCHITECTURE.md` §7.4 | `clinicalRules.classification` | Adin | Salah ambang = salah status gizi |
 | O-07 | Sumber data TKPI digital untuk nilai gizi resep | Nilai gizi `null` → UI "belum dihitung" | `data/tkpi/`, `content/recipes/*` | Ziana | Dilarang mengarang angka gizi · Kandidat dari Ziana (6 Des 2026): TKPI Kemenkes repository.kemkes.go.id/book/668 dan panganku.org; file belum ada di `data/tkpi/` |
@@ -39,7 +41,6 @@ Dokumen hidup. Setiap keputusan klinis/produk yang memengaruhi kode tercatat di 
 | O-11 | Aturan rekomendasi intervensi kuesioner praktik makan (K-07) | Tabel minimal 5 aturan, `provisional: true` | `clinicalRules.feeding` | Ria | Rekomendasi harus berdasar SLR/pedoman |
 | O-12 | Batas waktu & tanggal demo | — | `docs/TASKS.md` | Pengguna | Menentukan apa yang masuk stretch |
 | O-13 | Apakah kader boleh melihat data kehamilan/ANC? PRD §3 membatasi ke bidan & admin, Figma menampilkan menu ANC di sidebar kader | Ikut PRD: kader tidak bisa; menu tampil nonaktif "khusus bidan" | `lib/auth/require-role.ts` (`ANC_ROLES`) | Tim + bidan | Privasi data kehamilan |
-| O-14 | Indikator pemicu early warning | PB/U–TB/U dan BB/PB–BB/TB; BB/U tidak memicu | `clinicalRules.ews.indicators` | Indyra + nakes | Menentukan jumlah peringatan |
 | O-15 | Warna kategori "Risiko BB lebih" (tidak disebut di `ARCHITECTURE.md` §7.4) | `info` | `clinicalRules.classification` | Adin | Konsistensi status |
 | O-16 | Batas trimester dan lama kehamilan | Trimester 2 mulai minggu 14, trimester 3 mulai minggu 28, 280 hari, `provisional: true` | `clinicalRules.pregnancy` | Ica + bidan | Materi & perkiraan lahir |
 | O-17 | Koreksi 0,7 cm untuk anak < 9 bulan yang diukur berdiri: WHO anthro mengabaikannya, `ARCHITECTURE.md` §7.3 menerapkannya | Ikut `ARCHITECTURE.md` §7.3 | `lib/domain/zscore.ts` | Adin | Bisa berbeda dari WHO Anthro pada kasus langka |

@@ -60,18 +60,43 @@ export const clinicalRules = {
   },
 
   ews: {
-    // DECISION O-02
+    // O-02 (Indyra, 6 Des 2026): belum ada sumber resmi untuk 0,5 SD.
     zDrop: { value: 0.5, provisional: true },
-    // DECISION O-02
-    nearMinus2: { value: -1.5, provisional: true },
-    // DECISION O-03: bertambah > 0 kg dianggap naik.
-    weightGainDefinition: { minGainKg: 0, provisional: true },
-    // DECISION O-14: BB/U belum termasuk indikator pemicu.
-    indicators: ["lhfa", "wflh"] as const,
+    // O-02 diputuskan tim: Waspada bila z < −1,5 SD (rujukan tim: Buku KIA/KMS).
+    nearMinus2: { value: -1.5, provisional: false },
+    /**
+     * O-03 diputuskan tim: "naik" = kenaikan BB sejak penimbangan bulan lalu ≥ KBM.
+     * KBM dibaca tim dari KMS Buku KIA, per jenis kelamin; usia bulan saat ditimbang.
+     * Bulan tanpa nilai (perempuan 0 bulan) tidak dinilai.
+     */
+    weightGain: {
+      source: "KMS Buku KIA, dibaca tim (O-03, 6 Des 2026)",
+      kbm: {
+        P: [
+          { minMonths: 1, maxMonths: 3, grams: 900 },
+          { minMonths: 4, maxMonths: 6, grams: 600 },
+          { minMonths: 7, maxMonths: 9, grams: 450 },
+          { minMonths: 10, maxMonths: 11, grams: 300 },
+          { minMonths: 12, maxMonths: 24, grams: 200 },
+        ],
+        L: [
+          { minMonths: 0, maxMonths: 2, grams: 900 },
+          { minMonths: 3, maxMonths: 5, grams: 600 },
+          { minMonths: 6, maxMonths: 8, grams: 450 },
+          { minMonths: 9, maxMonths: 11, grams: 300 },
+          { minMonths: 12, maxMonths: 24, grams: 200 },
+        ],
+      },
+      // DECISION O-03: usia > 24 bulan belum dicek di Buku KIA; tim memakai 200 g dari literatur.
+      after24: { grams: 200, provisional: true },
+    },
+    // O-14 diputuskan tim: BB/U ikut memicu (KMS memakai posisi BB di kurva).
+    indicators: ["lhfa", "wfa", "wflh"] as const,
     recommendations: {
       CLS_BAHAYA: "Saran: rujuk ke Puskesmas minggu ini.",
       CLS_RISIKO: "Saran: konseling pemberian makan + PMT lokal, ukur ulang bulan depan.",
       WT_NOT_GAIN_2X: "Saran: tanyakan pola makan & sakit 2 bulan terakhir.",
+      WT_NOT_GAIN_1X: "Saran: tanyakan pola makan & sakit bulan ini, timbang lagi bulan depan.",
       Z_DROP: "Saran: ukur ulang untuk memastikan, lalu konseling.",
       Z_NEAR_MINUS2: "Saran: konseling pemberian makan, ukur ulang bulan depan.",
     },
