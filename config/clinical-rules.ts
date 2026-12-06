@@ -52,9 +52,9 @@ export const clinicalRules = {
     },
   },
 
-  // DECISION O-06: menunggu verifikasi terhadap teks Permenkes No. 2 Tahun 2020.
+  // O-06 diputuskan 6 Des 2026: dicek terhadap Lampiran Bab II huruf B (Berita Negara 2020 No. 7, hlm. 14).
   classification: {
-    provisional: true,
+    provisional: false,
     source: "Permenkes No. 2 Tahun 2020",
     bands: classification,
   },
@@ -139,3 +139,9 @@ export const clinicalRules = {
   // DECISION O-16: batas trimester dan lama kehamilan menunggu verifikasi bidan.
   pregnancy: { termDays: 280, trimester2FromWeek: 14, trimester3FromWeek: 28, provisional: true },
 } as const;
+
+/**
+ * O-09 diputuskan dari sumber (6 Des 2026): 1 tablet tambah darah per hari selama hamil dan nifas
+ * (Permenkes 41/2014 hlm. 50), minimal 90 tablet selama hamil (Permenkes 21/2021 Pasal 13 ayat 7 huruf g).
+ */
+export const TTD_REMINDER = "Minum 1 tablet tambah darah hari ini";

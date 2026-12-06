@@ -6,7 +6,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { eq, inArray } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
-import { clinicalRules } from "../config/clinical-rules";
+import { clinicalRules, TTD_REMINDER } from "../config/clinical-rules";
 import { today } from "../lib/date";
 import * as s from "../lib/db/schema";
 import { addDays, daysBetween, fullYears, gestationalAge } from "../lib/domain/age";
@@ -295,7 +295,7 @@ async function main() {
 
       await tx.delete(s.reminders).where(eq(s.reminders.profileId, ids.sari));
       await tx.insert(s.reminders).values([
-        { profileId: ids.sari, type: "ttd", label: "Minum tablet tambah darah sesuai anjuran bidan" },
+        { profileId: ids.sari, type: "ttd", label: TTD_REMINDER },
         { profileId: ids.sari, type: "anc", label: "Puskesmas Contoh", dueOn: addDays(date, 7) },
       ]);
       await tx

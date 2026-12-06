@@ -148,7 +148,7 @@ Validasi semua file konten dengan skema Zod saat build/test; konten tanpa `sourc
 - Bulatkan tampilan ke 2 desimal; simpan nilai penuh.
 
 ### 7.4 Klasifikasi — `classify.ts`
-Ambang di `config/clinical-rules.ts` (sumber: Permenkes No. 2 Tahun 2020 — verifikasi teks, lihat O-06):
+Ambang di `config/clinical-rules.ts` (sumber: Permenkes No. 2 Tahun 2020, Lampiran Bab II huruf B; dicek 6 Des 2026, O-06):
 
 | Indikator | Kategori |
 |---|---|

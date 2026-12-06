@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { clinicalRules } from "@/config/clinical-rules";
+import { clinicalRules, TTD_REMINDER } from "@/config/clinical-rules";
 import { requireMother, requireRole } from "@/lib/auth/require-role";
 import { getFood, getLesson } from "@/lib/content";
 import { today } from "@/lib/date";
@@ -83,11 +83,11 @@ export async function onboardPregnancy(_prev: FormState, data: FormData): Promis
       .from(reminders)
       .where(and(eq(reminders.profileId, profile.id), eq(reminders.type, "ttd")));
     if (!ttd) {
-      // DECISION O-09: teks anjuran TTD menunggu sumber.
+      // O-09: 1 tablet/hari selama hamil (Permenkes 41/2014 hlm. 50; Permenkes 21/2021 Ps. 13 ayat 7g).
       await tx.insert(reminders).values({
         profileId: profile.id,
         type: "ttd",
-        label: "Minum tablet tambah darah sesuai anjuran bidan",
+        label: TTD_REMINDER,
       });
     }
     await tx.update(profiles).set({ onboardingTrack: "hamil" }).where(eq(profiles.id, profile.id));
