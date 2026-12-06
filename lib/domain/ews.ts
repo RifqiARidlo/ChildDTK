@@ -98,6 +98,15 @@ export function evaluateEws(visits: readonly EwsVisit[], usesHeight: boolean, se
         `Turun dari ${formatZ(prevZ)} ke ${formatZ(z)} sejak kunjungan lalu, memotong garis ${line} SD (${ews.zCross.source}${ews.zCross.provisional ? "; pilihan garis sementara" : ""}).`,
         ews.zCross.provisional,
       );
+    } else if (prevZ !== null && prevZ - z >= ews.zDrop.value - 1e-9) {
+      // Satu peringatan tren per indikator: Z_CROSS (bersumber) didahulukan dari Z_DROP (sementara).
+      add(
+        "Z_DROP",
+        "waspada",
+        `Waspada · ${label} turun ${formatNumber(prevZ - z, 2)} SD`,
+        `Turun dari ${formatZ(prevZ)} ke ${formatZ(z)} sejak kunjungan lalu (ambang sementara ${formatNumber(ews.zDrop.value)} SD, D-014).`,
+        ews.zDrop.provisional,
+      );
     }
   }
 

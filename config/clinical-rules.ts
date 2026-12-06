@@ -64,6 +64,9 @@ export const clinicalRules = {
      * O-02 (6 Des 2026): Permenkes 2/2020 Lampiran hlm. 76 meminta perhatian bila "garis pertumbuhan anak memotong
      * salah satu garis Z-score". Menggantikan ambang turun 0,5 SD yang tidak bersumber.
      */
+    // DECISION O-02 (D-014, ditegaskan Indyra 6 Des 2026): turun ≥ 0,5 SD dipakai tim; belum ada sumber resmi.
+    // Literatur yang ditemukan memakai turun BB/U ≥ 1,0 SD (lihat docs/RISET-KEPUTUSAN.md O-02).
+    zDrop: { value: 0.5, provisional: true },
     // DECISION O-02: pilihan garis −1, −2, −3 (bukan 0 atau garis atas) adalah tafsiran tim.
     zCross: {
       lines: [-1, -2, -3],
@@ -106,6 +109,7 @@ export const clinicalRules = {
       WT_NOT_GAIN_2X: "Saran: tanyakan pola makan & sakit 2 bulan terakhir.",
       WT_NOT_GAIN_1X: "Saran: tanyakan pola makan & sakit bulan ini, timbang lagi bulan depan.",
       Z_CROSS: "Saran: ukur ulang untuk memastikan, lalu konseling pemberian makan.",
+      Z_DROP: "Saran: ukur ulang untuk memastikan, lalu konseling.",
       Z_NEAR_MINUS2: "Saran: konseling pemberian makan, ukur ulang bulan depan.",
     },
   },

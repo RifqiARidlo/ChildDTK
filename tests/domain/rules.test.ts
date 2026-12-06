@@ -96,9 +96,17 @@ describe("early warning", () => {
     expect(codes([visit(-0.9), visit(-1.1)])).toEqual(["Z_CROSS"]);
     expect(codes([visit(-1), visit(-1.01)])).toEqual(["Z_CROSS"]);
     expect(codes([visit(-1.01), visit(-1.4)])).toEqual([]);
-    expect(codes([visit(0.4), visit(-0.9)])).toEqual([]);
+    expect(codes([visit(0.4), visit(0)])).toEqual([]);
     expect(codes([visit(-1.2), visit(-0.8)])).toEqual([]);
     expect(codes([visit(null), visit(-1.4)])).toEqual([]);
+  });
+  it("Z_DROP ≥ 0,5 SD (D-014) bila tidak memotong garis, tetap sementara", () => {
+    expect(codes([visit(0.4), visit(-0.1)])).toEqual(["Z_DROP"]);
+    expect(codes([visit(-1.1), visit(-1.49)])).toEqual([]);
+    expect(codes([visit(-0.6), visit(-1.2)])).toEqual(["Z_CROSS"]);
+    const [alert] = run([visit(0.4), visit(-0.2)]);
+    expect(alert?.reason).toContain("+0,40 SD ke −0,20 SD");
+    expect(alert?.provisional).toBe(true);
   });
   it("Z_CROSS memakai garis terendah yang dipotong dan tetap sementara", () => {
     const alerts = run([visit(-0.9), visit(-2.2)]);
