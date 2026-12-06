@@ -10,16 +10,24 @@ export function SidebarNav({ canSeeAnc }: { canSeeAnc: boolean }) {
     { href: "/kader/hari-ini", label: "Hari ini", Icon: Calendar, disabledNote: null },
     { href: "/kader/anak", label: "Daftar anak", Icon: Users, disabledNote: null },
     { href: "/kader/peringatan", label: "Peringatan", Icon: TriangleAlert, disabledNote: null },
-    { href: "/kader/anc", label: "ANC / prenatal", Icon: ClipboardList, disabledNote: canSeeAnc ? null : "khusus bidan" },
+    {
+      href: "/kader/anc",
+      label: "ANC / prenatal",
+      Icon: ClipboardList,
+      disabledNote: canSeeAnc ? null : "khusus bidan",
+    },
     { href: "/kader/laporan", label: "Laporan", Icon: ChartLine, disabledNote: "segera" },
   ];
   return (
-    <nav aria-label="Navigasi kader" className="flex flex-col gap-1">
+    <nav
+      aria-label="Navigasi kader"
+      className="-mx-3 flex gap-1 overflow-x-auto px-3 pb-2 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0"
+    >
       {items.map(({ href, label, Icon, disabledNote }) => {
-        const base = "flex min-h-12 items-center gap-3 rounded-sm px-3";
+        const base = "flex min-h-12 shrink-0 items-center gap-3 whitespace-nowrap rounded-sm px-3";
         if (disabledNote) {
           return (
-            <span key={href} aria-disabled="true" className={`${base} type-small text-text-secondary`}>
+            <span key={href} aria-disabled="true" className={`${base} type-small text-text-secondary max-lg:hidden`}>
               <Icon aria-hidden className="size-5" />
               {label} · {disabledNote}
             </span>

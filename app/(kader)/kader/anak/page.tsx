@@ -1,3 +1,5 @@
+import { ChevronRight } from "lucide-react";
+import Link from "next/link";
 import { PageHeader } from "@/components/kader/page-header";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -37,37 +39,58 @@ export default async function ChildrenPage({ searchParams }: { searchParams: Pro
           body={search ? "Coba ejaan lain." : "Tambahkan anak untuk mulai mengukur."}
         />
       ) : (
-        <Card className="relative overflow-x-auto">
-          <table className="w-full min-w-2xl border-collapse text-left">
-            <thead className="bg-bg-page type-label text-text-secondary">
-              <tr className="border-b border-border-default">
-                {["Nama anak", "Jenis kelamin", "Tanggal lahir", "Usia", "Nama ibu", "Aksi"].map((h) => (
-                  <th key={h} scope="col" className="px-4 py-2.5 font-semibold">
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
+        <>
+          <Card className="md:hidden">
+            <ul className="flex flex-col">
               {rows.map((child) => (
-                <tr key={child.id} className="border-b border-border-default last:border-b-0">
-                  <th scope="row" className="px-4 py-2.5 type-body-strong">
-                    {child.name}
-                  </th>
-                  <td className="px-4 py-2.5 type-small">{child.sex === "L" ? "Laki-laki" : "Perempuan"}</td>
-                  <td className="px-4 py-2.5 type-small">{formatDate(child.birthDate)}</td>
-                  <td className="px-4 py-2.5 type-small">{ageMonths(daysBetween(child.birthDate, date))} bln</td>
-                  <td className="px-4 py-2.5 type-small">{child.motherName}</td>
-                  <td className="px-4 py-2.5">
-                    <ButtonLink variant="ghost" href={`/kader/anak/${child.id}`}>
-                      Buka<span className="sr-only"> {child.name}</span>
-                    </ButtonLink>
-                  </td>
-                </tr>
+                <li key={child.id} className="border-b border-border-default last:border-b-0">
+                  <Link href={`/kader/anak/${child.id}`} className="flex items-center gap-3 p-4">
+                    <span className="flex flex-1 flex-col">
+                      <span className="type-body-strong">{child.name}</span>
+                      <span className="type-small text-text-secondary">
+                        {child.sex === "L" ? "Laki-laki" : "Perempuan"} ·{" "}
+                        {ageMonths(daysBetween(child.birthDate, date))} bln · lahir {formatDate(child.birthDate)}
+                      </span>
+                      <span className="type-small text-text-secondary">Ibu: {child.motherName}</span>
+                    </span>
+                    <ChevronRight aria-hidden className="size-5 text-text-secondary" />
+                  </Link>
+                </li>
               ))}
-            </tbody>
-          </table>
-        </Card>
+            </ul>
+          </Card>
+          <Card className="relative overflow-x-auto max-md:hidden">
+            <table className="w-full min-w-2xl border-collapse text-left">
+              <thead className="bg-bg-page type-label text-text-secondary">
+                <tr className="border-b border-border-default">
+                  {["Nama anak", "Jenis kelamin", "Tanggal lahir", "Usia", "Nama ibu", "Aksi"].map((h) => (
+                    <th key={h} scope="col" className="px-4 py-2.5 font-semibold">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((child) => (
+                  <tr key={child.id} className="border-b border-border-default last:border-b-0">
+                    <th scope="row" className="px-4 py-2.5 type-body-strong">
+                      {child.name}
+                    </th>
+                    <td className="px-4 py-2.5 type-small">{child.sex === "L" ? "Laki-laki" : "Perempuan"}</td>
+                    <td className="px-4 py-2.5 type-small">{formatDate(child.birthDate)}</td>
+                    <td className="px-4 py-2.5 type-small">{ageMonths(daysBetween(child.birthDate, date))} bln</td>
+                    <td className="px-4 py-2.5 type-small">{child.motherName}</td>
+                    <td className="px-4 py-2.5">
+                      <ButtonLink variant="ghost" href={`/kader/anak/${child.id}`}>
+                        Buka<span className="sr-only"> {child.name}</span>
+                      </ButtonLink>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Card>
+        </>
       )}
     </>
   );

@@ -30,46 +30,87 @@ export default async function ChildPage({ params }: { params: Promise<{ childId:
         }
       />
       {rows.length === 0 ? (
-        <EmptyState title="Belum ada pengukuran" body="Ukur berat dan panjang/tinggi badan untuk melihat status gizi." />
+        <EmptyState
+          title="Belum ada pengukuran"
+          body="Ukur berat dan panjang/tinggi badan untuk melihat status gizi."
+        />
       ) : (
-        <Card className="relative overflow-x-auto">
-          <table className="w-full min-w-3xl border-collapse text-left">
-            <thead className="bg-bg-page type-label text-text-secondary">
-              <tr className="border-b border-border-default">
-                {["Tanggal", "BB", "PB/TB", "PB/U–TB/U", "BB/U", "BB/PB–BB/TB", "Aksi"].map((h) => (
-                  <th key={h} scope="col" className="px-4 py-2.5 font-semibold">
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
+        <>
+          <Card className="md:hidden">
+            <ul className="flex flex-col">
               {rows.map((m) => (
-                <tr key={m.id} className="border-b border-border-default last:border-b-0">
-                  <th scope="row" className="px-4 py-2.5 type-label whitespace-nowrap">
-                    {formatDate(m.measuredOn)}
-                  </th>
-                  <td className="px-4 py-2.5 type-small whitespace-nowrap">
-                    {m.weightKg === null ? "—" : `${formatWeight(m.weightKg)} kg`}
-                  </td>
-                  <td className="px-4 py-2.5 type-small whitespace-nowrap">
-                    {m.lengthHeightCm === null ? "—" : `${formatNumber(m.lengthHeightCm)} cm`}
-                  </td>
-                  {(["lhfa", "wfa", "wflh"] as const).map((k) => (
-                    <td key={k} className="px-4 py-2.5">
-                      <ZBadge measurement={m} indicator={k} />
-                    </td>
-                  ))}
-                  <td className="px-4 py-2.5">
-                    <ButtonLink variant="ghost" href={`/kader/anak/${child.id}/hasil/${m.id}`}>
+                <li key={m.id} className="flex flex-col gap-2 border-b border-border-default p-4 last:border-b-0">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="type-body-strong">{formatDate(m.measuredOn)}</p>
+                      <p className="type-small text-text-secondary">
+                        BB {m.weightKg === null ? "—" : `${formatWeight(m.weightKg)} kg`} · PB/TB{" "}
+                        {m.lengthHeightCm === null ? "—" : `${formatNumber(m.lengthHeightCm)} cm`}
+                      </p>
+                    </div>
+                    <ButtonLink variant="secondary" href={`/kader/anak/${child.id}/hasil/${m.id}`}>
                       Lihat<span className="sr-only"> hasil {formatDate(m.measuredOn)}</span>
                     </ButtonLink>
-                  </td>
-                </tr>
+                  </div>
+                  <dl className="grid grid-cols-1 gap-2 min-[560px]:grid-cols-3">
+                    {(
+                      [
+                        ["lhfa", "PB/U–TB/U"],
+                        ["wfa", "BB/U"],
+                        ["wflh", "BB/PB–BB/TB"],
+                      ] as const
+                    ).map(([k, label]) => (
+                      <div key={k}>
+                        <dt className="type-caption text-text-secondary">{label}</dt>
+                        <dd>
+                          <ZBadge measurement={m} indicator={k} />
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </li>
               ))}
-            </tbody>
-          </table>
-        </Card>
+            </ul>
+          </Card>
+          <Card className="relative overflow-x-auto max-md:hidden">
+            <table className="w-full min-w-3xl border-collapse text-left">
+              <thead className="bg-bg-page type-label text-text-secondary">
+                <tr className="border-b border-border-default">
+                  {["Tanggal", "BB", "PB/TB", "PB/U–TB/U", "BB/U", "BB/PB–BB/TB", "Aksi"].map((h) => (
+                    <th key={h} scope="col" className="px-4 py-2.5 font-semibold">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((m) => (
+                  <tr key={m.id} className="border-b border-border-default last:border-b-0">
+                    <th scope="row" className="px-4 py-2.5 type-label whitespace-nowrap">
+                      {formatDate(m.measuredOn)}
+                    </th>
+                    <td className="px-4 py-2.5 type-small whitespace-nowrap">
+                      {m.weightKg === null ? "—" : `${formatWeight(m.weightKg)} kg`}
+                    </td>
+                    <td className="px-4 py-2.5 type-small whitespace-nowrap">
+                      {m.lengthHeightCm === null ? "—" : `${formatNumber(m.lengthHeightCm)} cm`}
+                    </td>
+                    {(["lhfa", "wfa", "wflh"] as const).map((k) => (
+                      <td key={k} className="px-4 py-2.5">
+                        <ZBadge measurement={m} indicator={k} />
+                      </td>
+                    ))}
+                    <td className="px-4 py-2.5">
+                      <ButtonLink variant="ghost" href={`/kader/anak/${child.id}/hasil/${m.id}`}>
+                        Lihat<span className="sr-only"> hasil {formatDate(m.measuredOn)}</span>
+                      </ButtonLink>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Card>
+        </>
       )}
     </>
   );
