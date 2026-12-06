@@ -42,7 +42,7 @@ Dokumen hidup. Setiap keputusan klinis/produk yang memengaruhi kode tercatat di 
 
 | ID | Pertanyaan | Default di kode (sementara) | Lokasi | Pemilik | Kenapa penting |
 |---|---|---|---|---|---|
-| O-02 | Ambang penurunan z antarkunjungan (Z_DROP) | 0,5 SD · `provisional: true` | `clinicalRules.ews.zDrop` | Indyra + dosen/nakes | Batas −1,5 SD sudah diputuskan (D-014). Angka 0,5 SD tidak ada di sumber resmi. Permenkes 2/2020 Lampiran hlm. 76 memakai tanda "garis memotong garis z-score", "naik/turun tajam" (tanpa angka), "mendatar". Rekomendasi: ganti dengan aturan memotong garis z-score. Rincian: `docs/RISET-KEPUTUSAN.md` |
+| O-02 | Garis z-score mana yang dipakai aturan "memotong garis" (Z_CROSS) | Garis −1, −2, −3 SD ke bawah · `provisional: true` | `clinicalRules.ews.zCross` | Indyra + dosen/nakes | Aturan Z_DROP 0,5 SD (tidak bersumber) diganti 6 Des 2026 dengan tanda Permenkes 2/2020 Lampiran hlm. 76: "garis pertumbuhan anak memotong salah satu garis Z-score". Sumber tidak menyebut garis mana; perlu dikonfirmasi nakes. Rincian: `docs/RISET-KEPUTUSAN.md` |
 | O-04 | Ambang tinggi badan ibu | tinggi < 150 cm · `provisional: true` | `clinicalRules.prenatal.height` | Karenina + bidan | Usia, jarak, Hb, dan LILA sudah bersumber (D-020). Batas tinggi badan tidak ada di Pedoman ANC 2020; karya tulis mengutip Buku KIA 2020 "< 145 cm". Perlu foto halaman Buku KIA dari bidan |
 | O-08 | Siapa menyiapkan ≥ 30 kasus uji dari WHO Anthro (input + z hasil) | Test identitas tabel saja sampai file ada | `tests/fixtures/who-anthro-cases.csv` | Adin | Bukti engine z-score benar · Skrip R paket WHO `anthro` untuk membuat 30 kasus fiktif sudah ditulis; R belum terpasang di komputer ini. Rincian: `docs/RISET-KEPUTUSAN.md` |
 | O-10 | Siapa saja akun kader/bidan demo, Posyandu mana | 1 Posyandu fiktif, 1 kader, 1 bidan, 1 admin | `scripts/seed.ts` | Pengguna | Untuk demo · Rekomendasi: tetap seperti seed sekarang |
@@ -66,6 +66,5 @@ _Isi di sini bila agent/tim menemukan ide di luar PRD._
 - Isi Piringku interaktif: ketuk sektor membuka materi dan 2 resep terkait (W2 komponen 4).
 - Halaman publik `/isi-piringku` sebagai tujuan QR kartu P3, tanpa data pribadi dan tanpa kuis tersimpan (Mia).
 - Aturan praktik makan tambahan dari IYCF 2021: tidak makan sayur/buah kemarin (ZVF), minuman manis (SwB), makanan tidak sehat (UFC); pertanyaan status menyusu untuk frekuensi makan anak yang tidak menyusu (O-11).
-- Aturan EWS "garis memotong garis z-score" (Permenkes 2/2020 Lampiran hlm. 76) sebagai pengganti Z_DROP 0,5 SD (O-02).
 - PRD §4.4 "P3 — Set fisik" (puzzle, piring silikon, kartu panduan, QR, protokol uji) dari draf Mia.
 - Ekspor laporan Posyandu (menu "Laporan" ada di Figma, isinya belum ada di PRD; ditampilkan "segera").

@@ -60,8 +60,16 @@ export const clinicalRules = {
   },
 
   ews: {
-    // O-02 (Indyra, 6 Des 2026): belum ada sumber resmi untuk 0,5 SD.
-    zDrop: { value: 0.5, provisional: true },
+    /**
+     * O-02 (6 Des 2026): Permenkes 2/2020 Lampiran hlm. 76 meminta perhatian bila "garis pertumbuhan anak memotong
+     * salah satu garis Z-score". Menggantikan ambang turun 0,5 SD yang tidak bersumber.
+     */
+    // DECISION O-02: pilihan garis −1, −2, −3 (bukan 0 atau garis atas) adalah tafsiran tim.
+    zCross: {
+      lines: [-1, -2, -3],
+      provisional: true,
+      source: "Permenkes 2/2020 Lampiran hlm. 76: garis pertumbuhan memotong garis z-score",
+    },
     // O-02 diputuskan tim: Waspada bila z < −1,5 SD (rujukan tim: Buku KIA/KMS).
     nearMinus2: { value: -1.5, provisional: false },
     /**
@@ -97,7 +105,7 @@ export const clinicalRules = {
       CLS_RISIKO: "Saran: konseling pemberian makan + PMT lokal, ukur ulang bulan depan.",
       WT_NOT_GAIN_2X: "Saran: tanyakan pola makan & sakit 2 bulan terakhir.",
       WT_NOT_GAIN_1X: "Saran: tanyakan pola makan & sakit bulan ini, timbang lagi bulan depan.",
-      Z_DROP: "Saran: ukur ulang untuk memastikan, lalu konseling.",
+      Z_CROSS: "Saran: ukur ulang untuk memastikan, lalu konseling pemberian makan.",
       Z_NEAR_MINUS2: "Saran: konseling pemberian makan, ukur ulang bulan depan.",
     },
   },

@@ -92,15 +92,21 @@ describe("early warning", () => {
     expect(codes([wfa(-2.1)])).toEqual(["CLS_RISIKO"]);
     expect(codes([wfa(-1.6)])).toEqual(["Z_NEAR_MINUS2"]);
   });
-  it("Z_DROP tepat di ambang terpicu", () => {
-    expect(codes([visit(-0.9), visit(-1.4)])).toEqual(["Z_DROP"]);
-    expect(codes([visit(-0.9), visit(-1.39)])).toEqual([]);
+  it("Z_CROSS saat garis −1 dipotong ke bawah (O-02)", () => {
+    expect(codes([visit(-0.9), visit(-1.1)])).toEqual(["Z_CROSS"]);
+    expect(codes([visit(-1), visit(-1.01)])).toEqual(["Z_CROSS"]);
+    expect(codes([visit(-1.01), visit(-1.4)])).toEqual([]);
+    expect(codes([visit(0.4), visit(-0.9)])).toEqual([]);
+    expect(codes([visit(-1.2), visit(-0.8)])).toEqual([]);
     expect(codes([visit(null), visit(-1.4)])).toEqual([]);
   });
-  it("Z_DROP berisi angka nyata dan tetap sementara", () => {
-    const [alert] = run([visit(-0.9), visit(-1.5)]);
-    expect(alert?.reason).toContain("−0,90 SD ke −1,50 SD");
-    expect(alert?.provisional).toBe(true);
+  it("Z_CROSS memakai garis terendah yang dipotong dan tetap sementara", () => {
+    const alerts = run([visit(-0.9), visit(-2.2)]);
+    expect(alerts.map((a) => a.ruleCode)).toEqual(["CLS_RISIKO", "Z_CROSS"]);
+    const cross = alerts.find((a) => a.ruleCode === "Z_CROSS");
+    expect(cross?.title).toContain("garis −2 SD");
+    expect(cross?.reason).toContain("−0,90 SD ke −2,20 SD");
+    expect(cross?.provisional).toBe(true);
   });
   it("BB tidak naik memakai KBM (O-03)", () => {
     // Usia 14–16 bulan: KBM 200 g.

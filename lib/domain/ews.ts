@@ -23,7 +23,6 @@ export type EwsAlert = {
   provisional: boolean;
 };
 
-const EPS = 1e-9;
 const ORDER: Record<AlertLevel, number> = { bahaya: 0, risiko: 1, waspada: 2 };
 
 /** KBM (gram) untuk usia bulan saat ditimbang; null bila tabel tidak punya nilai. */
@@ -88,13 +87,16 @@ export function evaluateEws(visits: readonly EwsVisit[], usesHeight: boolean, se
     }
 
     const prevZ = previous?.z[indicator] ?? null;
-    if (prevZ !== null && prevZ - z >= ews.zDrop.value - EPS) {
+    // Garis terendah yang dipotong ke bawah sejak kunjungan lalu.
+    const crossed = prevZ === null ? undefined : ews.zCross.lines.filter((line) => prevZ >= line && z < line).at(-1);
+    if (prevZ !== null && crossed !== undefined) {
+      const line = formatNumber(crossed, 0);
       add(
-        "Z_DROP",
+        "Z_CROSS",
         "waspada",
-        `Waspada · ${label} turun ${formatNumber(prevZ - z, 2)} SD`,
-        `Turun dari ${formatZ(prevZ)} ke ${formatZ(z)} sejak kunjungan lalu (ambang sementara ${formatNumber(ews.zDrop.value)} SD).`,
-        ews.zDrop.provisional,
+        `Waspada · ${label} memotong garis ${line} SD`,
+        `Turun dari ${formatZ(prevZ)} ke ${formatZ(z)} sejak kunjungan lalu, memotong garis ${line} SD (${ews.zCross.source}${ews.zCross.provisional ? "; pilihan garis sementara" : ""}).`,
+        ews.zCross.provisional,
       );
     }
   }

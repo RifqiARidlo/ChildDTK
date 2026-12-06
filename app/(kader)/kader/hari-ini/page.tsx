@@ -17,7 +17,8 @@ const ALERT_LABEL: Record<string, string> = {
   CLS_RISIKO: "Konseling",
   WT_NOT_GAIN_2X: "BB tidak naik 2×",
   WT_NOT_GAIN_1X: "BB tidak naik",
-  Z_DROP: "Z-score turun",
+  Z_CROSS: "Memotong garis SD",
+  Z_DROP: "Z-score turun", // kode lama, masih ada di peringatan yang tersimpan
   Z_NEAR_MINUS2: "Mendekati −2 SD",
 };
 

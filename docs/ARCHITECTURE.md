@@ -174,7 +174,7 @@ Indikator pemicu: PB/U–TB/U, BB/U, dan BB/PB–BB/TB (O-14).
 | `CLS_RISIKO` | Kategori risiko (−3 ≤ z < −2) | risiko | Ditetapkan |
 | `WT_NOT_GAIN_2X` | Kenaikan BB < KBM pada 2 penimbangan bulanan berturut-turut | risiko | O-03 diputuskan; KBM > 24 bulan sementara |
 | `WT_NOT_GAIN_1X` | Kenaikan BB sejak penimbangan bulan lalu < KBM | waspada | O-03 diputuskan; KBM > 24 bulan sementara |
-| `Z_DROP` | Penurunan z antarkunjungan ≥ 0,5 SD | waspada | O-02: angka belum bersumber (provisional) |
+| `Z_CROSS` | Garis pertumbuhan memotong garis −1, −2, atau −3 SD ke bawah sejak kunjungan lalu (Permenkes 2/2020 Lampiran hlm. 76) | waspada | O-02: pilihan garis tafsiran tim (provisional) |
 | `Z_NEAR_MINUS2` | −2 ≤ z < −1,5 | waspada | O-02 diputuskan |
 
 KBM (Kenaikan BB Minimal) disimpan per jenis kelamin dan rentang bulan di `clinicalRules.ews.weightGain`. BB hanya dinilai
