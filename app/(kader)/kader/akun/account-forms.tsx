@@ -6,15 +6,9 @@ import { SelectField, TextField } from "@/components/ui/field";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { EMPTY_STATE } from "@/lib/form-state";
 import { createAccount, updateAccount } from "./actions";
+import { ROLE_OPTIONS } from "./roles";
 
 type Option = { id: string; name: string };
-
-export const ROLE_OPTIONS = [
-  { value: "ibu", label: "Ibu" },
-  { value: "kader", label: "Kader" },
-  { value: "bidan", label: "Bidan" },
-  { value: "admin", label: "Admin" },
-] as const;
 
 function PosyanduOptions({ posyandu }: { posyandu: Option[] }) {
   return (

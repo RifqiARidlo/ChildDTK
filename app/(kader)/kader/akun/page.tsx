@@ -4,11 +4,10 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { requireRole } from "@/lib/auth/require-role";
 import { listAccounts } from "@/lib/db/queries/admin";
 import { listPosyandu } from "@/lib/db/queries/kader";
-import { AccountRowForm, CreateAccountForm, ROLE_OPTIONS } from "./account-forms";
+import { AccountRowForm, CreateAccountForm } from "./account-forms";
+import { roleLabel } from "./roles";
 
 export const metadata = { title: "Kelola akun" };
-
-const roleLabel = (role: string) => ROLE_OPTIONS.find((r) => r.value === role)?.label ?? role;
 
 export default async function AccountsPage() {
   const admin = await requireRole(["admin"]);
