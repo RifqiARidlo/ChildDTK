@@ -86,7 +86,9 @@ export const measurements = pgTable(
     weightKg: numeric("weight_kg", { precision: 5, scale: 2, mode: "number" }),
     lengthHeightCm: numeric("length_height_cm", { precision: 5, scale: 1, mode: "number" }),
     position: text("position", { enum: ["recumbent", "standing"] }).notNull(),
-    source: text("source", { enum: ["manual", "device"] }).notNull().default("manual"),
+    source: text("source", { enum: ["manual", "device"] })
+      .notNull()
+      .default("manual"),
     measuredBy: uuid("measured_by")
       .notNull()
       .references(() => profiles.id),
@@ -122,7 +124,9 @@ export const alerts = pgTable(
     reason: text("reason").notNull(),
     recommendation: text("recommendation").notNull(),
     provisional: boolean("provisional").notNull(),
-    status: text("status", { enum: ["open", "done"] }).notNull().default("open"),
+    status: text("status", { enum: ["open", "done"] })
+      .notNull()
+      .default("open"),
     resolvedBy: uuid("resolved_by").references(() => profiles.id),
     resolvedAt: timestamp("resolved_at", { withTimezone: true }),
     resolutionNote: text("resolution_note"),
@@ -205,6 +209,8 @@ export const lessonProgress = pgTable(
     lessonSlug: text("lesson_slug").notNull(),
     completedAt: timestamp("completed_at", { withTimezone: true }),
     bestScore: integer("best_score").notNull().default(0),
+    /** Skor percobaan pertama, untuk evaluasi pre-post M4 (D-012). */
+    firstScore: integer("first_score"),
     attempts: integer("attempts").notNull().default(0),
     createdAt: createdAt(),
   },

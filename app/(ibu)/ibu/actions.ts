@@ -122,7 +122,14 @@ export async function submitQuiz(input: unknown): Promise<QuizResult> {
   const completedAt = passed ? new Date() : null;
   await db()
     .insert(lessonProgress)
-    .values({ profileId: profile.id, lessonSlug: lesson.slug, bestScore: score, attempts: 1, completedAt })
+    .values({
+      profileId: profile.id,
+      lessonSlug: lesson.slug,
+      bestScore: score,
+      firstScore: score,
+      attempts: 1,
+      completedAt,
+    })
     .onConflictDoUpdate({
       target: [lessonProgress.profileId, lessonProgress.lessonSlug],
       set: {
@@ -176,7 +183,9 @@ export async function addAncReminder(_prev: FormState, data: FormData): Promise<
   const values = formValues(data);
   const parsed = reminderSchema.safeParse(values);
   if (!parsed.success) return invalid(parsed.error, values);
-  await db().insert(reminders).values({ profileId: profile.id, type: "anc", ...parsed.data });
+  await db()
+    .insert(reminders)
+    .values({ profileId: profile.id, type: "anc", ...parsed.data });
   revalidatePath("/ibu/beranda");
   return { success: "Jadwal kontrol tersimpan." };
 }
@@ -203,8 +212,6 @@ export async function deleteReminder(data: FormData): Promise<void> {
   if (!parsed.success) return;
   await db()
     .delete(reminders)
-    .where(
-      and(eq(reminders.id, parsed.data), eq(reminders.profileId, profile.id), eq(reminders.type, "anc")),
-    );
+    .where(and(eq(reminders.id, parsed.data), eq(reminders.profileId, profile.id), eq(reminders.type, "anc")));
   revalidatePath("/ibu/beranda");
 }
