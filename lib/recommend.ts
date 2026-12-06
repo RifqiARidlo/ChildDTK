@@ -7,6 +7,15 @@ export function suggestFood(result: MddResult, foods: readonly FoodItem[]) {
   return pickSuggestion(result, foods, new Set(recipes().flatMap((r) => r.ingredients.map((i) => i.foodKey))));
 }
 
+/** D-009: rentang Permenkes 41/2014 hlm. 60; batas atas eksklusif ("6–9 bln" = 6 sampai 8 bulan penuh). */
+export const AGE_BANDS = [
+  { key: "6-9", label: "6–9 bln", range: [6, 8] },
+  { key: "9-12", label: "9–12 bln", range: [9, 11] },
+  { key: "12-24", label: "12–24 bln", range: [12, 23] },
+] as const;
+
+export const ageBandLabel = ([min, max]: readonly [number, number]) => `${min}–${max + 1} bln`;
+
 export type RecipeFilter = { ageRange: readonly [number, number] | null; foods: readonly string[]; search: string };
 
 /** Filter kombinasi; urut pangan hewani dulu, lalu jumlah bahan yang cocok. */
@@ -45,7 +54,8 @@ export function lessonFits(lesson: Lesson, { track, months, trimester }: LessonC
   // Usia anak hanya berlaku di jalur balita (Materi 3 juga untuk ibu hamil).
   if (track === "balita" && lesson.ageMonths && months !== null)
     return months >= lesson.ageMonths[0] && months <= lesson.ageMonths[1];
-  if (track === "hamil" && lesson.trimesters && trimester !== null) return lesson.trimesters.some((t) => t === trimester);
+  if (track === "hamil" && lesson.trimesters && trimester !== null)
+    return lesson.trimesters.some((t) => t === trimester);
   return true;
 }
 

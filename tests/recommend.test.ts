@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { foodItems } from "@/lib/content";
 import { computeMdd } from "@/lib/domain/mdd";
-import { filterRecipes, lessonsFor, nextLesson, suggestFood } from "@/lib/recommend";
+import { AGE_BANDS, ageBandLabel, filterRecipes, lessonsFor, nextLesson, suggestFood } from "@/lib/recommend";
 
 const slugs = (patch: Partial<Parameters<typeof filterRecipes>[0]>) =>
   filterRecipes({ ageRange: null, foods: [], search: "", ...patch }).map((r) => r.slug);
@@ -17,6 +17,13 @@ describe("filter resep", () => {
     expect(slugs({ foods: ["tempe"] })).toEqual(["bubur-kacang-hijau-tempe"]);
     expect(slugs({ search: "TELUR" })).toEqual(["bubur-tim-telur-bayam"]);
     expect(slugs({ foods: ["tempe"], search: "telur" })).toEqual([]);
+  });
+});
+
+describe("label usia resep (D-009)", () => {
+  it("batas atas eksklusif seperti Permenkes", () => {
+    expect(AGE_BANDS.map((b) => ageBandLabel(b.range))).toEqual(AGE_BANDS.map((b) => b.label));
+    expect(ageBandLabel([9, 11])).toBe("9–12 bln");
   });
 });
 

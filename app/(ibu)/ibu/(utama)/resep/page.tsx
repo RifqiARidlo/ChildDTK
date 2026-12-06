@@ -9,15 +9,11 @@ import { today } from "@/lib/date";
 import { selectedChild } from "@/lib/db/queries/ibu";
 import { ageMonths, daysBetween } from "@/lib/domain/age";
 import { formatNumber } from "@/lib/domain/format";
-import { filterRecipes } from "@/lib/recommend";
+import { AGE_BANDS, ageBandLabel, filterRecipes } from "@/lib/recommend";
 
 export const metadata = { title: "Resep MP-ASI" };
 
-const AGES = [
-  { key: "6-8", label: "6–8 bln", range: [6, 8] },
-  { key: "9-11", label: "9–11 bln", range: [9, 11] },
-  { key: "12-23", label: "12–23 bln", range: [12, 23] },
-] as const;
+const AGES = AGE_BANDS;
 const FEATURED_COUNT = 4;
 
 type Query = { usia?: string | string[]; bahan?: string | string[]; q?: string | string[] };
@@ -52,104 +48,116 @@ export default async function RecipesPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <TitleBar title="Resep MP-ASI" />
-      <main className="flex flex-col gap-4 px-4 py-4">
-        <form role="search" className="flex min-h-12 items-center gap-2 rounded-sm border border-border-strong bg-bg-surface px-4">
-          <Search aria-hidden className="size-5 text-text-secondary" />
-          <label htmlFor="q" className="sr-only">
-            Cari bahan atau resep
-          </label>
-          <input
-            id="q"
-            name="q"
-            type="search"
-            defaultValue={search}
-            placeholder="Cari bahan: telur, tempe, bayam…"
-            className="min-h-12 w-full min-w-0 flex-1 bg-transparent type-body placeholder:text-text-secondary"
-          />
-          <input type="hidden" name="usia" value={age?.key ?? "semua"} />
-          {foods.map((key) => (
-            <input key={key} type="hidden" name="bahan" value={key} />
-          ))}
-        </form>
-        <section className="flex flex-col gap-2">
-          <h2 className="type-label">Usia anak</h2>
-          <div className="flex flex-wrap gap-2">
-            {AGES.map((a) => (
-              <ChipLink key={a.key} selected={a === age} href={href({ usia: a === age ? "semua" : a.key })}>
-                {a.label}
-              </ChipLink>
-            ))}
-          </div>
-        </section>
-        <section className="flex flex-col gap-2">
-          <h2 className="type-label">Bahan yang ada di rumah</h2>
-          <div className="flex flex-wrap gap-2">
-            {shown.map((f) => (
-              <ChipLink key={f.key} selected={foods.includes(f.key)} href={href({ bahan: toggle(f.key) })}>
-                {f.name}
-              </ChipLink>
-            ))}
-          </div>
-          {rest.length > 0 && (
-            <details>
-              <summary className="inline-flex min-h-12 items-center rounded-full border border-border-default bg-bg-surface px-4 type-label">
-                + Bahan lain
-              </summary>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {rest.map((f) => (
-                  <ChipLink key={f.key} href={href({ bahan: toggle(f.key) })}>
-                    {f.name}
-                  </ChipLink>
-                ))}
-              </div>
-            </details>
-          )}
-        </section>
-        <p role="status" className="type-small text-text-secondary">
-          {list.length} resep cocok · pangan hewani ditampilkan lebih dulu
-        </p>
-        {list.length === 0 && (
-          <EmptyState
-            title="Belum ada resep yang cocok"
-            body="Kurangi pilihan bahan atau ganti usia."
-            action={
-              <Link href="/ibu/resep?usia=semua" className="inline-flex min-h-12 items-center type-body-strong text-text-brand">
-                Tampilkan semua resep
-              </Link>
-            }
-          />
-        )}
-        {list.map((r) => (
-          <Link
-            key={r.slug}
-            href={`/ibu/resep/${r.slug}`}
-            className="flex gap-3 rounded-lg border border-border-default bg-bg-surface p-3"
+      <TitleBar title="Resep MP-ASI" subtitle="Pangan lokal, sesuai usia si kecil dan bahan yang ada di rumah." />
+      <main className="flex flex-col gap-4 px-4 py-4 lg:grid lg:grid-cols-[320px_minmax(0,1fr)] lg:items-start lg:gap-8 lg:px-8 lg:py-6">
+        <div className="flex flex-col gap-4 lg:sticky lg:top-24 lg:rounded-lg lg:border lg:border-border-default lg:bg-bg-surface lg:p-5">
+          <form
+            role="search"
+            className="flex min-h-12 items-center gap-2 rounded-sm border border-border-strong bg-bg-surface px-4"
           >
-            <span
-              aria-hidden
-              className="inline-flex size-22 shrink-0 items-center justify-center rounded-md bg-bg-warm type-caption text-text-secondary"
-            >
-              Foto
-            </span>
-            <span className="flex flex-1 flex-col items-start gap-1">
-              <span className="type-body-strong">{r.title}</span>
-              <span className="type-small text-text-secondary">
-                {r.ageMonths[0]}–{r.ageMonths[1]} bln · {r.minutes} menit
-              </span>
-              <span className="type-caption text-text-brand">
-                {r.nutrition
-                  ? `${formatNumber(r.nutrition.energyKcal, 0)} kkal · ${formatNumber(r.nutrition.proteinG)} g protein (TKPI)`
-                  : "Energi & protein: belum dihitung"}
-              </span>
-              <span className="flex flex-wrap gap-1.5">
-                {recipeHasAnimal(r) ? <Chip state="done">Hewani</Chip> : <Chip>Nabati</Chip>}
-                {r.draft && <Chip>Draf</Chip>}
-              </span>
-            </span>
-          </Link>
-        ))}
-        <Disclaimer />
+            <Search aria-hidden className="size-5 text-text-secondary" />
+            <label htmlFor="q" className="sr-only">
+              Cari bahan atau resep
+            </label>
+            <input
+              id="q"
+              name="q"
+              type="search"
+              defaultValue={search}
+              placeholder="Cari bahan: telur, tempe, bayam…"
+              className="min-h-12 w-full min-w-0 flex-1 bg-transparent type-body placeholder:text-text-secondary"
+            />
+            <input type="hidden" name="usia" value={age?.key ?? "semua"} />
+            {foods.map((key) => (
+              <input key={key} type="hidden" name="bahan" value={key} />
+            ))}
+          </form>
+          <section className="flex flex-col gap-2">
+            <h2 className="type-label">Usia anak</h2>
+            <div className="flex flex-wrap gap-2">
+              {AGES.map((a) => (
+                <ChipLink key={a.key} selected={a === age} href={href({ usia: a === age ? "semua" : a.key })}>
+                  {a.label}
+                </ChipLink>
+              ))}
+            </div>
+          </section>
+          <section className="flex flex-col gap-2">
+            <h2 className="type-label">Bahan yang ada di rumah</h2>
+            <div className="flex flex-wrap gap-2">
+              {shown.map((f) => (
+                <ChipLink key={f.key} selected={foods.includes(f.key)} href={href({ bahan: toggle(f.key) })}>
+                  {f.name}
+                </ChipLink>
+              ))}
+            </div>
+            {rest.length > 0 && (
+              <details>
+                <summary className="inline-flex min-h-12 items-center rounded-full border border-border-default bg-bg-surface px-4 type-label">
+                  + Bahan lain
+                </summary>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {rest.map((f) => (
+                    <ChipLink key={f.key} href={href({ bahan: toggle(f.key) })}>
+                      {f.name}
+                    </ChipLink>
+                  ))}
+                </div>
+              </details>
+            )}
+          </section>
+        </div>
+        <div className="flex min-w-0 flex-col gap-4">
+          <p role="status" className="type-small text-text-secondary">
+            {list.length} resep cocok · pangan hewani ditampilkan lebih dulu
+          </p>
+          {list.length === 0 && (
+            <EmptyState
+              title="Belum ada resep yang cocok"
+              body="Kurangi pilihan bahan atau ganti usia."
+              action={
+                <Link
+                  href="/ibu/resep?usia=semua"
+                  className="inline-flex min-h-12 items-center type-body-strong text-text-brand"
+                >
+                  Tampilkan semua resep
+                </Link>
+              }
+            />
+          )}
+          <div className="grid gap-3 md:grid-cols-2">
+            {list.map((r) => (
+              <Link
+                key={r.slug}
+                href={`/ibu/resep/${r.slug}`}
+                className="flex gap-3 rounded-lg border border-border-default bg-bg-surface p-3 hover:border-border-brand"
+              >
+                <span
+                  aria-hidden
+                  className="inline-flex size-22 shrink-0 items-center justify-center rounded-md bg-bg-warm type-caption text-text-secondary"
+                >
+                  Foto
+                </span>
+                <span className="flex flex-1 flex-col items-start gap-1">
+                  <span className="type-body-strong">{r.title}</span>
+                  <span className="type-small text-text-secondary">
+                    {ageBandLabel(r.ageMonths)} · {r.minutes} menit
+                  </span>
+                  <span className="type-caption text-text-brand">
+                    {r.nutrition
+                      ? `${formatNumber(r.nutrition.energyKcal, 0)} kkal · ${formatNumber(r.nutrition.proteinG)} g protein (TKPI)`
+                      : "Energi & protein: belum dihitung"}
+                  </span>
+                  <span className="flex flex-wrap gap-1.5">
+                    {recipeHasAnimal(r) ? <Chip state="done">Hewani</Chip> : <Chip>Nabati</Chip>}
+                    {r.draft && <Chip>Draf</Chip>}
+                  </span>
+                </span>
+              </Link>
+            ))}
+          </div>
+          <Disclaimer />
+        </div>
       </main>
     </>
   );
