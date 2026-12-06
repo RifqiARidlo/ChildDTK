@@ -25,7 +25,7 @@ const classification: Record<Indicator, readonly CategoryBand[]> = {
     { code: "bb_sangat_kurang", label: "BB sangat kurang", status: "bahaya", below: -3, inclusive: false },
     { code: "bb_kurang", label: "BB kurang", status: "risiko", below: -2, inclusive: false },
     { code: "bb_normal", label: "BB normal", status: "normal", below: 1, inclusive: true },
-    // DECISION O-15: warna "risiko BB lebih" belum disebut di ARCHITECTURE §7.4.
+    // O-15 diputuskan 6 Des 2026: "risiko BB lebih" = info, sama dengan "berisiko gizi lebih" di BB/TB.
     { code: "risiko_bb_lebih", label: "Risiko BB lebih", status: "info", below: Infinity, inclusive: true },
   ],
   wflh: [
@@ -103,14 +103,13 @@ export const clinicalRules = {
   },
 
   prenatal: {
-    muac: { minCm: 23.5, provisional: false, source: "Ambang KEK yang lazim dipakai" },
-    hb: { minGdl: 11, provisional: false, source: "Ambang anemia kehamilan yang lazim dipakai" },
-    // DECISION O-04
+    muac: { minCm: 23.5, provisional: false, source: "Pedoman Pelayanan Antenatal Terpadu (Kemenkes 2020) hlm. 61: LiLA < 23,5 cm = KEK" },
+    hb: { minGdl: 11, provisional: false, source: "Pedoman Pelayanan Antenatal Terpadu (Kemenkes 2020) hlm. 24, Bagan 1: anemia Hb < 11 g/dL" },
+    // DECISION O-04: batas tinggi badan belum ditemukan di dokumen resmi yang bisa diunduh.
     height: { minCm: 150, provisional: true, source: "Ambang sementara O-04" },
-    // DECISION O-04
-    age: { minYears: 20, maxYears: 35, provisional: true, source: "Ambang sementara O-04" },
-    // DECISION O-04
-    interval: { minMonths: 24, provisional: true, source: "Ambang sementara O-04" },
+    age: { minYears: 20, maxYears: 35, provisional: false, source: "Pedoman Pelayanan Antenatal Terpadu (Kemenkes 2020) hlm. 50, Tabel 2: usia < 20 atau > 35 tahun" },
+    // Faktor risiko "anak terkecil ≤ 2 tahun" dibaca sebagai jarak kehamilan ≤ 24 bulan.
+    interval: { maxRiskMonths: 24, provisional: false, source: "Pedoman Pelayanan Antenatal Terpadu (Kemenkes 2020) hlm. 8: anak terkecil ≤ 2 tahun" },
   },
 
   mdd: {
@@ -126,7 +125,7 @@ export const clinicalRules = {
       { minMonths: 6, maxMonths: 8, meals: 2 },
       { minMonths: 9, maxMonths: 23, meals: 3 },
     ],
-    minMealsSource: "Permenkes 41/2014, tabel Figma I-02",
+    minMealsSource: "WHO & UNICEF 2021, indikator MMF (anak yang masih menyusu)",
     actions: {
       MDD_LOW: "Konseling keragaman pangan: tambahkan kelompok pangan yang belum ada dari bahan lokal.",
       NO_ANIMAL: "Konseling pangan hewani lokal (telur, ikan, ayam, atau hati) di menu anak.",
@@ -136,8 +135,9 @@ export const clinicalRules = {
     },
   },
 
-  // DECISION O-16: batas trimester dan lama kehamilan menunggu verifikasi bidan.
-  pregnancy: { termDays: 280, trimester2FromWeek: 14, trimester3FromWeek: 28, provisional: true },
+  // Trimester (O-16 sebagian, 6 Des 2026): I 0–12 minggu, II > 12–24 minggu, III > 24 minggu (Pedoman Pelayanan Antenatal Terpadu (Kemenkes 2020) hlm. 7).
+  // DECISION O-16: lama kehamilan 280 hari untuk perkiraan lahir belum ditemukan di dokumen resmi.
+  pregnancy: { termDays: 280, trimester1ToWeek: 12, trimester2ToWeek: 24, provisional: true },
 } as const;
 
 /**

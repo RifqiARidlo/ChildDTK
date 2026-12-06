@@ -64,11 +64,11 @@ export type GestationalAge = { weeks: number; trimester: 1 | 2 | 3; dueDate: str
 export function gestationalAge(lmpDate: string, onDate: string): GestationalAge | null {
   const days = daysBetween(lmpDate, onDate);
   if (days < 0) return null;
-  const { termDays, trimester2FromWeek, trimester3FromWeek } = clinicalRules.pregnancy;
+  const { termDays, trimester1ToWeek, trimester2ToWeek } = clinicalRules.pregnancy;
   const weeks = Math.floor(days / 7);
   return {
     weeks,
-    trimester: weeks < trimester2FromWeek ? 1 : weeks < trimester3FromWeek ? 2 : 3,
+    trimester: days <= trimester1ToWeek * 7 ? 1 : days <= trimester2ToWeek * 7 ? 2 : 3,
     dueDate: addDays(lmpDate, termDays),
     progress: Math.min(1, days / termDays),
   };

@@ -28,6 +28,8 @@ export type PrenatalResult = {
 
 export const PRENATAL_FACTOR_COUNT = 5;
 
+const tentative = (rule: { provisional: boolean }) => (rule.provisional ? "ambang sementara " : "");
+
 export function evaluatePrenatal(input: PrenatalInput): PrenatalResult {
   const { muac, hb, height, age, interval } = clinicalRules.prenatal;
   const triggered: PrenatalFactor[] = [];
@@ -43,7 +45,7 @@ export function evaluatePrenatal(input: PrenatalInput): PrenatalResult {
   if (input.heightCm === null) missing.push("tinggi badan ibu");
   else if (input.heightCm < height.minCm) {
     const value = formatNumber(input.heightCm, Number.isInteger(input.heightCm) ? 0 : 1);
-    add("HEIGHT", `Tinggi badan ibu ${value} cm`, `di bawah ambang sementara ${height.minCm} cm`, height);
+    add("HEIGHT", `Tinggi badan ibu ${value} cm`, `di bawah ${tentative(height)}${height.minCm} cm`, height);
   }
 
   if (input.muacCm === null) missing.push("LILA");
@@ -59,13 +61,13 @@ export function evaluatePrenatal(input: PrenatalInput): PrenatalResult {
   if (input.ageYears === null) missing.push("usia ibu");
   else if (input.ageYears < age.minYears || input.ageYears > age.maxYears) {
     const range = `${age.minYears}–${age.maxYears}`;
-    add("AGE", `Usia ibu ${input.ageYears} tahun`, `di luar ambang sementara ${range} tahun`, age);
+    add("AGE", `Usia ibu ${input.ageYears} tahun`, `di luar ${tentative(age)}${range} tahun`, age);
   }
 
   if (input.gravida === 1) notApplicable.push("jarak kehamilan (kehamilan pertama)");
   else if (input.intervalMonths === null) missing.push("jarak kehamilan");
-  else if (input.intervalMonths < interval.minMonths) {
-    const threshold = `di bawah ambang sementara ${interval.minMonths} bulan`;
+  else if (input.intervalMonths <= interval.maxRiskMonths) {
+    const threshold = `≤ ${tentative(interval)}${interval.maxRiskMonths} bulan`;
     add("INTERVAL", `Jarak kehamilan ${input.intervalMonths} bulan`, threshold, interval);
   }
 

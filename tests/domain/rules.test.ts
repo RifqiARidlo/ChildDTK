@@ -157,7 +157,7 @@ describe("skor prenatal", () => {
     [{ hbGdl: 10.9 }, ["HB"]], [{ hbGdl: 11 }, []],
     [{ heightCm: 149.9 }, ["HEIGHT"]], [{ heightCm: 150 }, []],
     [{ ageYears: 19 }, ["AGE"]], [{ ageYears: 20 }, []], [{ ageYears: 35 }, []], [{ ageYears: 36 }, ["AGE"]],
-    [{ intervalMonths: 23 }, ["INTERVAL"]], [{ intervalMonths: 24 }, []],
+    [{ intervalMonths: 24 }, ["INTERVAL"]], [{ intervalMonths: 25 }, []],
   ])("%j → %j", (patch, expected) => expect(factors(patch)).toEqual(expected));
   it("data kosong dilaporkan, bukan dianggap aman", () => {
     const r = evaluatePrenatal({ muacCm: null, hbGdl: null, heightCm: null, ageYears: null, gravida: null, intervalMonths: null });

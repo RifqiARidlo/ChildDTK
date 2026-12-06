@@ -183,7 +183,7 @@ bila penimbangan sebelumnya jatuh di bulan kalender tepat sebelumnya, seperti di
 Setiap alert menyimpan `reason` berisi angka nyata (mis. "BB 9,0 → 9,0 → 9,0 kg") dan `recommendation` dari tabel di config.
 
 ### 7.7 Skor prenatal — `prenatal.ts`
-Faktor (ambang di config): LILA < 23,5 cm (KEK) · Hb < 11 g/dL (anemia kehamilan) · tinggi ibu < X cm (O-04) · usia ibu di luar rentang (O-04) · jarak kehamilan < Y bulan (O-04). Output: daftar faktor terpicu (nilai, ambang, sumber, provisional), jumlah faktor, faktor yang belum bisa dinilai karena data kosong. Tidak ada label "risiko tinggi/rendah" sebelum O-04 diputuskan.
+Faktor (ambang di config, sumber Pedoman Pelayanan Antenatal Terpadu Kemenkes 2020): LILA < 23,5 cm (KEK, hlm. 61) · Hb < 11 g/dL (anemia, hlm. 24) · usia ibu < 20 atau > 35 tahun (hlm. 50) · jarak kehamilan ≤ 24 bulan (hlm. 8) · tinggi ibu < X cm (sementara, O-04). Output: daftar faktor terpicu (nilai, ambang, sumber, provisional), jumlah faktor, faktor yang belum bisa dinilai karena data kosong. Tidak ada label "risiko tinggi/rendah" sebelum O-04 diputuskan.
 
 ## 8. Desain (Figma)
 

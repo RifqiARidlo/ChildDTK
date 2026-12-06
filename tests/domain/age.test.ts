@@ -36,10 +36,10 @@ describe("usia kehamilan", () => {
   });
   it("batas trimester dan batas progres", () => {
     const at = (days: number) => gestationalAge("2026-01-01", addDays("2026-01-01", days));
-    expect(at(97)?.trimester).toBe(1);
-    expect(at(98)?.trimester).toBe(2);
-    expect(at(195)?.trimester).toBe(2);
-    expect(at(196)?.trimester).toBe(3);
+    expect(at(84)?.trimester).toBe(1);
+    expect(at(85)?.trimester).toBe(2);
+    expect(at(168)?.trimester).toBe(2);
+    expect(at(169)?.trimester).toBe(3);
     expect(at(300)?.progress).toBe(1);
     expect(at(-1)).toBeNull();
   });
