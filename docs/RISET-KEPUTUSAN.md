@@ -50,7 +50,9 @@ Di kode: hari ke-0 s.d. 84 = trimester 1, hari 85 s.d. 168 = trimester 2, lalu t
 minggu 14 dan 28 (batas yang umum di luar negeri), jadi ini mengubah trimester untuk usia kehamilan 12–14 dan 24–28
 minggu.
 
-**Masih terbuka:** lama kehamilan 280 hari untuk perkiraan lahir. ANC hanya punya kolom "Taksiran persalinan" tanpa
+**Masih terbuka:** lama kehamilan 280 hari untuk perkiraan lahir. Pencarian 6 Des 2026 hanya menemukan rumus Naegele
+(HPHT + 7 hari, − 3 bulan, + 1 tahun; setara ± 280 hari) di situs kesehatan populer dan karya tulis, bukan dokumen
+Kemenkes. ANC hanya punya kolom "Taksiran persalinan" tanpa
 rumus. Label "Perhitungan sementara" di beranda ibu hamil tetap tampil.
 
 ## Dijawab (rekomendasi)
@@ -76,7 +78,22 @@ Rekomendasi:
 3. Tabel *increment* PMK2 bisa dipakai nanti, tetapi harus disalin dari gambar lampiran ke `data/` dan dicek dua
    orang. Persentilnya perlu dipastikan dulu.
 
-Sampai tim setuju, 0,5 SD tetap dipakai dengan label sementara.
+**Tindak lanjut 6 Des 2026.** Aturan "memotong garis" (`Z_CROSS`) sudah dipasang. Indyra lalu menegaskan jawaban
+tim: turun ≥ 0,5 SD tetap dipakai, dan ia sendiri mencatat angka itu belum punya sumber resmi. Karena itu keduanya
+jalan: `Z_CROSS` didahulukan; `Z_DROP` (0,5 SD, berlabel sementara) hanya muncul bila garis tidak dipotong, jadi
+tidak ada dua peringatan tren untuk satu indikator.
+
+Pencarian lanjutan (6 Des 2026) juga tidak menemukan sumber untuk 0,5 SD. Literatur yang ada memakai angka lebih
+besar, dan semuanya sumber sekunder:
+
+- Tinjauan di PMC (<https://pmc.ncbi.nlm.nih.gov/articles/PMC10259217>) menyebut definisi WHO untuk *growth
+  faltering* sebagai turun BB/U ≥ 1,0 z-score.
+- AAP (<https://www.aap.org/en/patient-care/newborn-infant-and-early-childhood-nutrition/growth-faltering-in-newborns-and-infants/>)
+  dan panduan klinis 2026 memakai turun ≥ 1 z-score.
+- NICE (Inggris) memakai jarak antarpersentil, bukan z-score.
+
+Pilihan untuk Indyra: (a) biarkan 0,5 SD berlabel sementara, (b) ganti ke 1,0 SD dengan sitasi di atas, atau
+(c) hapus `Z_DROP` dan andalkan `Z_CROSS`.
 
 ### O-04 Tinggi badan ibu
 
@@ -84,6 +101,12 @@ Batas tinggi badan tidak ada di ANC 2020. Beberapa karya tulis mengutip "Buku KI
 risiko CPD", tetapi Buku KIA tidak bisa diunduh di sesi ini (tautan Bappenas dan ayosehat gagal). Rekomendasi: minta
 bidan memotret halaman Buku KIA yang memuat batas tinggi badan. Kalau isinya 145 cm, ganti `prenatal.height.minCm`
 dari 150 ke 145. Sampai itu terjadi, 150 cm tetap berlabel sementara.
+
+Pencarian 6 Des 2026: BAB II karya tulis Poltekkes Malang (<https://repository.poltekkes-malang.ac.id/518/11/12.%20BAB%20II.pdf>)
+mengutip Buku KIA 2020 pada butir 10T: "Pengukuran tinggi badan pada pertama kali kunjungan untuk menapis adanya faktor
+risiko pada ibu hamil. Tinggi badan ibu <145 cm". Publikasi Kemenkes tentang stunting memakai < 150 cm, tetapi untuk
+risiko anak pendek, bukan skrining kehamilan. Buku KIA 2021 (sikompak.bappenas.go.id) tidak bisa diunduh: nama host
+tidak ditemukan. Buku KIA 2024 hanya tersedia lewat QR di Warta Kesmas Edisi 02 2024.
 
 ### O-08 Kasus uji WHO Anthro
 
@@ -154,9 +177,11 @@ Rekomendasi: pertahankan PRD (kader tidak bisa membuka data ANC). Alasan:
 
 - ANC hlm. 7 mendefinisikan kunjungan antenatal sebagai kontak ibu hamil dengan tenaga kesehatan yang memiliki
   kompetensi klinis/kebidanan; kader bukan tenaga kesehatan.
-- Data kehamilan adalah data kesehatan. UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi menggolongkan data
-  kesehatan sebagai data pribadi yang bersifat spesifik (teks UU belum dibuka di sesi ini; cek pasalnya sebelum
-  dikutip di laporan).
+- Data kehamilan adalah data kesehatan. UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi Pasal 4 ayat (2)
+  huruf a menggolongkan "data dan informasi kesehatan" sebagai data pribadi yang bersifat spesifik. Penjelasannya:
+  catatan atau keterangan individu tentang kesehatan fisik, kesehatan mental, dan/atau pelayanan kesehatan.
+  Dicek 6 Des 2026 lewat <https://pasal.id/peraturan/uu/uu-no-27-tahun-2022/pasal-4> dan JDIH Komdigi
+  (<https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/crc32/>).
 
 ### O-15 Warna "Risiko BB lebih"
 
@@ -205,8 +230,10 @@ halaman awal.
 ### O-23 Protokol uji P3
 
 Rekomendasi: pakai draf Mia (5–10 penguji dewasa, SUS, tugas pindai QR dan susun puzzle). Untuk kuesioner SUS bahasa
-Indonesia, cari adaptasi yang sudah divalidasi (mis. Sharfina & Santoso, 2016, ICACSIS; sitasi ini dari ingatan dan
-belum dicek). Tanpa versi tervalidasi, laporkan SUS sebagai terjemahan bebas.
+Indonesia, pakai adaptasi Z. Sharfina & H. B. Santoso, "An Indonesian adaptation of the System Usability Scale (SUS)",
+ICACSIS 2016 (prosiding terbit 2017), hlm. 145–148. Sitasi dicek 6 Des 2026 lewat karya yang memakainya, mis.
+<https://journal.ugm.ac.id/jcoemph/article/download/81646/38215>; naskah lengkapnya belum dibaca. Skor SUS ≥ 68
+dianggap di atas rata-rata (ukuran keberhasilan PRD §2).
 
 ### O-24 Sisa "[cek]" materi Nayla
 
@@ -222,3 +249,43 @@ belum dicek). Tanpa versi tervalidasi, laporkan SUS sebagai terjemahan bebas.
 Tidak bisa diselesaikan tanpa penulis buku. Menghitung ulang dari TKPI juga belum bisa: kedua resep memakai "ikan"
 tanpa jenis, dan "ikan" tidak punya kode TKPI. Rekomendasi: tetap kosong. Ahli gizi memilih jenis ikan, lalu nilai
 dihitung dari `data/tkpi/tkpi-2017.csv` dengan `basis: "tkpi"`.
+
+## Tambahan 6 Des 2026: jawaban tim dan validasi lanjutan
+
+### Kasus contoh dr. Rahmah (lewat Zidan)
+
+dr. Rahmah memberi contoh dari kalkulator "WHO Growth Charts": laki-laki, lahir 6 Sep 2023, diukur 6 Nov 2026
+(3,17 tahun), TB 100 cm, BB 8 kg. Kalkulator: TB/U +0,69 SD, BB/U −4,72 SD, BB/TB −7,26 SD.
+
+Engine kita memberi angka yang sama sampai dua desimal (+0,69 / −4,72 / −7,26). Kasus ini sekarang jadi unit test di
+`tests/domain/zscore.test.ts`. Bedanya hanya satu: engine menandai BB/TB −7,26 SD sebagai "tidak masuk akal, ukur
+ulang" (aturan WHO Anthro untuk BB/TB < −5 SD), sedangkan kalkulator tidak memberi tanda. Kasus ini buatan (BB 8 kg di
+usia 3 tahun), bukan data pasien.
+
+Satu kasus belum cukup untuk O-08 (butuh ≥ 30), tetapi ini bukti pertama dari luar tim bahwa engine cocok.
+
+Kalkulator juga menghitung IMT/U (−7,49 SD), luas permukaan tubuh, dan lingkar kepala (48 cm, −1,13 SD). dr. Rahmah
+menekankan hanya TB dan BB untuk aplikasi ini, jadi IMT/U dan lingkar kepala tidak dihitung (D-022). Rujukan lingkar
+kepala dari dr. Rahmah: <https://www.who.int/tools/child-growth-standards/standards/head-circumference-for-age>.
+Salinan Permenkes 2/2020 dari dr. Rahmah dipindah ke `data/permenkes/` (lihat `SOURCES.md` di sana).
+
+### Indyra: O-02, O-03, O-14
+
+- O-02: −1,5 SD = Waspada (sudah D-014), turun ≥ 0,5 SD (belum bersumber, lihat O-02 di atas), BB tidak naik pakai KBM.
+- O-03: nilai KBM yang dikirim sama persis dengan `clinicalRules.ews.weightGain.kbm` (perempuan 1–3 bln 900 g, 4–6
+  600 g, 7–9 450 g, 10–11 300 g, 12–24 200 g; laki-laki 0–2 900 g, 3–5 600 g, 6–8 450 g, 9–11 300 g, 12–24 200 g).
+  Usia > 24 bulan tetap 200 g berlabel sementara karena Buku KIA belum dibaca untuk rentang itu.
+- O-14: BB/U ikut memicu peringatan, sudah dipasang (D-016).
+
+### Yang dicoba dan gagal (6 Des 2026)
+
+| Sumber | Untuk | Hasil |
+|---|---|---|
+| Buku KIA 2021, sikompak.bappenas.go.id | O-04, O-16, O-03 (> 24 bln), O-24 | Nama host tidak ditemukan (DNS) |
+| WHO 2023 *Guideline for complementary feeding 6–23 months*, NCBI Bookshelf dan iris.who.int | O-24 (tanda lapar/kenyang), O-11 (anak sakit) | Halaman tantangan browser, PDF tidak terunduh |
+
+Untuk O-11 (anak sakit), lembar fakta WHO *Infant and young child feeding*
+(<https://www.who.int/News-Room/Fact-Sheets/Detail/Infant-and-Young-Child-Feeding>) menyebut: saat sakit, tambah
+cairan termasuk ASI dan beri makanan lunak kesukaan anak. Ini dibaca dari ringkasan hasil pencarian, belum dari
+halamannya, jadi aturan `RECENT_ILLNESS` tetap sementara.
+
