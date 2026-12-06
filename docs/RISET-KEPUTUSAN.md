@@ -128,19 +128,21 @@ Rekomendasi: tetap seperti `scripts/seed.ts` sekarang (1 Posyandu fiktif "Posyan
 
 ### O-11 Aturan rekomendasi praktik makan
 
-Tiga dari lima aturan sekarang punya dasar IYCF 2021:
+Diterapkan 6 Des 2026 (usulan disetujui pengguna). Enam aturan sekarang mengikuti IYCF 2021 dan punya sumber per
+aturan di `clinicalRules.feeding.rules`:
 
 | Kode | Dasar | Catatan |
 |---|---|---|
-| `MDD_LOW` | IYCF indikator MDD (≥ 5 dari 8 kelompok) | Sudah dipakai di Catat makan |
-| `MEAL_FREQ_LOW` | IYCF 2.3 MMF, hlm. 9: minimal 2× (6–8 bulan, masih menyusu), 3× (9–23 bulan, masih menyusu), 4× termasuk susu (tidak menyusu, 6–23 bulan) | Kuesioner belum menanyakan status menyusu, jadi aturan 4× belum bisa dipakai |
-| `NO_ANIMAL` | Mirip IYCF indikator EFF (telur dan/atau daging/ikan/unggas) | EFF tidak menghitung susu; app memasukkan susu. Rekomendasi: ikuti EFF |
-| `FOOD_INSECURE` | Tidak ada di IYCF | Perlu dasar SLR Ria atau pedoman ketahanan pangan |
-| `RECENT_ILLNESS` | Tidak ada di IYCF | Perlu dasar SLR Ria |
+| `MDD_LOW` | IYCF indikator MDD (≥ 5 dari 8 kelompok) | Sama dengan Catat makan |
+| `MEAL_FREQ_LOW` | IYCF 2.3 MMF, hlm. 9: masih menyusu 2× (6–8 bulan) atau 3× (9–23 bulan); tidak menyusu ≥ 4× termasuk susu, minimal 1× makan | "Menyusu" = kelompok ASI dipilih. "Feedings include both meals and snacks", jadi pertanyaan kini menghitung selingan |
+| `NO_ANIMAL` | IYCF indikator EFF (kelompok 5 dan 6) | Susu tidak lagi dihitung |
+| `ZERO_VEG_FRUIT` | IYCF 2.9 ZVF, hlm. 13 (kelompok 7 dan 8) | 6–23 bulan |
+| `SWEET_DRINK` | IYCF 2.7 SwB, hlm. 11–12 | 6–23 bulan |
+| `UNHEALTHY_FOOD` | IYCF 2.8 UFC, hlm. 12–13 (permen/cokelat, es krim, kue manis, keripik/gorengan/mi instan) | 6–23 bulan |
+| `FOOD_INSECURE` | Tidak ada di IYCF | Tetap sementara; perlu dasar SLR Ria |
+| `RECENT_ILLNESS` | Tidak ada di IYCF | Tetap sementara; perlu dasar SLR Ria |
 
-Kandidat aturan tambahan dari IYCF (masuk "Usulan", belum dikoding): ZVF (tidak makan sayur/buah kemarin, hlm. 13),
-SwB (minuman manis), UFC (makanan tidak sehat, hlm. 12). Karena dua aturan belum bersumber, `feeding.provisional`
-tetap `true`; sumber `minMeals` sudah diganti ke IYCF.
+Teks tindakan konseling ditulis tim, bukan kutipan pedoman.
 
 ### O-12 Tanggal demo
 

@@ -40,7 +40,7 @@ export function FeedingForm({ childId }: { childId: string }) {
       {state.error && <Notice tone="error">{state.error}</Notice>}
       {state.success && <Notice tone="success">{state.success}</Notice>}
       <fieldset>
-        <legend className="mb-2 type-label">Kelompok pangan yang dimakan kemarin</legend>
+        <legend className="mb-2 type-label">Kelompok pangan yang dimakan kemarin (pilih ASI bila masih menyusu)</legend>
         <div className="flex flex-wrap gap-2">
           {FOOD_GROUPS.map((g) => (
             <ChipInput key={g.id} type="checkbox" name="groups" value={g.id}>
@@ -50,11 +50,28 @@ export function FeedingForm({ childId }: { childId: string }) {
         </div>
       </fieldset>
       <InputNumber
-        label="Berapa kali makan utama kemarin?"
+        label="Berapa kali makan kemarin, termasuk selingan?"
         name="mealsYesterday"
         unit="kali"
         error={fieldErrors.mealsYesterday}
-        helper="Tidak termasuk selingan dan ASI. Kosongkan bila tidak tahu."
+        helper="Makanan padat, lembik, atau lunak. Tidak termasuk ASI dan susu. Kosongkan bila tidak tahu."
+      />
+      <InputNumber
+        label="Berapa kali minum susu selain ASI kemarin?"
+        name="milkFeeds"
+        unit="kali"
+        error={fieldErrors.milkFeeds}
+        helper="Susu formula, susu sapi/kambing, atau yoghurt cair. Isi 0 bila tidak ada; kosongkan bila tidak tahu."
+      />
+      <YesNo
+        legend="Kemarin minum minuman manis? (teh manis, sirup, susu rasa, jus, minuman kemasan)"
+        name="sweetDrink"
+        error={fieldErrors.sweetDrink}
+      />
+      <YesNo
+        legend="Kemarin makan permen, cokelat, es krim, kue manis, keripik, gorengan, atau mi instan?"
+        name="unhealthyFood"
+        error={fieldErrors.unhealthyFood}
       />
       <YesNo
         legend="Dalam sebulan terakhir, pernah kehabisan makanan atau uang untuk makan?"

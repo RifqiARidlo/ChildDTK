@@ -39,7 +39,7 @@ const classification: Record<Indicator, readonly CategoryBand[]> = {
 };
 
 export const clinicalRules = {
-  version: "2026-12-01",
+  version: "2026-12-06",
 
   measurement: {
     maxAgeDays: 1856,
@@ -126,22 +126,64 @@ export const clinicalRules = {
     source: "WHO/UNICEF Minimum Dietary Diversity 6–23 bulan",
   },
 
-  // DECISION O-11: aturan rekomendasi menunggu SLR/pedoman.
+  /**
+   * K-07. Aturan bertanda IYCF mengikuti WHO & UNICEF (2021), Indicators for assessing infant and young child
+   * feeding practices (indikator 6–23 bulan). Kehabisan pangan dan sakit belum punya sumber (O-11).
+   */
   feeding: {
-    provisional: true,
     minMeals: [
       { minMonths: 6, maxMonths: 8, meals: 2 },
       { minMonths: 9, maxMonths: 23, meals: 3 },
     ],
-    minMealsSource: "WHO & UNICEF 2021, indikator MMF (anak yang masih menyusu)",
-    actions: {
-      MDD_LOW: "Konseling keragaman pangan: tambahkan kelompok pangan yang belum ada dari bahan lokal.",
-      NO_ANIMAL: "Konseling pangan hewani lokal (telur, ikan, ayam, atau hati) di menu anak.",
-      MEAL_FREQ_LOW: "Konseling frekuensi makan sesuai usia anak.",
-      FOOD_INSECURE: "Koordinasi dengan bidan/desa untuk bantuan pangan atau PMT lokal.",
-      RECENT_ILLNESS: "Anjurkan periksa ke tenaga kesehatan dan pantau berat badan di kunjungan berikutnya.",
+    /** MMF anak tidak menyusu: ≥ 4 kali makan atau minum susu, minimal 1 kali makan. */
+    nonBreastfedMinFeeds: 4,
+    iycfAgeMonths: { min: 6, max: 23 },
+    rules: {
+      MDD_LOW: {
+        action: "Konseling keragaman pangan: tambahkan kelompok pangan yang belum ada dari bahan lokal.",
+        source: "WHO & UNICEF 2021, indikator MDD",
+        provisional: false,
+      },
+      NO_ANIMAL: {
+        action: "Konseling pangan hewani lokal (telur, ikan, ayam, atau hati) di menu anak.",
+        source: "WHO & UNICEF 2021, indikator EFF (telur dan/atau daging, ikan, unggas)",
+        provisional: false,
+      },
+      MEAL_FREQ_LOW: {
+        action: "Konseling frekuensi makan sesuai usia anak.",
+        source: "WHO & UNICEF 2021, indikator MMF",
+        provisional: false,
+      },
+      ZERO_VEG_FRUIT: {
+        action: "Konseling sayur dan buah lokal: tambahkan sayur atau buah di setiap makan.",
+        source: "WHO & UNICEF 2021, indikator ZVF",
+        provisional: false,
+      },
+      SWEET_DRINK: {
+        action: "Konseling: ganti minuman manis (teh manis, sirup, susu rasa, jus) dengan ASI atau air putih.",
+        source: "WHO & UNICEF 2021, indikator SwB",
+        provisional: false,
+      },
+      UNHEALTHY_FOOD: {
+        action: "Konseling: batasi permen, kue manis, keripik, gorengan, dan mi instan; ganti dengan selingan dari bahan lokal.",
+        source: "WHO & UNICEF 2021, indikator UFC",
+        provisional: false,
+      },
+      // DECISION O-11: belum ada sumber (menunggu SLR Ria).
+      FOOD_INSECURE: {
+        action: "Koordinasi dengan bidan/desa untuk bantuan pangan atau PMT lokal.",
+        source: "Aturan sementara tim (O-11)",
+        provisional: true,
+      },
+      // DECISION O-11: belum ada sumber (menunggu SLR Ria).
+      RECENT_ILLNESS: {
+        action: "Anjurkan periksa ke tenaga kesehatan dan pantau berat badan di kunjungan berikutnya.",
+        source: "Aturan sementara tim (O-11)",
+        provisional: true,
+      },
     },
   },
+
 
   // Trimester (O-16 sebagian, 6 Des 2026): I 0–12 minggu, II > 12–24 minggu, III > 24 minggu (Pedoman Pelayanan Antenatal Terpadu (Kemenkes 2020) hlm. 7).
   // DECISION O-16: lama kehamilan 280 hari untuk perkiraan lahir belum ditemukan di dokumen resmi.

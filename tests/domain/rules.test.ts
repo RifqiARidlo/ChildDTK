@@ -182,28 +182,59 @@ describe("skor prenatal", () => {
   });
 });
 
-const fed: FeedingAnswers = { groups: [1, 2, 5, 6, 7], mealsYesterday: 4, foodInsecure: false, recentIllness: false };
+const fed: FeedingAnswers = {
+  groups: [1, 2, 5, 6, 7],
+  mealsYesterday: 4,
+  milkFeeds: 0,
+  sweetDrink: false,
+  unhealthyFood: false,
+  foodInsecure: false,
+  recentIllness: false,
+};
 const feeding = (patch: Partial<FeedingAnswers>, months = 10) =>
   evaluateFeeding({ ...fed, ...patch }, months).map((r) => r.ruleCode);
 
-describe("rekomendasi praktik makan", () => {
+describe("rekomendasi praktik makan (IYCF 2021)", () => {
   it("tidak ada aturan terpicu", () => expect(feeding({})).toEqual([]));
   it("keragaman rendah hanya 6–23 bulan", () => {
-    expect(feeding({ groups: [1, 2, 5] })).toEqual(["MDD_LOW"]);
-    expect(feeding({ groups: [2, 5] }, 30)).toEqual([]);
+    expect(feeding({ groups: [1, 2, 5, 7] })).toEqual(["MDD_LOW"]);
+    expect(feeding({ groups: [2, 5, 7] }, 30)).toEqual([]);
   });
-  it("tanpa pangan hewani sejak 6 bulan", () => {
-    expect(feeding({ groups: [1, 2, 3, 7, 8] })).toEqual(["NO_ANIMAL"]);
+  it("EFF: telur/daging/ikan/unggas; susu tidak dihitung", () => {
+    expect(feeding({ groups: [1, 2, 3, 4, 7, 8] })).toEqual(["NO_ANIMAL"]);
+    expect(feeding({ groups: [1, 2, 3, 6, 7] })).toEqual([]);
     expect(feeding({ groups: [1] }, 4)).toEqual([]);
   });
-  it("frekuensi makan per usia", () => {
+  it("MMF anak yang masih menyusu (ASI dipilih)", () => {
     expect(feeding({ mealsYesterday: 1 }, 7)).toEqual(["MEAL_FREQ_LOW"]);
     expect(feeding({ mealsYesterday: 2 }, 7)).toEqual([]);
     expect(feeding({ mealsYesterday: 2 }, 9)).toEqual(["MEAL_FREQ_LOW"]);
+    expect(feeding({ mealsYesterday: 3 }, 23)).toEqual([]);
     expect(feeding({ mealsYesterday: null })).toEqual([]);
   });
-  it("ketahanan pangan dan sakit", () =>
-    expect(feeding({ foodInsecure: true, recentIllness: true })).toEqual(["FOOD_INSECURE", "RECENT_ILLNESS"]));
+  it("MMF anak yang tidak menyusu: ≥ 4 kali termasuk susu, minimal 1 kali makan", () => {
+    const noBreast = [2, 5, 6, 7, 8] as FeedingAnswers["groups"];
+    expect(feeding({ groups: noBreast, mealsYesterday: 3, milkFeeds: 0 })).toEqual(["MEAL_FREQ_LOW"]);
+    expect(feeding({ groups: noBreast, mealsYesterday: 2, milkFeeds: 2 })).toEqual([]);
+    expect(feeding({ groups: noBreast, mealsYesterday: 0, milkFeeds: 5 })).toEqual(["MEAL_FREQ_LOW"]);
+    expect(feeding({ groups: noBreast, mealsYesterday: 2, milkFeeds: null })).toEqual([]);
+    // Jawaban lama tanpa kolom susu tidak dinilai.
+    expect(feeding({ groups: noBreast, mealsYesterday: 1, milkFeeds: undefined })).toEqual([]);
+  });
+  it("ZVF, SwB, UFC hanya 6–23 bulan", () => {
+    expect(feeding({ groups: [1, 2, 3, 5, 6] })).toEqual(["ZERO_VEG_FRUIT"]);
+    expect(feeding({ sweetDrink: true, unhealthyFood: true })).toEqual(["SWEET_DRINK", "UNHEALTHY_FOOD"]);
+    expect(feeding({ groups: [2, 5], sweetDrink: true }, 30)).toEqual([]);
+  });
+  it("sumber dan label sementara per aturan", () => {
+    const all = evaluateFeeding({ ...fed, sweetDrink: true, foodInsecure: true, recentIllness: true }, 10);
+    expect(all.map((r) => [r.ruleCode, r.provisional])).toEqual([
+      ["SWEET_DRINK", false],
+      ["FOOD_INSECURE", true],
+      ["RECENT_ILLNESS", true],
+    ]);
+    expect(all.every((r) => r.source)).toBe(true);
+  });
 });
 
 describe("format", () => {

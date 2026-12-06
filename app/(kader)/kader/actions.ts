@@ -290,6 +290,9 @@ const feedingSchema = z.object({
     .array(z.string().refine((v) => groupIds.includes(v), { message: "Kelompok pangan tidak dikenal." }))
     .transform((list) => [...new Set(list)].map((v) => Number(v) as FoodGroupId)),
   mealsYesterday: zOptionalInt("Frekuensi makan", 0, 15),
+  milkFeeds: zOptionalInt("Frekuensi minum susu", 0, 15),
+  sweetDrink: yesNo,
+  unhealthyFood: yesNo,
   foodInsecure: yesNo,
   recentIllness: yesNo,
 });

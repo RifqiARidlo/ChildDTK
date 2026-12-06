@@ -60,7 +60,7 @@ Target: MVP yang bisa didemokan end-to-end oleh orang di luar tim, memakai data 
 | K-03 | Hasil: PB/U–TB/U, BB/U, BB/PB–BB/TB + kategori + grafik pertumbuhan + kartu peringatan | `60:101` | Lolos uji WHO Anthro; grafik dari tabel LMS yang sama |
 | K-04 | Daftar peringatan dini + tandai ditindaklanjuti | `60:240` | Aturan MVP berjalan; urut Bahaya→Risiko→Waspada; tindak lanjut tersimpan (siapa, kapan, catatan) |
 | K-05 | Form ANC + skor risiko prenatal (rule-based) | `61:230` | Setiap faktor tampil dengan nilai, ambang, sumber; label "belum tervalidasi" selalu tampil |
-| K-07 | Kuesioner praktik makan & ketahanan pangan + rekomendasi intervensi | belum ada frame | Tabel aturan kondisi → tindakan; setiap rekomendasi punya alasan |
+| K-07 | Kuesioner praktik makan & ketahanan pangan + rekomendasi intervensi (indikator IYCF 2021: MDD, MMF termasuk anak tidak menyusu, EFF, ZVF, SwB, UFC) | belum ada frame | Tabel aturan kondisi → tindakan; setiap rekomendasi punya alasan dan sumber; aturan tanpa sumber berlabel "belum tervalidasi" |
 | K-08 | Laporan Posyandu per bulan: jumlah anak, yang diukur, jumlah per kategori status gizi, peringatan terbuka, unduh CSV (disetujui pengguna 6 Des 2026) | menu "Laporan" di Figma, isi belum ada frame | Hanya data di wilayah petugas; kategori teks dari Permenkes 2/2020; CSV memuat z-score + kategori per anak dan terbaca Excel berbahasa Indonesia |
 
 ### 4.3 Lintas peran

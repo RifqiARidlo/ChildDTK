@@ -25,10 +25,7 @@ export default async function FeedingPage({ params }: { params: Promise<{ childI
           <FeedingForm childId={child.id} />
         </Card>
         <Card className="flex flex-col gap-3 p-5 xl:col-span-2">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="type-title">Rekomendasi</h2>
-            <ProvisionalBadge>Belum tervalidasi</ProvisionalBadge>
-          </div>
+          <h2 className="type-title">Rekomendasi</h2>
           {!latest ? (
             <p className="type-small text-text-secondary">Isi kuesioner untuk melihat rekomendasi.</p>
           ) : (
@@ -42,12 +39,21 @@ export default async function FeedingPage({ params }: { params: Promise<{ childI
                   <li key={r.ruleCode} className="rounded-md bg-bg-subtle p-4">
                     <p className="type-body-strong">{r.action}</p>
                     <p className="mt-1 type-small">Alasan: {r.reason}</p>
+                    {r.source && <p className="mt-1 type-caption text-text-secondary">Sumber: {r.source}</p>}
+                    {r.provisional && (
+                      <p className="mt-2">
+                        <ProvisionalBadge>Belum tervalidasi</ProvisionalBadge>
+                      </p>
+                    )}
                   </li>
                 ))}
               </ul>
             </>
           )}
-          <Notice tone="info">Aturan masih sementara (O-11). Gunakan sebagai bahan konseling, bukan keputusan klinis.</Notice>
+          <Notice tone="info">
+            Aturan bertanda IYCF mengikuti WHO &amp; UNICEF (2021). Aturan kehabisan pangan dan sakit masih sementara (O-11).
+            Gunakan sebagai bahan konseling, bukan keputusan klinis.
+          </Notice>
         </Card>
       </div>
     </>
