@@ -1,0 +1,93 @@
+{
+  "slug": "keragaman-pangan",
+  "draft": true,
+  "tracks": [
+    "balita"
+  ],
+  "stage": "praktikkan",
+  "order": 5,
+  "title": "Keragaman pangan: 8 kelompok",
+  "ageMonths": [
+    6,
+    23
+  ],
+  "minutes": 3,
+  "cards": [
+    {
+      "title": "Beragam artinya 5 dari 8",
+      "body": "Anak 6–23 bulan dihitung makan beragam bila dalam 24 jam ia makan atau minum dari minimal 5 dari 8 kelompok pangan. Berapa pun jumlahnya, selama ada, sudah dihitung.",
+      "source": "WHO/UNICEF, Minimum dietary diversity 6–23 bulan (S5)"
+    },
+    {
+      "title": "Delapan kelompok",
+      "body": "(1) ASI, (2) biji-bijian, akar, dan umbi, (3) kacang-kacangan dan biji, (4) susu dan olahannya, (5) daging, ikan, unggas, dan jeroan, (6) telur, (7) buah dan sayur kaya vitamin A, (8) buah dan sayur lainnya. ASI dihitung sebagai satu kelompok tersendiri.",
+      "source": "WHO/UNICEF, Minimum dietary diversity 6–23 bulan (S5)"
+    },
+    {
+      "title": "Telur dan ikan dihitung terpisah",
+      "body": "Telur berdiri sendiri sebagai kelompok 6, sedangkan ikan masuk kelompok 5 bersama daging, unggas, dan jeroan. Jadi dalam satu hari, telur dan ikan sudah menambah 2 kelompok.",
+      "source": "WHO/UNICEF, Minimum dietary diversity 6–23 bulan (S5)"
+    },
+    {
+      "title": "Cara pakai di aplikasi",
+      "body": "Catat makanan hari ini di Catat makan. Kalau kurang dari 5 kelompok, aplikasi menyarankan materi dan resep untuk kelompok yang belum ada. Isi Piringku memakai 5 kelompok, sedangkan skor keragaman memakai 8 kelompok WHO.",
+      "source": "WHO/UNICEF, Minimum dietary diversity 6–23 bulan (S5) · Permenkes No. 41/2014 hlm. 31"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Minimal berapa kelompok agar makan anak dianggap beragam?",
+      "options": [
+        {
+          "text": "3 dari 8",
+          "why": "Belum tepat: batasnya lebih tinggi."
+        },
+        {
+          "text": "5 dari 8",
+          "why": "Benar."
+        },
+        {
+          "text": "Semua 8",
+          "why": "Belum tepat: tidak perlu semua kelompok setiap hari."
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Hari ini anak makan ASI, nasi, telur, wortel, dan pisang. Sudah beragam?",
+      "options": [
+        {
+          "text": "Belum, hanya 3 kelompok",
+          "why": "Belum tepat: hitung ulang per kelompok."
+        },
+        {
+          "text": "Sudah, 5 kelompok",
+          "why": "Benar: ASI, biji-bijian, telur, buah-sayur kaya vitamin A, buah-sayur lainnya."
+        },
+        {
+          "text": "Belum, harus 8 kelompok",
+          "why": "Belum tepat: cukup 5 dari 8."
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Telur masuk kelompok apa?",
+      "options": [
+        {
+          "text": "Daging, ikan, unggas",
+          "why": "Belum tepat: telur punya kelompok sendiri."
+        },
+        {
+          "text": "Kelompok telur sendiri",
+          "why": "Benar: telur dan ikan di hari yang sama menjadi 2 kelompok."
+        },
+        {
+          "text": "Kacang-kacangan",
+          "why": "Belum tepat: telur punya kelompok sendiri."
+        }
+      ],
+      "answer": 1
+    }
+  ]
+}

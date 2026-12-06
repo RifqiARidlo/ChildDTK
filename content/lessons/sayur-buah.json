@@ -1,0 +1,94 @@
+{
+  "slug": "sayur-buah",
+  "draft": true,
+  "tracks": [
+    "balita",
+    "hamil"
+  ],
+  "stage": "praktikkan",
+  "order": 3,
+  "title": "Sayur dan buah setiap hari",
+  "ageMonths": [
+    12,
+    60
+  ],
+  "minutes": 2,
+  "cards": [
+    {
+      "title": "Setengah piring itu sayur dan buah",
+      "body": "Sayur dan buah dianjurkan 300–400 g per hari untuk anak balita dan usia sekolah, serta 400–600 g untuk remaja dan dewasa. Sekitar 2/3-nya sayur, jadi sayur sebaiknya lebih banyak dari buah.",
+      "source": "Permenkes No. 41/2014 hlm. 33"
+    },
+    {
+      "title": "Ukuran satu porsi",
+      "body": "Satu porsi sayur kira-kira 1 gelas setelah dimasak dan ditiriskan. Satu porsi buah kira-kira 1 buah pisang ambon ukuran sedang (50 g).",
+      "source": "Permenkes No. 41/2014 hlm. 14, 16"
+    },
+    {
+      "title": "Pilih beragam warna",
+      "body": "Sayur hijau tua, wortel, labu kuning, dan pepaya termasuk kelompok buah dan sayur yang kaya vitamin A.",
+      "source": "WHO/UNICEF, Minimum dietary diversity 6–23 bulan (S5); contoh bahan mengikuti tabel pemetaan tim"
+    },
+    {
+      "title": "Trik untuk si kecil",
+      "body": "Anak sering butuh beberapa kali mencoba sebelum terbiasa dengan rasa dan bentuk baru, jadi sajikan sayur berulang kali. Sayur bisa dicincang ke dalam telur dadar atau nasi tim. Beri buah utuh, bukan jus manis kemasan.",
+      "source": "Permenkes No. 41/2014 hlm. 61–62"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Satu porsi sayur kira-kira berapa?",
+      "options": [
+        {
+          "text": "Seperempat gelas",
+          "why": "Belum tepat: terlalu sedikit untuk satu porsi."
+        },
+        {
+          "text": "1 gelas setelah dimasak dan ditiriskan",
+          "why": "Benar."
+        },
+        {
+          "text": "1 piring penuh",
+          "why": "Belum tepat: sayur hanya 1/3 piring."
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Mana yang termasuk buah-sayur kaya vitamin A?",
+      "options": [
+        {
+          "text": "Nasi putih dan mi",
+          "why": "Belum tepat: itu makanan pokok."
+        },
+        {
+          "text": "Wortel, labu kuning, pepaya",
+          "why": "Benar."
+        },
+        {
+          "text": "Teh manis dan biskuit",
+          "why": "Belum tepat: tidak termasuk kelompok buah-sayur."
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Anak menolak sayur. Apa langkah yang baik?",
+      "options": [
+        {
+          "text": "Dipaksa sampai habis",
+          "why": "Belum tepat: memaksa membuat anak makin menolak (Materi 9)."
+        },
+        {
+          "text": "Sajikan berulang, bentuk menarik, campur dengan menu favorit",
+          "why": "Benar: anak perlu waktu membiasakan diri pada rasa dan bentuk makanan baru."
+        },
+        {
+          "text": "Ganti dengan jus kemasan manis",
+          "why": "Belum tepat: gula tinggi, serat hilang."
+        }
+      ],
+      "answer": 1
+    }
+  ]
+}

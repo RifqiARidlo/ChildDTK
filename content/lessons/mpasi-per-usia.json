@@ -1,71 +1,142 @@
 {
   "slug": "mpasi-per-usia",
   "draft": true,
-  "track": "balita",
+  "tracks": [
+    "balita"
+  ],
+  "stage": "praktikkan",
   "order": 6,
-  "title": "MP-ASI per usia",
-  "ageMonths": [6, 23],
+  "title": "MP-ASI: tekstur, frekuensi, porsi per usia",
+  "ageMonths": [
+    6,
+    23
+  ],
   "minutes": 3,
   "cards": [
     {
-      "title": "Usia 6–8 bulan: lumat",
-      "body": "Makanan dilumatkan. Berikan 2–3 kali makan sehari ditambah 1–2 selingan.",
-      "source": "Permenkes 41/2014 · Kemenkes (4 syarat MP-ASI) · draf dari Figma I-02"
+      "title": "Mulai di usia 6 bulan",
+      "body": "Pada usia ini ASI saja tidak lagi cukup, jadi MP-ASI mulai diberikan sementara ASI tetap diteruskan. Anak siap bila kepalanya sudah tegak saat didudukkan, mulai meraih makanan dan memasukkannya ke mulut, serta tidak mendorong makanan lumat keluar dengan lidahnya.",
+      "source": "Permenkes No. 41/2014 hlm. 58–59"
     },
     {
-      "title": "Usia 9–11 bulan: lembik atau dicincang",
-      "body": "Makanan lembik atau dicincang. Berikan 3–4 kali makan sehari ditambah 1–2 selingan.",
-      "source": "Permenkes 41/2014 · Kemenkes (4 syarat MP-ASI) · draf dari Figma I-02"
+      "title": "Empat syarat MP-ASI",
+      "body": "Tepat waktu (mulai saat anak 6 bulan), adekuat (cukup energi, protein, dan zat gizi mikro), aman (higienis, dan makanan mentah dipisah dari yang matang), serta diberikan dengan cara yang benar (jadwal teratur dan suasana makan yang mendukung).",
+      "source": "Kemenkes, Pemberian MPASI harus penuhi 4 syarat (S3)"
     },
     {
       "title": "Isi dan tekstur mengikuti usia",
-      "body": "Cari baris yang sesuai usia anak Anda.",
+      "body": "Bentuk makanan, jumlah kali makan, dan porsinya berubah seiring usia anak, dari lumat, lembik, hingga makanan keluarga.",
       "table": {
-        "columns": ["Usia", "Tekstur", "Sehari"],
+        "columns": [
+          "Usia",
+          "Bentuk",
+          "Berapa kali sehari",
+          "Jumlah tiap makan"
+        ],
         "rows": [
           {
-            "ageMonths": [6, 8],
-            "cells": ["6–8 bln", "Lumat", "2–3× + 1–2 selingan"],
-            "personal": "makanan lumat, 2–3 kali makan ditambah 1–2 selingan."
+            "ageMonths": [
+              6,
+              8
+            ],
+            "cells": [
+              "6–9 bln",
+              "Makanan lumat",
+              "2–3 kali makanan lumat + 1–2 kali selingan + ASI",
+              "2–3 sdm penuh, naik perlahan sampai ½ mangkuk ukuran 250 ml"
+            ],
+            "personal": "makanan lumat, 2–3 kali sehari ditambah 1–2 kali selingan, ASI tetap. Mulai 2–3 sendok makan penuh, naik perlahan sampai ½ mangkuk 250 ml."
           },
           {
-            "ageMonths": [9, 11],
-            "cells": ["9–11 bln", "Lembik, cincang", "3–4× + 1–2 selingan"],
-            "personal": "makanan lembik atau dicincang, 3–4 kali makan ditambah 1–2 selingan. Sertakan telur, ikan, atau daging."
+            "ageMonths": [
+              9,
+              11
+            ],
+            "cells": [
+              "9–12 bln",
+              "Makanan lembik atau dicincang",
+              "3–4 kali makanan lembik + 1–2 kali selingan + ASI",
+              "½ mangkuk ukuran 250 ml"
+            ],
+            "personal": "makanan lembik atau dicincang, 3–4 kali sehari ditambah 1–2 kali selingan, ASI tetap. Tiap makan ½ mangkuk 250 ml. Sertakan telur, ikan, atau daging."
           },
           {
-            "ageMonths": [12, 23],
-            "cells": ["12–23 bln", "Makanan keluarga", "3–4× + 1–2 selingan"],
-            "personal": "makanan keluarga, 3–4 kali makan ditambah 1–2 selingan."
+            "ageMonths": [
+              12,
+              23
+            ],
+            "cells": [
+              "12–24 bln",
+              "Makanan keluarga",
+              "3–4 kali makanan keluarga + 1–2 kali selingan + ASI",
+              "¾ mangkuk ukuran 250 ml"
+            ],
+            "personal": "makanan keluarga, 3–4 kali sehari ditambah 1–2 kali selingan, ASI tetap. Tiap makan ¾ mangkuk 250 ml."
           }
         ]
       },
-      "source": "Permenkes 41/2014 · Kemenkes (4 syarat MP-ASI)"
+      "source": "Permenkes No. 41/2014 hlm. 60"
     },
     {
-      "title": "Usia 12–23 bulan: makanan keluarga",
-      "body": "Anak mulai makan makanan keluarga. Berikan 3–4 kali makan sehari ditambah 1–2 selingan.",
-      "source": "Permenkes 41/2014 · Kemenkes (4 syarat MP-ASI) · draf dari Figma I-02"
+      "title": "Ingat tiga hal ini",
+      "body": "Mulai MP-ASI di usia 6 bulan. Tekstur dan jumlah naik bertahap sesuai usia. Selalu sertakan telur, ikan, dan/atau daging (Materi 4).",
+      "source": "Permenkes No. 41/2014 hlm. 58–60 · Kemenkes, Pemberian MPASI harus penuhi 4 syarat (S3)"
     }
   ],
   "quiz": [
     {
-      "q": "Berapa kali makan utama sehari untuk bayi 9–11 bulan?",
-      "options": ["1 kali", "3–4 kali", "Hanya selingan"],
-      "answer": 1,
-      "explanation": "Untuk usia 9–11 bulan: 3–4 kali makan ditambah 1–2 selingan."
+      "q": "Kapan MP-ASI mulai diberikan?",
+      "options": [
+        {
+          "text": "4 bulan",
+          "why": "Belum tepat: sistem pencernaan dan kemampuan makan belum siap."
+        },
+        {
+          "text": "6 bulan",
+          "why": "Benar: saat ASI saja tidak lagi cukup."
+        },
+        {
+          "text": "12 bulan",
+          "why": "Belum tepat: terlambat, anak bisa kekurangan energi dan zat besi."
+        }
+      ],
+      "answer": 1
     },
     {
       "q": "Tekstur MP-ASI bayi 7 bulan yang tepat?",
-      "options": ["Cair seperti air", "Lumat dan kental", "Makanan keluarga biasa"],
-      "answer": 1,
-      "explanation": "Makanan keluarga baru cocok sekitar 12 bulan. Cairan encer terlalu rendah energi untuk bayi 7 bulan."
+      "options": [
+        {
+          "text": "Cair seperti air",
+          "why": "Belum tepat: terlalu encer, energinya rendah."
+        },
+        {
+          "text": "Lumat dan kental",
+          "why": "Benar: usia 6–9 bulan memakai makanan lumat."
+        },
+        {
+          "text": "Makanan keluarga biasa",
+          "why": "Belum tepat: baru cocok sekitar usia 12 bulan."
+        }
+      ],
+      "answer": 1
     },
     {
-      "q": "Kapan anak mulai makan makanan keluarga?",
-      "options": ["12–23 bulan", "6–8 bulan", "Sejak lahir"],
-      "answer": 0,
-      "explanation": "Pada usia 12–23 bulan teksturnya sudah makanan keluarga."
+      "q": "\"MP-ASI yang aman\" artinya…",
+      "options": [
+        {
+          "text": "Disiapkan dan disimpan higienis; mentah dan matang dipisah",
+          "why": "Benar."
+        },
+        {
+          "text": "Dimasak sangat lama sampai hancur",
+          "why": "Belum tepat: itu bukan ukuran keamanan."
+        },
+        {
+          "text": "Selalu beli yang kemasan",
+          "why": "Belum tepat: masakan rumah yang bersih juga aman."
+        }
+      ],
+      "answer": 0
     }
   ]
 }

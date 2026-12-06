@@ -10,7 +10,7 @@ export default async function QuizPage({ params }: { params: Promise<{ slug: str
   await requireMother();
   const lesson = getLesson((await params).slug);
   if (!lesson) notFound();
-  const next = lessons().find((l) => l.track === lesson.track && l.order > lesson.order);
+  const next = lessons().find((l) => l.tracks.some((t) => lesson.tracks.includes(t)) && l.order > lesson.order);
   return (
     <>
       <BackBar title={`Kuis · Materi ${lesson.order}`} href={`/ibu/belajar/${lesson.slug}`} />
@@ -19,7 +19,7 @@ export default async function QuizPage({ params }: { params: Promise<{ slug: str
           slug={lesson.slug}
           questions={lesson.quiz}
           next={next ? { slug: next.slug, title: next.title } : null}
-          showRecipes={lesson.track === "balita"}
+          showRecipes={lesson.tracks.includes("balita")}
         />
         {lesson.draft && <DraftNote />}
       </main>

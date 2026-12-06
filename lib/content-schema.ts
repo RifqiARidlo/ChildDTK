@@ -10,7 +10,10 @@ const ageRange = z
 export const lessonSchema = z.object({
   slug,
   draft: z.boolean().default(false),
-  track: z.enum(["balita", "hamil"]),
+  /** Jalur yang menampilkan materi ini (D-010). */
+  tracks: z.array(z.enum(["balita", "hamil"])).min(1),
+  /** Tahap jalur belajar: Pahami, Praktikkan, Pantau & jaga. */
+  stage: z.enum(["pahami", "praktikkan", "pantau"]),
   order: z.number().int().positive(),
   title: z.string().min(1),
   ageMonths: ageRange.optional(),
@@ -46,11 +49,15 @@ export const lessonSchema = z.object({
       z
         .object({
           q: z.string().min(1),
-          options: z.array(z.string().min(1)).min(2).max(4),
+          /** `why` = penjelasan yang tampil untuk pilihan itu (D-012). */
+          options: z.array(z.object({ text: z.string().min(1), why: z.string().min(1).optional() })).min(2).max(4),
           answer: z.number().int().min(0),
-          explanation: z.string().min(1),
+          explanation: z.string().min(1).optional(),
         })
-        .refine((q) => q.answer < q.options.length, { message: "Indeks jawaban di luar pilihan." }),
+        .refine((q) => q.answer < q.options.length, { message: "Indeks jawaban di luar pilihan." })
+        .refine((q) => q.explanation !== undefined || q.options.every((o) => o.why), {
+          message: "Setiap pilihan butuh penjelasan bila soal tidak punya penjelasan umum.",
+        }),
     )
     .length(3, "Satu materi = 3 soal."),
 });
@@ -102,6 +109,8 @@ export const recipeSchema = z.object({
 export const tipSchema = z.object({ draft: z.boolean().default(false), text: z.string().min(1), source });
 
 export type Lesson = z.infer<typeof lessonSchema>;
+export type Track = Lesson["tracks"][number];
+export type Stage = Lesson["stage"];
 export type FoodItem = z.infer<typeof foodItemSchema>;
 export type Recipe = z.infer<typeof recipeSchema>;
 export type Tip = z.infer<typeof tipSchema>;

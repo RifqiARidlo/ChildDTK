@@ -1,0 +1,90 @@
+{
+  "slug": "gizi-seimbang",
+  "draft": true,
+  "tracks": [
+    "balita",
+    "hamil"
+  ],
+  "stage": "pahami",
+  "order": 1,
+  "title": "Gizi seimbang dan 4 pilarnya",
+  "minutes": 2,
+  "cards": [
+    {
+      "title": "Gizi seimbang itu apa?",
+      "body": "Gizi seimbang adalah makanan sehari-hari yang jenis dan jumlahnya sesuai dengan kebutuhan tubuh. Jadi yang terpenting bukan makan banyak atau makan mahal, melainkan susunan makanannya yang tepat.",
+      "source": "Permenkes No. 41/2014 hlm. 7"
+    },
+    {
+      "title": "Empat pilarnya",
+      "body": "Gizi seimbang berdiri di atas empat kebiasaan: makan aneka ragam pangan, menjaga perilaku hidup bersih, rutin beraktivitas fisik, serta menimbang dan mengukur anak secara teratur untuk memantau berat badannya.",
+      "source": "Permenkes No. 41/2014 hlm. 7"
+    },
+    {
+      "title": "Panduan lama sudah diganti",
+      "body": "Dulu kita mengenal slogan \"4 Sehat 5 Sempurna\" (sejak 1952). Slogan ini sudah tidak sesuai lagi dengan perkembangan ilmu gizi, sehingga digantikan oleh Pedoman Gizi Seimbang. Kini makanan sehari-hari harus mengandung zat gizi dalam jenis dan jumlah (porsi) yang sesuai kebutuhan tiap kelompok umur. Tubuh juga memerlukan air, kebersihan diri dan keamanan pangan, serta aktivitas fisik. Panduan porsinya berupa gambar piring bernama Isi Piringku.",
+      "source": "Permenkes No. 41/2014 hlm. 7–8, 18, 81"
+    },
+    {
+      "title": "Untuk si kecil",
+      "body": "Berat dan tinggi anak yang dipantau secara rutin membuat masalah gizi cepat ketahuan, sebelum anak menjadi pendek (stunting).",
+      "source": "Permenkes No. 41/2014 hlm. 49–50, 82"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Mana empat pilar gizi seimbang?",
+      "options": [
+        {
+          "text": "Nasi, lauk, sayur, buah",
+          "why": "Belum tepat: itu isi piring, bukan pilar."
+        },
+        {
+          "text": "Aneka ragam pangan, hidup bersih, aktivitas fisik, pantau berat badan",
+          "why": "Benar: inilah empat pilar Pedoman Gizi Seimbang."
+        },
+        {
+          "text": "Susu, vitamin, daging, madu",
+          "why": "Belum tepat: pilar adalah prinsip perilaku, bukan daftar makanan tertentu."
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Gizi seimbang berarti…",
+      "options": [
+        {
+          "text": "Makan sebanyak-banyaknya",
+          "why": "Belum tepat: terlalu banyak juga bisa menimbulkan masalah gizi."
+        },
+        {
+          "text": "Jenis dan jumlah makanan sesuai kebutuhan tubuh",
+          "why": "Benar."
+        },
+        {
+          "text": "Hanya makan makanan mahal",
+          "why": "Belum tepat: pangan lokal murah bisa bergizi lengkap."
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Mengapa anak ditimbang dan diukur rutin?",
+      "options": [
+        {
+          "text": "Supaya anak cepat gemuk",
+          "why": "Belum tepat: tujuannya tumbuh normal sesuai usia, bukan gemuk."
+        },
+        {
+          "text": "Supaya perubahan pertumbuhan cepat ketahuan dan bisa ditangani",
+          "why": "Benar: ini pilar ke-4."
+        },
+        {
+          "text": "Hanya syarat mendapat vitamin",
+          "why": "Belum tepat: penimbangan adalah pemantauan, bukan syarat."
+        }
+      ],
+      "answer": 1
+    }
+  ]
+}

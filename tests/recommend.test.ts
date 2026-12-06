@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { foodItems } from "@/lib/content";
 import { computeMdd } from "@/lib/domain/mdd";
-import { filterRecipes, nextLesson, suggestFood } from "@/lib/recommend";
+import { filterRecipes, lessonsFor, nextLesson, suggestFood } from "@/lib/recommend";
 
 const slugs = (patch: Partial<Parameters<typeof filterRecipes>[0]>) =>
   filterRecipes({ ageRange: null, foods: [], search: "", ...patch }).map((r) => r.slug);
@@ -29,10 +29,37 @@ describe("saran", () => {
     expect(pick(["telur-ayam"])).not.toBe("telur-ayam");
     expect(pick(foodItems().map((f) => f.key))).toBeUndefined();
   });
-  it("materi berikutnya sesuai jalur", () => {
-    const hamil = { track: "hamil", months: null, trimester: 2 } as const;
-    expect(nextLesson(hamil, new Set())?.track).toBe("hamil");
-    expect(nextLesson({ track: "balita", months: 9, trimester: null }, new Set())?.slug).toBe("mpasi-per-usia");
-    expect(nextLesson(hamil, new Set(["anemia-ttd"]))?.slug).toBe("anemia-ttd");
+});
+
+describe("materi", () => {
+  const balita = (months: number | null) => ({ track: "balita", months, trimester: null }) as const;
+  const hamil = { track: "hamil", months: null, trimester: 2 } as const;
+  const slugsFor = (context: Parameters<typeof lessonsFor>[0]) => lessonsFor(context).map((l) => l.slug);
+
+  it("jalur balita memakai Materi 1–10, jalur hamil Materi 1, 2, 3, 4, 7, 8, 11 + anemia", () => {
+    expect(lessonsFor(balita(null)).map((l) => l.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(lessonsFor(hamil).map((l) => l.order)).toEqual([1, 2, 3, 4, 7, 8, 11, 12]);
+  });
+  it("O-05: Isi Piringku tidak tampil untuk anak di bawah 24 bulan", () => {
+    expect(slugsFor(balita(23))).not.toContain("isi-piringku");
+    expect(slugsFor(balita(24))).toContain("isi-piringku");
+    expect(slugsFor(hamil)).toContain("isi-piringku");
+  });
+  it("usia anak menyaring materi", () => {
+    expect(slugsFor(balita(9))).not.toContain("sayur-buah");
+    expect(slugsFor(balita(30))).not.toContain("mpasi-per-usia");
+    expect(slugsFor(balita(3))).not.toContain("keragaman-pangan");
+  });
+  it("prioritas usia: 6–11 bulan Materi 6 lalu 4; ≥ 12 bulan Materi 2, 3, 9", () => {
+    expect(slugsFor(balita(9)).slice(0, 2)).toEqual(["mpasi-per-usia", "pangan-hewani"]);
+    expect(slugsFor(balita(14)).slice(0, 2)).toEqual(["sayur-buah", "makan-responsif"]);
+    expect(slugsFor(balita(30)).slice(0, 3)).toEqual(["isi-piringku", "sayur-buah", "makan-responsif"]);
+  });
+  it("materi berikutnya = yang pertama belum selesai", () => {
+    expect(nextLesson(balita(9), new Set())?.slug).toBe("mpasi-per-usia");
+    expect(nextLesson(balita(9), new Set(["mpasi-per-usia"]))?.slug).toBe("pangan-hewani");
+    expect(nextLesson(hamil, new Set(["gizi-seimbang"]))?.slug).toBe("isi-piringku");
+    const all = new Set(lessonsFor(hamil).map((l) => l.slug));
+    expect(nextLesson(hamil, all)).toBeNull();
   });
 });

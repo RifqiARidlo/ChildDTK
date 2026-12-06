@@ -1,0 +1,89 @@
+{
+  "slug": "gizi-ibu-hamil",
+  "draft": true,
+  "tracks": [
+    "hamil"
+  ],
+  "stage": "praktikkan",
+  "order": 11,
+  "title": "Isi Piringku ibu hamil dan menyusui",
+  "minutes": 3,
+  "cards": [
+    {
+      "title": "Makan lebih beragam dan lebih banyak",
+      "body": "Ibu hamil perlu aneka ragam pangan yang lebih banyak untuk energi, protein, dan zat gizi mikro (zat besi, asam folat, kalsium, iodium, zink). Menurut AKG, kebutuhan energi bertambah 180 kkal di trimester 1, dan 300 kkal di trimester 2 dan 3. Utamakan protein hewani seperti ikan, susu, dan telur, serta cukupi cairan sekitar 2–3 liter per hari.",
+      "source": "Permenkes No. 41/2014 hlm. 50–52 · Permenkes No. 28/2019 (AKG) Lampiran I"
+    },
+    {
+      "title": "Tablet tambah darah",
+      "body": "Minum satu tablet per hari selama kehamilan, dan lanjutkan selama masa nifas, untuk mencegah anemia. Jumlah minimal selama hamil 90 tablet. Ikuti juga anjuran bidan.",
+      "source": "Permenkes No. 41/2014 hlm. 50–51 · Permenkes No. 21/2021 Pasal 13 ayat 7 huruf g"
+    },
+    {
+      "title": "Periksa kehamilan minimal 6 kali",
+      "body": "Pemeriksaan kehamilan dilakukan minimal 6 kali: 1 kali di trimester 1, 2 kali di trimester 2, dan 3 kali di trimester 3, termasuk 2 kali dengan dokter dan USG.",
+      "source": "Permenkes No. 21/2021 Pasal 13 ayat 3–4 · Kemenkes, Gerakan Ibu Hamil Sehat"
+    },
+    {
+      "title": "Setelah lahir",
+      "body": "Beri ASI saja sampai bayi 6 bulan, lalu lanjutkan dengan MP-ASI. Menurut AKG, ibu menyusui butuh tambahan energi 330 kkal per hari pada 6 bulan pertama dan 400 kkal pada 6 bulan kedua, jadi tetap makan beragam dan minum cukup.",
+      "source": "Permenkes No. 41/2014 hlm. 56 · Permenkes No. 28/2019 (AKG) Lampiran I"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Pemeriksaan kehamilan minimal berapa kali?",
+      "options": [
+        {
+          "text": "2 kali",
+          "why": "Belum tepat: minimal 6 kali."
+        },
+        {
+          "text": "6 kali, termasuk 2 kali dengan dokter dan USG",
+          "why": "Benar."
+        },
+        {
+          "text": "Hanya saat ada keluhan",
+          "why": "Belum tepat: pemeriksaan rutin mendeteksi masalah lebih dini."
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Tablet tambah darah berguna untuk…",
+      "options": [
+        {
+          "text": "Mencegah anemia pada ibu hamil",
+          "why": "Benar."
+        },
+        {
+          "text": "Membuat bayi cepat gemuk",
+          "why": "Belum tepat: gunanya mencegah anemia pada ibu."
+        },
+        {
+          "text": "Menggantikan makan sayur",
+          "why": "Belum tepat: suplemen melengkapi, bukan pengganti makanan."
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Kebutuhan cairan ibu hamil?",
+      "options": [
+        {
+          "text": "Sekitar 2–3 liter per hari",
+          "why": "Benar."
+        },
+        {
+          "text": "Sekitar 1 gelas",
+          "why": "Belum tepat: terlalu sedikit."
+        },
+        {
+          "text": "Cukup dari teh manis",
+          "why": "Belum tepat: utamakan air putih."
+        }
+      ],
+      "answer": 0
+    }
+  ]
+}

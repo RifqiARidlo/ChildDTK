@@ -1,0 +1,90 @@
+{
+  "slug": "pangan-hewani",
+  "draft": true,
+  "tracks": [
+    "balita",
+    "hamil"
+  ],
+  "stage": "praktikkan",
+  "order": 4,
+  "title": "Lauk pauk dan pangan hewani",
+  "minutes": 3,
+  "cards": [
+    {
+      "title": "Lauk pauk adalah sumber protein",
+      "body": "Protein dibutuhkan anak untuk tumbuh. Lauk hewani meliputi ikan, telur, ayam, dan daging, sedangkan lauk nabati meliputi tempe, tahu, dan kacang-kacangan.",
+      "source": "Permenkes No. 41/2014 hlm. 10–11"
+    },
+    {
+      "title": "Ukuran satu porsi",
+      "body": "Lauk hewani: ikan segar 1 potong sedang (40 g), ayam 1 potong sedang (40 g), telur 1 butir (55 g), atau hati sapi 1 potong sedang (50 g). Lauk nabati: tempe 2 potong sedang (50 g) atau tahu 2 potong sedang (100 g).",
+      "source": "Permenkes No. 41/2014 hlm. 10–11"
+    },
+    {
+      "title": "Untuk anak 6–23 bulan",
+      "body": "Pastikan MP-ASI mengandung telur, ikan, dan/atau daging. Protein hewani berkaitan dengan turunnya risiko stunting.",
+      "source": "Kemenkes, Pemberian MPASI harus penuhi 4 syarat (S3)"
+    },
+    {
+      "title": "Murah dan lokal",
+      "body": "Telur, ikan lokal, atau tempe sudah cukup, tidak harus yang mahal. Masaklah sampai matang sempurna agar aman. Ikan, daging, hati, dan tempe juga sumber zat besi yang baik.",
+      "source": "Permenkes No. 41/2014 hlm. 51, 69"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Mana yang termasuk pangan hewani?",
+      "options": [
+        {
+          "text": "Tempe dan tahu",
+          "why": "Belum tepat: itu lauk nabati."
+        },
+        {
+          "text": "Telur, ikan, ayam",
+          "why": "Benar."
+        },
+        {
+          "text": "Bayam dan wortel",
+          "why": "Belum tepat: itu sayur."
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "q": "MP-ASI anak sebaiknya mengandung…",
+      "options": [
+        {
+          "text": "Bubur nasi saja",
+          "why": "Belum tepat: energi ada, tetapi protein dan zat besi kurang."
+        },
+        {
+          "text": "Telur, ikan, dan/atau daging",
+          "why": "Benar: sesuai anjuran Kemenkes."
+        },
+        {
+          "text": "Buah saja",
+          "why": "Belum tepat: buah tidak cukup protein."
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Tempe termasuk kelompok apa?",
+      "options": [
+        {
+          "text": "Lauk nabati",
+          "why": "Benar: 2 potong sedang (50 g) = 1 porsi. Tetap lengkapi dengan lauk hewani untuk anak."
+        },
+        {
+          "text": "Pangan hewani",
+          "why": "Belum tepat: tempe dari kedelai."
+        },
+        {
+          "text": "Sayur",
+          "why": "Belum tepat: tempe dibuat dari kedelai, termasuk lauk nabati."
+        }
+      ],
+      "answer": 0
+    }
+  ]
+}

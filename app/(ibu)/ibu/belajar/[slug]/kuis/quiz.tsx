@@ -101,7 +101,7 @@ export function Quiz({ slug, questions, next, showRecipes }: Props) {
             : "border-border-strong text-text-secondary";
         return (
           <button
-            key={option}
+            key={option.text}
             type="button"
             disabled={answered}
             onClick={() => setAnswers([...answers, i])}
@@ -113,7 +113,7 @@ export function Quiz({ slug, questions, next, showRecipes }: Props) {
             >
               {isAnswer ? <Check className="size-4" /> : isWrong ? <X className="size-4" /> : "ABCD"[i]}
             </span>
-            {option}
+            {option.text}
             {isAnswer && <span className="sr-only">(jawaban benar)</span>}
             {isWrong && <span className="sr-only">(pilihan Anda, belum tepat)</span>}
           </button>
@@ -123,9 +123,9 @@ export function Quiz({ slug, questions, next, showRecipes }: Props) {
         {answered && (
           <Card tone="subtle" className="flex flex-col gap-1 p-4">
             <p className="type-body-strong">
-              {correct ? "Benar." : `Belum tepat. Jawabannya: ${question.options[question.answer]?.toLowerCase()}.`}
+              {correct ? "Benar." : `Belum tepat. Jawabannya: ${question.options[question.answer]?.text.toLowerCase()}.`}
             </p>
-            <p className="type-body">{question.explanation}</p>
+            <p className="type-body">{question.options[chosen]?.why ?? question.explanation}</p>
           </Card>
         )}
       </div>

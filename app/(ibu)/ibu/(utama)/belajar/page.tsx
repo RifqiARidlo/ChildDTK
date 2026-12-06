@@ -11,7 +11,7 @@ export default async function LessonsPage() {
   const profile = await requireMother();
   const progress = await listProgress(profile.id);
   const completed = new Set(progress.filter((p) => p.completedAt).map((p) => p.lessonSlug));
-  const list = lessons().filter((l) => l.track === profile.onboardingTrack);
+  const list = lessons().filter((l) => profile.onboardingTrack && l.tracks.includes(profile.onboardingTrack));
   return (
     <>
       <TitleBar title="Belajar" />

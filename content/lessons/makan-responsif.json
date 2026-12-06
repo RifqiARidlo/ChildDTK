@@ -1,0 +1,93 @@
+{
+  "slug": "makan-responsif",
+  "draft": true,
+  "tracks": [
+    "balita"
+  ],
+  "stage": "pantau",
+  "order": 9,
+  "title": "Makan responsif dan anak susah makan",
+  "ageMonths": [
+    6,
+    60
+  ],
+  "minutes": 3,
+  "cards": [
+    {
+      "title": "Cara memberi makan ikut menentukan",
+      "body": "MP-ASI yang benar bukan hanya soal isi makanannya, tetapi juga jadwal yang teratur dan suasana makan yang mendukung.",
+      "source": "Kemenkes, Pemberian MPASI harus penuhi 4 syarat (S3)"
+    },
+    {
+      "title": "Kenali tanda lapar dan kenyang",
+      "body": "Anak yang lapar biasanya membuka mulut dan menjangkau makanan. Anak yang kenyang biasanya memalingkan wajah atau menutup mulut. Hormati tanda itu dan jangan memaksa.",
+      "source": "WHO (2003), Guiding principles for complementary feeding of the breastfed child (masih dicek tim)"
+    },
+    {
+      "title": "Suasana yang mendukung",
+      "body": "Beri makan dengan perhatian, senyum, dan kasih sayang. Tatap mata anak, dan bersabarlah tanpa tergesa-gesa.",
+      "source": "Permenkes No. 41/2014 hlm. 62"
+    },
+    {
+      "title": "Jangan dipaksa, coba berulang",
+      "body": "Bila anak berhenti makan, tunggu sebentar lalu suapi lagi nanti. Cobakan berbagai bahan, rasa, dan tekstur secara bertahap, dan beri potongan kecil agar ia belajar makan sendiri.",
+      "source": "Permenkes No. 41/2014 hlm. 61–62"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Anak menutup mulut saat disuapi. Apa tanda yang paling mungkin?",
+      "options": [
+        {
+          "text": "Dia sudah kenyang atau belum mau",
+          "why": "Benar: hentikan dulu, tawarkan lagi nanti."
+        },
+        {
+          "text": "Dia nakal",
+          "why": "Belum tepat: itu cara anak berkomunikasi."
+        },
+        {
+          "text": "Harus disuapi lebih cepat",
+          "why": "Belum tepat: memaksa memperburuk penolakan."
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Suasana makan yang baik?",
+      "options": [
+        {
+          "text": "Sambil menonton video",
+          "why": "Belum tepat: anak tidak fokus pada rasa dan rasa kenyang."
+        },
+        {
+          "text": "Duduk bersama, tenang, jadwal teratur",
+          "why": "Benar."
+        },
+        {
+          "text": "Sambil berlari agar mau membuka mulut",
+          "why": "Belum tepat: berisiko tersedak."
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Anak menolak brokoli. Langkah yang baik?",
+      "options": [
+        {
+          "text": "Jangan pernah ditawarkan lagi",
+          "why": "Belum tepat: kebiasaan baru butuh pengulangan."
+        },
+        {
+          "text": "Tawarkan lagi di hari lain, dengan bentuk atau olahan berbeda",
+          "why": "Benar."
+        },
+        {
+          "text": "Ancam tidak dapat mainan",
+          "why": "Belum tepat: makan jadi pengalaman buruk."
+        }
+      ],
+      "answer": 1
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "slug": "gula-garam-lemak",
+  "draft": true,
+  "tracks": [
+    "balita",
+    "hamil"
+  ],
+  "stage": "praktikkan",
+  "order": 7,
+  "title": "Batasi gula, garam, lemak; baca label",
+  "minutes": 2,
+  "cards": [
+    {
+      "title": "Batas sehari untuk dewasa",
+      "body": "Gula 50 g (4 sendok makan), garam 1 sendok teh (natrium 2000 mg), dan lemak atau minyak 67 g (5 sendok makan) per orang per hari. Mudah diingat dengan singkatan G4-G1-L5.",
+      "source": "Permenkes No. 41/2014 hlm. 36 (merujuk Permenkes No. 30/2013); singkatan G4-G1-L5 buatan tim"
+    },
+    {
+      "title": "Yang tersembunyi",
+      "body": "Gula, garam, dan lemak tidak hanya ada di dapur. Mi instan, kerupuk, minuman kemasan, dan gorengan juga mengandungnya.",
+      "source": "Permenkes No. 41/2014 hlm. 38–39"
+    },
+    {
+      "title": "Baca label",
+      "body": "Lihat dulu takaran saji, lalu periksa angka gula, natrium, dan lemak per sajian.",
+      "source": "Permenkes No. 41/2014 hlm. 36, 44"
+    },
+    {
+      "title": "Untuk si kecil",
+      "body": "MP-ASI tidak memakai gula dan garam tambahan, penyedap, pewarna, atau pengawet. Selingan yang kurang baik adalah minuman bersoda, jus buah manis, permen, es lilin, dan kue yang terlalu manis. Khusus anak 6–24 bulan, lemak tidak perlu dibatasi.",
+      "source": "Permenkes No. 41/2014 hlm. 36, 58, 61"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Batas gula sehari untuk dewasa?",
+      "options": [
+        {
+          "text": "4 sendok makan (50 g)",
+          "why": "Benar."
+        },
+        {
+          "text": "10 sendok makan",
+          "why": "Belum tepat: hampir tiga kali lipat batas."
+        },
+        {
+          "text": "Tidak ada batas",
+          "why": "Belum tepat: batasnya 50 g per orang per hari."
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Di label kemasan, angka mana yang menunjukkan kandungan garam?",
+      "options": [
+        {
+          "text": "Natrium",
+          "why": "Benar: batas harian 2000 mg natrium (setara 1 sendok teh garam)."
+        },
+        {
+          "text": "Serat",
+          "why": "Belum tepat: serat baik, bukan penanda garam."
+        },
+        {
+          "text": "Kalsium",
+          "why": "Belum tepat: kalsium bukan penanda garam."
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Minuman manis kemasan untuk balita?",
+      "options": [
+        {
+          "text": "Boleh setiap hari",
+          "why": "Belum tepat: gula tinggi, mengenyangkan, menggeser makan bergizi."
+        },
+        {
+          "text": "Sebaiknya dibatasi; air putih lebih baik",
+          "why": "Benar."
+        },
+        {
+          "text": "Pengganti ASI",
+          "why": "Belum tepat: tidak ada yang menggantikan ASI."
+        }
+      ],
+      "answer": 1
+    }
+  ]
+}

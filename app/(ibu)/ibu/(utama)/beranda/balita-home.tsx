@@ -9,12 +9,12 @@ import { ProgressBar } from "@/components/ui/progress-bar";
 import { clinicalRules } from "@/config/clinical-rules";
 import { features } from "@/config/features";
 import type { Profile } from "@/lib/auth/require-role";
-import { foodItems, lessons, tips } from "@/lib/content";
+import { foodItems, tips } from "@/lib/content";
 import { today } from "@/lib/date";
 import { foodKeysOn, listProgress, selectedChild } from "@/lib/db/queries/ibu";
 import { ageMonths, daysBetween } from "@/lib/domain/age";
 import { computeMdd, FOOD_GROUPS, mddApplies } from "@/lib/domain/mdd";
-import { nextLesson, suggestFood } from "@/lib/recommend";
+import { lessonsFor, nextLesson, suggestFood } from "@/lib/recommend";
 
 export async function BalitaHome({ profile }: { profile: Profile }) {
   const date = today();
@@ -36,7 +36,7 @@ export async function BalitaHome({ profile }: { profile: Profile }) {
   const [keys, progress] = await Promise.all([foodKeysOn(child.id, date), listProgress(profile.id)]);
   const months = ageMonths(daysBetween(child.birthDate, date));
   const completed = new Set(progress.filter((p) => p.completedAt).map((p) => p.lessonSlug));
-  const track = lessons().filter((l) => l.track === "balita");
+  const track = lessonsFor({ track: "balita", months, trimester: null });
   const doneCount = track.filter((l) => completed.has(l.slug)).length;
   const lesson = nextLesson({ track: "balita", months, trimester: null }, completed);
   const mdd = computeMdd(foodItems().filter((f) => keys.includes(f.key)));

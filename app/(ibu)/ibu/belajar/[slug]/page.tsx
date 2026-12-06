@@ -19,9 +19,9 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
     <>
       <BackBar title={`Materi ${lesson.order} · ${lesson.title}`} href="/ibu/belajar" />
       <main className="flex flex-col gap-4 px-4 py-4">
-        <LessonCards slug={lesson.slug} cards={lesson.cards} months={lesson.track === "balita" ? months : null} />
+        <LessonCards slug={lesson.slug} cards={lesson.cards} months={profile.onboardingTrack === "balita" ? months : null} />
         {lesson.draft && <DraftNote />}
-        <Disclaimer pregnant={lesson.track === "hamil"} />
+        <Disclaimer pregnant={profile.onboardingTrack === "hamil"} />
       </main>
     </>
   );

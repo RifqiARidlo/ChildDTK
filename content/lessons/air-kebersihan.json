@@ -1,0 +1,90 @@
+{
+  "slug": "air-kebersihan",
+  "draft": true,
+  "tracks": [
+    "balita",
+    "hamil"
+  ],
+  "stage": "pantau",
+  "order": 8,
+  "title": "Air putih dan kebersihan makan",
+  "minutes": 2,
+  "cards": [
+    {
+      "title": "Air putih cukup dan aman",
+      "body": "Minuman adalah salah satu dari lima kelompok pangan gizi seimbang. Orang dewasa perlu sekitar 2 liter atau 8 gelas per hari, dan ibu hamil 2–3 liter (8–12 gelas). Menurut AKG, kebutuhan air ibu hamil bertambah 300 ml per hari, sedangkan ibu menyusui bertambah 800 ml per hari pada 6 bulan pertama dan 650 ml pada 6 bulan kedua.",
+      "source": "Permenkes No. 41/2014 hlm. 43, 52 · Permenkes No. 28/2019 (AKG) Lampiran I"
+    },
+    {
+      "title": "Untuk bayi dan anak",
+      "body": "Bayi di bawah 6 bulan cukup ASI saja, tanpa tambahan air atau minuman lain. Setelah itu, anak memerlukan lebih banyak air untuk setiap kilogram berat badannya dibanding orang dewasa. Menurut AKG, kebutuhan air per hari adalah 700 ml (0–5 bulan), 900 ml (6–11 bulan), 1.150 ml (1–3 tahun), 1.450 ml (4–6 tahun), dan 1.650 ml (7–9 tahun).",
+      "source": "Permenkes No. 41/2014 hlm. 43, 56 · Permenkes No. 28/2019 (AKG) Lampiran I"
+    },
+    {
+      "title": "Cuci tangan pakai sabun dan air mengalir",
+      "body": "Lakukan sebelum menyiapkan makanan, sebelum menyuapi, setelah buang air, dan setelah mengganti popok. Kebiasaan ini bisa mencegah sekitar 45% penyakit diare.",
+      "source": "Permenkes No. 41/2014 hlm. 44–45"
+    },
+    {
+      "title": "Pisahkan mentah dan matang",
+      "body": "Salah satu syarat MP-ASI yang aman adalah memisahkan makanan mentah dari makanan matang. Simpan daging, ikan, dan telur mentah terpisah dari makanan yang sudah matang.",
+      "source": "Kemenkes, Pemberian MPASI harus penuhi 4 syarat (S3)"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Kebutuhan air dewasa sekitar…",
+      "options": [
+        {
+          "text": "2 gelas",
+          "why": "Belum tepat: jauh kurang."
+        },
+        {
+          "text": "8 gelas (sekitar 2 liter)",
+          "why": "Benar."
+        },
+        {
+          "text": "20 gelas",
+          "why": "Belum tepat: berlebihan."
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Kapan ibu perlu cuci tangan pakai sabun?",
+      "options": [
+        {
+          "text": "Hanya setelah makan",
+          "why": "Belum tepat: justru penting sebelum menyiapkan dan menyuapi makanan."
+        },
+        {
+          "text": "Sebelum menyiapkan makanan, sebelum menyuapi, dan setelah mengganti popok",
+          "why": "Benar."
+        },
+        {
+          "text": "Cukup dibilas air",
+          "why": "Belum tepat: sabun dan air mengalir yang menghilangkan kuman."
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Cara menyimpan makanan agar aman?",
+      "options": [
+        {
+          "text": "Daging mentah dan makanan matang dalam satu wadah",
+          "why": "Belum tepat: kuman berpindah."
+        },
+        {
+          "text": "Pisahkan mentah dan matang, simpan tertutup",
+          "why": "Benar."
+        },
+        {
+          "text": "Biarkan terbuka agar tidak lembap",
+          "why": "Belum tepat: mudah tercemar."
+        }
+      ],
+      "answer": 1
+    }
+  ]
+}

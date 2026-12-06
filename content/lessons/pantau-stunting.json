@@ -1,0 +1,89 @@
+{
+  "slug": "pantau-stunting",
+  "draft": true,
+  "tracks": [
+    "balita"
+  ],
+  "stage": "pantau",
+  "order": 10,
+  "title": "Pantau tumbuh kembang dan cegah stunting",
+  "minutes": 3,
+  "cards": [
+    {
+      "title": "Apa itu stunting?",
+      "body": "Stunting adalah kondisi anak yang terlalu pendek menurut umurnya (tinggi badan menurut umur di bawah −2 SD standar WHO). Aplikasi ini hanya memberi edukasi dan tidak mendiagnosis; penilaian dilakukan oleh tenaga kesehatan.",
+      "source": "Permenkes No. 2/2020 tentang Standar Antropometri Anak, Pasal 4 ayat 3"
+    },
+    {
+      "title": "Pantau rutin",
+      "body": "Timbang dan ukur anak setiap bulan, lalu catat di KMS atau Buku KIA. Bawa anak ke Posyandu atau fasilitas kesehatan tiap bulan. Ini pilar ke-4 gizi seimbang.",
+      "source": "Permenkes No. 41/2014 hlm. 7, 49–50, 82 · Buku KIA 2021 hlm. 42–47, 50"
+    },
+    {
+      "title": "Tanda waspada",
+      "body": "Berat badan anak tidak naik, atau pertumbuhannya melambat dari kunjungan ke kunjungan. Bawa ke Posyandu atau Puskesmas.",
+      "source": "Permenkes No. 41/2014 hlm. 49–50, 82"
+    },
+    {
+      "title": "Pencegahan",
+      "body": "Ibu hamil sehat dan makan baik, ASI sampai 6 bulan, MP-ASI beragam dengan protein hewani, menjaga kebersihan, dan pemantauan rutin.",
+      "source": "Permenkes No. 41/2014 hlm. 56, 69 · Kemenkes (S3, S4)"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Stunting adalah…",
+      "options": [
+        {
+          "text": "Anak terlalu kurus",
+          "why": "Belum tepat: itu gizi kurang (wasting)."
+        },
+        {
+          "text": "Anak terlalu pendek untuk umurnya",
+          "why": "Benar."
+        },
+        {
+          "text": "Anak sering sakit",
+          "why": "Belum tepat: bisa terkait, tetapi bukan definisinya."
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Berat badan anak tidak naik dalam dua kali kunjungan berturut-turut. Langkah terbaik?",
+      "options": [
+        {
+          "text": "Menunggu sebulan lagi",
+          "why": "Belum tepat: terlambat bila ada masalah."
+        },
+        {
+          "text": "Konsultasi ke kader, bidan, atau Puskesmas",
+          "why": "Benar."
+        },
+        {
+          "text": "Menambah susu manis kemasan",
+          "why": "Belum tepat: bukan solusi tepat dan bisa merugikan."
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Mana yang membantu mencegah stunting?",
+      "options": [
+        {
+          "text": "Menambah pangan hewani di MP-ASI",
+          "why": "Benar."
+        },
+        {
+          "text": "Menghindari Posyandu",
+          "why": "Belum tepat: pemantauan justru kunci."
+        },
+        {
+          "text": "Memberi makan lebih sedikit agar tidak gemuk",
+          "why": "Belum tepat: anak butuh makan cukup untuk tumbuh."
+        }
+      ],
+      "answer": 0
+    }
+  ]
+}

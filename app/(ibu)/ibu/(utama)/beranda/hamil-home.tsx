@@ -8,11 +8,10 @@ import { ProgressBar } from "@/components/ui/progress-bar";
 import { ProvisionalBadge } from "@/components/ui/status-badge";
 import { clinicalRules } from "@/config/clinical-rules";
 import type { Profile } from "@/lib/auth/require-role";
-import { lessons } from "@/lib/content";
 import { formatDate, today } from "@/lib/date";
 import { activePregnancy, listProgress, listReminders } from "@/lib/db/queries/ibu";
 import { gestationalAge } from "@/lib/domain/age";
-import { lessonFits } from "@/lib/recommend";
+import { lessonsFor } from "@/lib/recommend";
 import { deleteReminder, toggleReminder } from "../../actions";
 import { AncReminderForm } from "./anc-reminder-form";
 
@@ -39,7 +38,7 @@ export async function HamilHome({ profile }: { profile: Profile }) {
     );
   }
   const context = { track: "hamil", months: null, trimester: gestation.trimester } as const;
-  const list = lessons().filter((l) => l.track === "hamil" && lessonFits(l, context));
+  const list = lessonsFor(context);
   const completed = new Set(progress.filter((p) => p.completedAt).map((p) => p.lessonSlug));
 
   return (
