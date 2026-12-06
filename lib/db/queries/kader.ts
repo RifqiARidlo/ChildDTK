@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, desc, eq, ilike, inArray, lt, sql, type SQL } from "drizzle-orm";
+import { and, asc, desc, eq, gte, ilike, inArray, lt, sql, type SQL } from "drizzle-orm";
 import type { Profile } from "@/lib/auth/require-role";
 import { db } from "@/lib/db/client";
 import {
@@ -13,6 +13,7 @@ import {
   profiles,
 } from "@/lib/db/schema";
 import type { EwsVisit } from "@/lib/domain/ews";
+import type { ReportRow } from "@/lib/domain/report";
 
 export type Child = typeof children.$inferSelect;
 export type Measurement = typeof measurements.$inferSelect;
@@ -164,4 +165,50 @@ export async function latestFeeding(childId: string) {
     .orderBy(desc(feedingAssessments.assessedOn), desc(feedingAssessments.createdAt))
     .limit(1);
   return row ?? null;
+}
+
+/** K-08: anak di wilayah petugas + pengukuran terakhir pada bulan `month` (YYYY-MM) + peringatan terbukanya. */
+export async function reportRows(profile: Profile, month: string): Promise<ReportRow[]> {
+  const from = `${month}-01`;
+  const [year, mon] = month.split("-").map(Number) as [number, number];
+  const to = mon === 12 ? `${year + 1}-01-01` : `${year}-${String(mon + 1).padStart(2, "0")}-01`;
+  const kids = await db().select().from(children).where(childScope(profile)).orderBy(asc(children.name));
+  const ids = kids.map((c) => c.id);
+  if (ids.length === 0) return [];
+  const inMonth = await db()
+    .select()
+    .from(measurements)
+    .where(and(inArray(measurements.childId, ids), gte(measurements.measuredOn, from), lt(measurements.measuredOn, to)))
+    .orderBy(desc(measurements.measuredOn));
+  const latest = new Map<string, Measurement>();
+  for (const m of inMonth) if (!latest.has(m.childId)) latest.set(m.childId, m);
+  const measurementIds = [...latest.values()].map((m) => m.id);
+  const open = measurementIds.length
+    ? await db()
+        .select()
+        .from(alerts)
+        .where(and(inArray(alerts.measurementId, measurementIds), eq(alerts.status, "open")))
+        .orderBy(levelOrder)
+    : [];
+  return kids.map((child) => {
+    const m = latest.get(child.id);
+    return {
+      name: child.name,
+      sex: child.sex,
+      birthDate: child.birthDate,
+      motherName: child.motherName,
+      measurement: m
+        ? {
+            measuredOn: m.measuredOn,
+            ageDays: m.ageDays,
+            weightKg: m.weightKg,
+            lengthHeightCm: m.lengthHeightCm,
+            position: m.position,
+            z: { lhfa: m.zLhfa, wfa: m.zWfa, wflh: m.zWflh },
+            categories: m.categories,
+          }
+        : null,
+      openAlerts: open.filter((a) => a.measurementId === m?.id).map((a) => ({ level: a.level, title: a.title })),
+    };
+  });
 }

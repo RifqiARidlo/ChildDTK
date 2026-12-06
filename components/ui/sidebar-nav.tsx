@@ -16,7 +16,7 @@ export function SidebarNav({ canSeeAnc, isAdmin }: { canSeeAnc: boolean; isAdmin
       Icon: ClipboardList,
       disabledNote: canSeeAnc ? null : "khusus bidan",
     },
-    { href: "/kader/laporan", label: "Laporan", Icon: ChartLine, disabledNote: "segera" },
+    { href: "/kader/laporan", label: "Laporan", Icon: ChartLine, disabledNote: null },
     ...(isAdmin ? [{ href: "/kader/akun", label: "Kelola akun", Icon: UserCog, disabledNote: null }] : []),
   ];
   return (

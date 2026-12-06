@@ -60,24 +60,25 @@ Target: MVP yang bisa didemokan end-to-end oleh orang di luar tim, memakai data 
 | K-04 | Daftar peringatan dini + tandai ditindaklanjuti | `60:240` | Aturan MVP berjalan; urut Bahaya→Risiko→Waspada; tindak lanjut tersimpan (siapa, kapan, catatan) |
 | K-05 | Form ANC + skor risiko prenatal (rule-based) | `61:230` | Setiap faktor tampil dengan nilai, ambang, sumber; label "belum tervalidasi" selalu tampil |
 | K-07 | Kuesioner praktik makan & ketahanan pangan + rekomendasi intervensi | belum ada frame | Tabel aturan kondisi → tindakan; setiap rekomendasi punya alasan |
+| K-08 | Laporan Posyandu per bulan: jumlah anak, yang diukur, jumlah per kategori status gizi, peringatan terbuka, unduh CSV (disetujui pengguna 6 Des 2026) | menu "Laporan" di Figma, isi belum ada frame | Hanya data di wilayah petugas; kategori teks dari Permenkes 2/2020; CSV memuat z-score + kategori per anak dan terbaca Excel berbahasa Indonesia |
 
 ### 4.3 Lintas peran
 
-- Layout per peran: ibu = bottom nav di HP, bilah atas di desktop (Beranda · Belajar · Resep · Catat; D-011); kader/bidan = sidebar di desktop, bilah atas di HP (Hari ini · Daftar anak · Peringatan · ANC · Laporan*).
+- Layout per peran: ibu = bottom nav di HP, bilah atas di desktop (Beranda · Belajar · Resep · Catat; D-011); kader/bidan = sidebar di desktop, bilah atas di HP (Hari ini · Daftar anak · Peringatan · ANC · Laporan).
 - Admin: menu **Kelola akun** (`/kader/akun`) untuk membuat akun dan mengubah peran/Posyandu (O-10, 6 Des 2026). Kriteria: hanya admin yang bisa membuka; admin tidak bisa menurunkan perannya sendiri; kader/bidan wajib punya Posyandu.
 - Halaman publik tanpa login (usulan disetujui pengguna 6 Des 2026): `/isi-piringku` (tujuan QR kartu P3, O-22) dan `/sumber` (daftar dokumen sumber, W10). Kriteria: tidak membaca database atau sesi; setiap kartu tetap menyebut sumber.
 - Isi Piringku interaktif (W2): ketuk bagian piring untuk membuka materi terkait dan 2 resep MP-ASI 12–24 bln yang memuat kelompok pangan itu. Jalur hamil hanya mendapat tautan materi.
 - State kosong, loading, dan error di setiap halaman data.
 - Disclaimer "edukasi umum, bukan diagnosis" di halaman ibu; "bukan keputusan klinis" di skor prenatal.
 
-*Laporan (K-08) = di luar MVP; menu tampil disabled dengan label "segera".
+Laporan (K-08) masuk cakupan sejak 6 Des 2026.
 
 ## 5. Di luar cakupan (jangan dibangun)
 
 - Computer vision / pengukuran dari foto, model ML apa pun, prediksi berbasis data.
 - Chatbot AI (stretch, hanya setelah semua MVP lulus dan diizinkan pengguna).
 - Integrasi SatuSehat / e-PPGBM, notifikasi push/WhatsApp/SMS.
-- Laporan Posyandu (K-08), tampilan HP untuk tabel kader.
+- Tampilan HP untuk tabel kader.
 - Uji ke ibu hamil, bayi, atau balita; klaim efek terhadap status gizi.
 
 ## 6. Stretch (hanya bila MVP lulus dan pengguna setuju)
