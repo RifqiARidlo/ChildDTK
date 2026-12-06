@@ -1,4 +1,4 @@
-# PRD — [Nama App] · Klaster 2 Ibu & Anak
+# PRD — SapaTumbuh · Klaster 2 Ibu & Anak
 
 Versi 1.0 · Desember 2026 · Status: disetujui untuk MVP (keputusan terbuka di `DECISIONS.md`)
 

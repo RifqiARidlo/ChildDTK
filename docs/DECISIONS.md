@@ -22,12 +22,12 @@ Dokumen hidup. Setiap keputusan klinis/produk yang memengaruhi kode tercatat di 
 | D-011 | Menu ibu tetap sesuai PRD (Beranda · Belajar · Resep · Catat). HP: bilah bawah. Desktop (≥ 1024 px): bilah atas dan tata letak dua/tiga kolom mengikuti wireframe Nayla (W2, W4, W5, W6) | Disetujui pengguna. Menu "Pantau Tumbuh" dan "Lainnya" dari wireframe dicatat di Usulan | 6 Des 2026 |
 | D-012 | Kuis: lulus ≥ 2 dari 3, label "Mantap" untuk 3 dari 3, penjelasan per pilihan jawaban. Skor percobaan pertama disimpan terpisah dari skor terbaik (bahan evaluasi pre-post M4) | Dokumen Nayla, "Aturan tampilan" dan "Data yang perlu disiapkan" | 6 Des 2026 |
 | D-013 | Tabel kader di HP (< 768 px) tampil sebagai daftar kartu; di tablet/desktop tetap tabel. Navigasi kader di HP menjadi bilah atas yang bisa digeser | Permintaan pengguna (tampilan HP kurang bagus); menutup default O-20 | 6 Des 2026 |
+| O-01 | Nama aplikasi **SapaTumbuh** (`APP_NAME`). Maskot belum ditentukan | Diputuskan pengguna (PIC repo) | 6 Des 2026 |
 
 ## B. Masih terbuka (diskusikan dengan tim / dosen / nakes)
 
 | ID | Pertanyaan | Default di kode (sementara) | Lokasi | Pemilik | Kenapa penting |
 |---|---|---|---|---|---|
-| O-01 | Nama aplikasi & maskot | "[Nama App]" | `config/app.ts` (`APP_NAME`) | Tim | Branding di semua layar · Wireframe Nayla memakai "WEB K2 JOS IMUT"; belum dinyatakan sebagai keputusan |
 | O-02 | Ambang early warning: (a) penurunan z antarkunjungan, (b) batas "mendekati −2 SD" | (a) 0,5 SD · (b) −1,5 SD · `provisional: true` | `clinicalRules.ews.zDrop`, `clinicalRules.ews.nearMinus2` | Indyra + dosen/nakes | Terlalu sensitif = alarm palsu; terlalu longgar = terlambat |
 | O-03 | Definisi "BB naik": sekadar bertambah (> 0 g) atau memakai Kenaikan Berat Badan Minimal (KBM) per usia | > 0 g, `provisional: true` | `clinicalRules.ews.weightGainDefinition` | Indyra + bidan | Definisi berbeda → aturan "BB tidak naik 2×" berbeda hasil |
 | O-04 | Ambang faktor prenatal: tinggi ibu, usia ibu, jarak kehamilan | tinggi < 150 cm · usia < 20 atau > 35 th · jarak < 24 bln · semua `provisional: true` | `clinicalRules.prenatal.*` | Karenina + bidan | Hanya LILA < 23,5 cm dan Hb < 11 g/dL yang sudah lazim |

@@ -1,4 +1,4 @@
-# ARCHITECTURE — [Nama App]
+# ARCHITECTURE — SapaTumbuh
 
 ## 1. Gambaran
 

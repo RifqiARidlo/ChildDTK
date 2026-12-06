@@ -1,4 +1,4 @@
-# Web app Klaster Ibu & Anak (K2)
+# SapaTumbuh — Web app Klaster Ibu & Anak (K2)
 
 Prototipe satu aplikasi untuk dua peran: **ibu** (HP) dan **kader/bidan** (tablet/desktop). Ruang lingkup ada di
 [docs/PRD.md](docs/PRD.md), arsitektur di [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).

@@ -1,3 +1,3 @@
-// DECISION O-01: nama aplikasi belum diputuskan.
-export const APP_NAME = "[Nama App]";
+// O-01 diputuskan 6 Des 2026; maskot belum ada.
+export const APP_NAME = "SapaTumbuh";
 export const APP_TIME_ZONE = "Asia/Jakarta";
