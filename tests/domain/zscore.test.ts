@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { daysBetween } from "@/lib/domain/age";
 import { getTable, lookupLms, parseTable, type Sex, type TableName } from "@/lib/domain/who-tables";
 import { adjustLengthHeight, computeZScores, lmsZ, sdValue, weightZ, type Position } from "@/lib/domain/zscore";
 
@@ -121,6 +122,20 @@ describe("computeZScores", () => {
     expect(boy44d.lhfa.z!).toBeCloseTo((50 / 56.4833 - 1) / 0.03492, 8);
     const girl1522d = computeZScores({ ...base, sex: "P", weightKg: 17, ageDays: 1522, lengthHeightCm: null });
     expect(girl1522d.wfa.z!.toFixed(2)).toBe("0.24");
+  });
+});
+
+// Contoh dari dr. Rahmah lewat Zidan (6 Des 2026), dihitung dengan kalkulator "WHO Growth Charts".
+// Kasus buatan (BB 8 kg di usia 3 tahun), bukan data pasien.
+describe("kasus contoh dr. Rahmah", () => {
+  it("laki-laki lahir 6 Sep 2023, diukur 6 Nov 2026, TB 100 cm, BB 8 kg", () => {
+    const ageDays = daysBetween("2023-09-06", "2026-11-06");
+    const r = computeZScores({ sex: "L", ageDays, weightKg: 8, lengthHeightCm: 100, position: "standing" });
+    expect(r.lhfa.z).toBeCloseTo(0.69, 2);
+    expect(r.wfa.z).toBeCloseTo(-4.72, 2);
+    expect(r.wflh.z).toBeCloseTo(-7.26, 2);
+    // WHO Anthro menandai BB/TB < −5 SD sebagai tidak masuk akal; kalkulator tidak memberi tanda.
+    expect(r.wflh.flagged).toBe(true);
   });
 });
 
