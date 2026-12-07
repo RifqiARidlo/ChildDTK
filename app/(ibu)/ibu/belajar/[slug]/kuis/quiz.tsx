@@ -38,7 +38,7 @@ export function Quiz({ slug, lessonLabel, questions, next, showRecipes }: Props)
       <div className="flex flex-col gap-4">
         <h1 className="sr-only">Hasil kuis {lessonLabel}</h1>
         <Card tone={result.passed ? "surface" : "warm"} className="flex flex-col items-center gap-2 p-6 text-center">
-          {result.score === result.total && <PartyPopper aria-hidden className="size-10 text-accent-warm" />}
+          {result.score === result.total && <PartyPopper aria-hidden className="size-10 text-accent-plum" />}
           <p className="type-hero text-action-primary">
             {result.score}/{result.total}
           </p>

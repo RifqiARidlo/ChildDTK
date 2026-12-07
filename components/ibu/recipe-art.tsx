@@ -9,7 +9,7 @@ export function RecipeArt({ icon, animal, className = "size-22" }: { icon: Recip
   return (
     <span
       aria-hidden
-      className={`inline-flex shrink-0 items-center justify-center rounded-md ${animal ? "bg-bg-warm text-accent-warm" : "bg-bg-subtle text-text-brand"} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-md ${animal ? "bg-bg-plum text-accent-plum" : "bg-bg-subtle text-text-brand"} ${className}`}
     >
       <Icon className="size-1/2" strokeWidth={1.75} />
     </span>

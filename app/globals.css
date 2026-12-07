@@ -20,7 +20,13 @@
   --color-action-primary: #1d5c42;
   --color-action-primary-hover: #247150;
   --color-accent-highlight: #67b98a;
-  --color-accent-warm: #d9896c;
+  /* Warna pendamping (D-034): rona di luar 5 warna status gizi, hanya untuk hiasan/ikon/ilustrasi. */
+  --color-accent-plum: #7b4f8e;
+  --color-bg-plum: #f2eaf5;
+  --color-accent-sea: #1f6f78;
+  --color-bg-sea: #e0f0ef;
+  --color-accent-olive: #63762a;
+  --color-bg-olive: #eef1da;
   --color-hero-from: #1d5c42;
   --color-hero-to: #247150;
   --color-text-on-hero: #e4f1e8;
@@ -33,14 +39,14 @@
   --color-plate-leaf: #3f8f5a;
   --color-plate-leaf-dark: #2b6a41;
   --color-plate-carrot: #e8894a;
-  --color-plate-lauk: #f6e3d9;
-  --color-plate-fish: #c9785a;
+  --color-plate-lauk: #e3efee;
+  --color-plate-fish: #5f8a94;
   --color-plate-egg: #fffaf0;
   --color-plate-yolk: #f0b43c;
   --color-plate-tempe: #d8bf8c;
   --color-plate-buah: #fbf0cf;
   --color-plate-banana: #f2cb4f;
-  --color-plate-orange: #f0973a;
+  --color-plate-grape: #8b5a9e;
   --color-status-normal-fg: #2e7d32;
   --color-status-normal-bg: #e8f5e9;
   --color-status-waspada-fg: #9a5b00;
@@ -74,8 +80,8 @@
 @utility bg-hero {
   /* Cahaya hangat terakota + oat supaya hijau tidak datar. */
   background:
-    radial-gradient(circle at 88% 12%, rgb(217 137 108 / 0.38), transparent 42%),
-    radial-gradient(circle at 8% 100%, rgb(248 243 232 / 0.16), transparent 40%),
+    radial-gradient(circle at 88% 10%, rgb(123 79 142 / 0.45), transparent 40%),
+    radial-gradient(circle at 10% 105%, rgb(31 111 120 / 0.55), transparent 45%),
     linear-gradient(135deg, var(--color-hero-from), var(--color-hero-to));
 }
 @utility border-thick {
@@ -161,5 +167,12 @@
   }
   .spotlight {
     transition: none;
+  }
+}
+
+/* Gulir halus untuk tautan bagian (#fitur, dst.), kecuali pengguna meminta gerak dikurangi. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }

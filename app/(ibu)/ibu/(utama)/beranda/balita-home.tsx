@@ -144,7 +144,7 @@ export async function BalitaHome({ profile }: { profile: Profile }) {
                 </p>
                 <div className="relative pb-5">
                   <ProgressBar value={mdd.score / FOOD_GROUPS.length} label="Kelompok pangan hari ini" />
-                  <span aria-hidden className="absolute -top-1 h-4 w-0.5 bg-accent-warm" style={{ left: targetAt }} />
+                  <span aria-hidden className="absolute -top-1 h-4 w-0.5 bg-accent-plum" style={{ left: targetAt }} />
                   <span
                     aria-hidden
                     className="absolute top-4 -translate-x-1/2 type-caption text-status-risiko-fg"
@@ -198,7 +198,7 @@ export async function BalitaHome({ profile }: { profile: Profile }) {
 
           <Card guide="beranda-tumbuh" className="flex flex-col gap-2 p-4 lg:p-5">
             <h2 className="flex items-center gap-3 type-title">
-              <HeadingIcon tone="mint">
+              <HeadingIcon tone="sea">
                 <ChartLine />
               </HeadingIcon>
               Pantau tumbuh
@@ -230,7 +230,7 @@ export async function BalitaHome({ profile }: { profile: Profile }) {
         {tip && (
           <Card tone="warm" className="flex flex-col gap-1 p-4 lg:col-span-2 lg:p-6">
             <h2 className="flex items-center gap-3 type-title">
-              <HeadingIcon tone="mint">
+              <HeadingIcon tone="plum">
                 <Lightbulb />
               </HeadingIcon>
               Tips hari ini

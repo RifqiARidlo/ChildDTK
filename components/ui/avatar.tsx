@@ -7,7 +7,7 @@ export function Avatar({ name, sex }: { name: string; sex?: "L" | "P" }) {
     .map((w) => w[0]!.toUpperCase())
     .join("");
   // Warna hiasan saja (bukan warna status gizi).
-  const tone = sex === "P" ? "bg-bg-warm text-text-primary" : "bg-bg-subtle text-text-brand";
+  const tone = sex === "P" ? "bg-bg-plum text-accent-plum" : sex === "L" ? "bg-bg-sea text-accent-sea" : "bg-bg-subtle text-text-brand";
   return (
     <span aria-hidden className={`inline-flex size-9 shrink-0 items-center justify-center rounded-full type-label ${tone}`}>
       {initials}

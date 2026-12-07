@@ -106,11 +106,18 @@ const FOOD: Record<PlatePartKey, ReactNode> = {
   buah: (
     <g>
       <path d="M-9 -2 C-6 6 4 7 9 1 C4 4 -4 3 -7 -3 Z" className="fill-plate-banana" />
-      <g transform="translate(2 -6)">
-        <circle r="4.4" className="fill-plate-orange" />
-        {[0, 60, 120].map((r) => (
-          <path key={r} d="M0 -4 L0 4" strokeWidth="0.45" transform={`rotate(${r})`} className="stroke-plate-buah" />
+      <g transform="translate(2 -7)">
+        {[
+          [0, 0],
+          [3.2, 0],
+          [-3.2, 0],
+          [1.6, 2.8],
+          [-1.6, 2.8],
+          [0, 5.6],
+        ].map(([x, y]) => (
+          <circle key={`${x},${y}`} cx={x} cy={y} r="1.7" className="fill-plate-grape" />
         ))}
+        <path d="M0 -1.5 C0 -3.5 1.5 -4.5 3 -4.8" fill="none" strokeWidth="0.6" className="stroke-plate-leaf" />
       </g>
     </g>
   ),
