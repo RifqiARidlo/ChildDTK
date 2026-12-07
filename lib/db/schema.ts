@@ -18,7 +18,8 @@ import type { Indicator } from "@/config/clinical-rules";
 import type { FeedingAnswers, FeedingRecommendation } from "@/lib/domain/feeding-rules";
 import type { PrenatalResult } from "@/lib/domain/prenatal";
 
-export const ROLES = ["ibu", "kader", "bidan", "admin"] as const;
+/** `faskes` = akun pengelola satu Posyandu/faskes: menaungi kader & bidan-nya (D-033). */
+export const ROLES = ["ibu", "kader", "bidan", "faskes", "admin"] as const;
 export type Role = (typeof ROLES)[number];
 
 const id = () => uuid("id").primaryKey().defaultRandom();
@@ -45,7 +46,7 @@ export const profiles = pgTable(
     createdAt: createdAt(),
   },
   (t) => [
-    check("profiles_role_check", sql`${t.role} in ('ibu', 'kader', 'bidan', 'admin')`),
+    check("profiles_role_check", sql`${t.role} in ('ibu', 'kader', 'bidan', 'faskes', 'admin')`),
     check("profiles_track_check", sql`${t.onboardingTrack} in ('balita', 'hamil')`),
   ],
 ).enableRLS();
@@ -280,5 +281,35 @@ export const pageViews = pgTable(
     index("page_views_started_idx").on(t.startedAt),
     index("page_views_profile_idx").on(t.profileId),
     check("page_views_duration_check", sql`${t.durationMs} >= 0`),
+  ],
+).enableRLS();
+
+export const CONNECTION_STATUSES = ["pending", "accepted", "rejected", "cancelled"] as const;
+
+/**
+ * Permintaan ibu untuk terhubung ke Posyandu/faskes (D-033). Disetujui kader/bidan/akun faskes Posyandu itu
+ * (atau admin). Setelah disetujui, `profiles.posyandu_id` ibu terisi dan anak/kehamilannya masuk wilayah Posyandu.
+ */
+export const connectionRequests = pgTable(
+  "connection_requests",
+  {
+    id: id(),
+    motherProfileId: uuid("mother_profile_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    posyanduId: uuid("posyandu_id")
+      .notNull()
+      .references(() => posyandu.id, { onDelete: "cascade" }),
+    status: text("status", { enum: CONNECTION_STATUSES }).notNull().default("pending"),
+    note: text("note"),
+    decidedBy: uuid("decided_by").references(() => profiles.id, { onDelete: "set null" }),
+    decidedAt: timestamp("decided_at", { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    index("connection_requests_posyandu_idx").on(t.posyanduId, t.status),
+    index("connection_requests_mother_idx").on(t.motherProfileId),
+    check("connection_requests_status_check", sql`${t.status} in ('pending', 'accepted', 'rejected', 'cancelled')`),
+    check("connection_requests_note_check", sql`char_length(${t.note}) <= 200`),
   ],
 ).enableRLS();

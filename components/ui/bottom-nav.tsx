@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, House, NotebookPen, Utensils } from "lucide-react";
+import { BookOpen, House, NotebookPen, UserRound, Utensils } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -9,6 +9,7 @@ export const IBU_NAV = [
   { href: "/ibu/belajar", label: "Belajar", Icon: BookOpen },
   { href: "/ibu/resep", label: "Resep", Icon: Utensils },
   { href: "/ibu/catat", label: "Catat", Icon: NotebookPen },
+  { href: "/ibu/profil", label: "Profil", Icon: UserRound },
 ] as const;
 
 export function BottomNav() {
@@ -16,7 +17,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Navigasi utama"
-      className="sticky bottom-0 z-10 grid grid-cols-4 border-t border-border-default bg-bg-surface py-1 lg:hidden"
+      className="sticky bottom-0 z-10 grid grid-cols-5 border-t border-border-default bg-bg-surface py-1 lg:hidden"
     >
       {IBU_NAV.map(({ href, label, Icon }) => {
         const active = pathname.startsWith(href);
@@ -30,7 +31,7 @@ export function BottomNav() {
           >
             <span
               aria-hidden
-              className={`inline-flex h-8 w-14 items-center justify-center rounded-full transition-colors ${active ? "bg-bg-subtle" : ""}`}
+              className={`inline-flex h-8 w-12 items-center justify-center rounded-full transition-colors ${active ? "bg-bg-subtle" : ""}`}
             >
               <Icon className="size-6" />
             </span>

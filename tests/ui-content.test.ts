@@ -30,21 +30,25 @@ function targetExists(target: string): boolean {
 }
 
 describe("panduan pengguna", () => {
-  it.each(Object.entries(GUIDES))("%s: halaman dan elemen sorotan ada", (_kind, steps) => {
+  it.each(Object.entries(GUIDES))("%s: halaman dan elemen sorotan ada", (kind, steps) => {
     expect(steps.length).toBeGreaterThanOrEqual(5);
     expect(steps[0]?.target).toBeUndefined();
-    expect(steps.at(-1)?.target).toBe("panduan");
+    // Ibu: tombol Panduan ada di Profil, jadi langkah terakhir menyorot menu Profil.
+    expect(steps.at(-1)?.target).toBe(kind.startsWith("ibu") ? "nav-profil" : "panduan");
     for (const s of steps) {
       if (s.page) expect(routeExists(s.page), s.page).toBe(true);
       if (s.target) expect(targetExists(s.target), s.target).toBe(true);
     }
   });
-  it("ANC hanya untuk bidan dan admin; Kelola akun hanya admin", () => {
+  it("ANC hanya untuk bidan dan admin; Kelola akun untuk faskes dan admin", () => {
     const pages = (kind: keyof typeof GUIDES) => GUIDES[kind].map((s) => s.page);
     expect(pages("kader")).not.toContain("/kader/anc");
     expect(pages("bidan")).toContain("/kader/anc");
     expect(pages("bidan")).not.toContain("/kader/akun");
     expect(pages("admin")).toContain("/kader/akun");
+    expect(pages("faskes")).toContain("/kader/akun");
+    expect(pages("faskes")).not.toContain("/kader/anc");
+    expect(pages("admin")).toContain("/kader/faskes");
   });
 });
 

@@ -1,10 +1,32 @@
 "use client";
 
-import { Activity, Archive, Calendar, ChartLine, ClipboardList, TriangleAlert, UserCog, Users } from "lucide-react";
+import {
+  Activity,
+  Archive,
+  Building2,
+  Calendar,
+  ChartLine,
+  ClipboardList,
+  Handshake,
+  TriangleAlert,
+  UserCog,
+  Users,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export function SidebarNav({ canSeeAnc, isAdmin }: { canSeeAnc: boolean; isAdmin: boolean }) {
+export function SidebarNav({
+  canSeeAnc,
+  isAdmin,
+  canManage,
+  pendingRequests,
+}: {
+  canSeeAnc: boolean;
+  isAdmin: boolean;
+  canManage: boolean;
+  /** Jumlah permintaan ibu yang menunggu (lencana). */
+  pendingRequests: number;
+}) {
   const pathname = usePathname();
   const items = [
     { href: "/kader/hari-ini", label: "Hari ini", Icon: Calendar, disabledNote: null },
@@ -17,20 +39,23 @@ export function SidebarNav({ canSeeAnc, isAdmin }: { canSeeAnc: boolean; isAdmin
       disabledNote: canSeeAnc ? null : "khusus bidan",
     },
     { href: "/kader/laporan", label: "Laporan", Icon: ChartLine, disabledNote: null },
-    ...(isAdmin
+    { href: "/kader/permintaan", label: "Permintaan", Icon: Handshake, disabledNote: null, badge: pendingRequests },
+    ...(isAdmin ? [{ href: "/kader/faskes", label: "Faskes & Posyandu", Icon: Building2, disabledNote: null }] : []),
+    ...(canManage
       ? [
           { href: "/kader/akun", label: "Kelola akun", Icon: UserCog, disabledNote: null },
           { href: "/kader/arsip", label: "Arsip anak", Icon: Archive, disabledNote: null },
-          { href: "/kader/aktivitas", label: "Aktivitas", Icon: Activity, disabledNote: null },
         ]
       : []),
+    ...(isAdmin ? [{ href: "/kader/aktivitas", label: "Aktivitas", Icon: Activity, disabledNote: null }] : []),
   ];
   return (
     <nav
       aria-label="Navigasi kader"
       className="-mx-3 flex gap-1 overflow-x-auto px-3 pb-2 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0"
     >
-      {items.map(({ href, label, Icon, disabledNote }) => {
+      {items.map(({ href, label, Icon, disabledNote, ...rest }) => {
+        const badge = "badge" in rest ? rest.badge : 0;
         const base = "flex min-h-12 shrink-0 items-center gap-3 whitespace-nowrap rounded-sm px-3";
         if (disabledNote) {
           return (
@@ -51,6 +76,12 @@ export function SidebarNav({ canSeeAnc, isAdmin }: { canSeeAnc: boolean; isAdmin
           >
             <Icon aria-hidden className="size-5" />
             {label}
+            {badge ? (
+              <span className="ml-auto rounded-full bg-accent-plum px-2 type-caption text-text-on-primary">
+                {badge}
+                <span className="sr-only"> menunggu</span>
+              </span>
+            ) : null}
           </Link>
         );
       })}

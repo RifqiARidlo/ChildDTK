@@ -2,7 +2,7 @@ import { PurgeChildForm, RestoreChildForm } from "@/components/kader/archive-for
 import { PageHeader } from "@/components/kader/page-header";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
-import { requireRole } from "@/lib/auth/require-role";
+import { MANAGER_ROLES, requireRole } from "@/lib/auth/require-role";
 import { formatDate } from "@/lib/date";
 import { APP_TIME_ZONE } from "@/config/app";
 import { listArchivedChildren } from "@/lib/db/queries/admin";
@@ -13,13 +13,18 @@ const localDate = new Intl.DateTimeFormat("en-CA", { timeZone: APP_TIME_ZONE });
 export const metadata = { title: "Arsip anak" };
 
 export default async function ArchivePage() {
-  await requireRole(["admin"]);
-  const rows = await listArchivedChildren();
+  const actor = await requireRole(MANAGER_ROLES);
+  const isAdmin = actor.role === "admin";
+  const rows = await listArchivedChildren(actor);
   return (
     <>
       <PageHeader
         title="Arsip anak"
-        subtitle="Khusus admin. Anak yang dihapus kader/bidan disimpan di sini. Pulihkan bila keliru, atau hapus permanen."
+        subtitle={
+          isAdmin
+            ? "Admin pusat. Anak yang dihapus kader/bidan disimpan di sini. Pulihkan bila keliru, atau hapus permanen."
+            : "Anak Posyandu Anda yang dihapus kader/bidan. Pulihkan bila keliru; hapus permanen hanya oleh admin pusat."
+        }
       />
       {rows.length === 0 ? (
         <EmptyState title="Arsip kosong" body="Belum ada data anak yang dihapus." />
@@ -41,7 +46,7 @@ export default async function ArchivePage() {
               </div>
               <div className="flex flex-col gap-2 md:items-end">
                 <RestoreChildForm childId={r.id} childName={r.name} />
-                <PurgeChildForm childId={r.id} childName={r.name} />
+                {isAdmin && <PurgeChildForm childId={r.id} childName={r.name} />}
               </div>
             </Card>
           ))}

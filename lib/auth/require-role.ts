@@ -8,7 +8,9 @@ import { supabaseServer } from "./server";
 
 export type Profile = typeof profiles.$inferSelect;
 
-export const STAFF_ROLES = ["kader", "bidan", "admin"] as const satisfies readonly Role[];
+export const STAFF_ROLES = ["kader", "bidan", "faskes", "admin"] as const satisfies readonly Role[];
+/** Pengelola akun: admin (semua) dan akun faskes (Posyandu-nya sendiri), D-033. */
+export const MANAGER_ROLES = ["faskes", "admin"] as const satisfies readonly Role[];
 /** PRD §3: data kehamilan hanya untuk bidan dan admin (DECISION O-13). */
 export const ANC_ROLES = ["bidan", "admin"] as const satisfies readonly Role[];
 

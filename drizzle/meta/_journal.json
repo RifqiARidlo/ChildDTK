@@ -29,6 +29,13 @@
       "when": 1796663749687,
       "tag": "0003_page_views",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796683241599,
+      "tag": "0004_faskes_connections",
+      "breakpoints": true
     }
   ]
 }

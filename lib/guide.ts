@@ -23,14 +23,14 @@ export type GuideIcon =
   | "archive";
 
 export type GuideStep = { icon: GuideIcon; title: string; body: string; page?: string; target?: string };
-export type GuideKind = "ibu-balita" | "ibu-hamil" | "kader" | "bidan" | "admin";
+export type GuideKind = "ibu-balita" | "ibu-hamil" | "kader" | "bidan" | "faskes" | "admin";
 
 const IBU_DONE: GuideStep = {
   icon: "help",
-  title: "Panduan bisa dibuka lagi",
-  body: "Tekan tombol \"Panduan\" ini kapan saja untuk melihat penjelasan fitur lagi. Isi aplikasi adalah edukasi umum, bukan diagnosis.",
-  page: "/ibu/beranda",
-  target: "panduan",
+  title: "Profil Ibu",
+  body: "Di Profil: lihat dan tambah data anak, hubungkan akun ke Posyandu, ganti kata sandi, buka panduan ini lagi, dan keluar. Isi aplikasi adalah edukasi umum, bukan diagnosis.",
+  page: "/ibu/profil",
+  target: "nav-profil",
 };
 
 const IBU_BALITA: GuideStep[] = [
@@ -171,6 +171,22 @@ const STAFF = (extra: GuideStep[]): GuideStep[] => [
   },
 ];
 
+const REQUESTS: GuideStep = {
+  icon: "users",
+  title: "Permintaan terhubung",
+  body: "Ibu yang memakai aplikasi bisa meminta terhubung ke Posyandu ini dari halaman Profil-nya. Setujui bila ibu memang warga wilayah Anda; anak-anaknya lalu masuk Daftar anak.",
+  page: "/kader/permintaan",
+  target: "nav-permintaan",
+};
+
+const ACCOUNTS = (body: string): GuideStep => ({
+  icon: "userCog",
+  title: "Kelola akun",
+  body,
+  page: "/kader/akun",
+  target: "nav-akun",
+});
+
 const ANC: GuideStep = {
   icon: "clipboard",
   title: "ANC dan skor risiko prenatal",
@@ -182,17 +198,32 @@ const ANC: GuideStep = {
 export const GUIDES: Record<GuideKind, GuideStep[]> = {
   "ibu-balita": IBU_BALITA,
   "ibu-hamil": IBU_HAMIL,
-  kader: STAFF([]),
-  bidan: STAFF([ANC]),
+  kader: STAFF([REQUESTS]),
+  bidan: STAFF([ANC, REQUESTS]),
+  faskes: STAFF([
+    REQUESTS,
+    ACCOUNTS(
+      "Buat akun kader dan bidan untuk Posyandu Anda dan atur perannya. Kirim tautan atur sandi untuk kader, bidan, atau ibu yang terhubung ke Posyandu Anda bila mereka lupa.",
+    ),
+    {
+      icon: "archive",
+      title: "Arsip anak",
+      body: "Anak Posyandu Anda yang dihapus kader/bidan masuk ke sini. Pulihkan bila keliru; hapus permanen hanya oleh admin pusat.",
+      page: "/kader/arsip",
+      target: "nav-arsip",
+    },
+  ]),
   admin: STAFF([
     ANC,
+    REQUESTS,
     {
-      icon: "userCog",
-      title: "Kelola akun",
-      body: "Khusus admin: buat akun kader, bidan, ibu, atau admin lain, lalu atur peran dan Posyandu-nya.",
-      page: "/kader/akun",
-      target: "nav-akun",
+      icon: "clipboard",
+      title: "Faskes & Posyandu",
+      body: "Admin pusat: tambah Posyandu/faskes dan pantau jumlah petugas, ibu terhubung, anak, serta permintaan yang menunggu di tiap tempat.",
+      page: "/kader/faskes",
+      target: "nav-faskes",
     },
+    ACCOUNTS("Admin pusat: buat akun faskes/Posyandu, kader, bidan, ibu, atau admin lain, lalu atur peran dan Posyandu-nya."),
     {
       icon: "archive",
       title: "Arsip anak",
@@ -211,5 +242,5 @@ export const GUIDES: Record<GuideKind, GuideStep[]> = {
 };
 
 /** Kunci localStorage: panduan tampil otomatis sekali per akun per perangkat. Naikkan versi bila isi berubah besar. */
-export const guideStorageKey = (userId: string, kind: GuideKind) => `sapatumbuh:panduan:v2:${kind}:${userId}`;
+export const guideStorageKey = (userId: string, kind: GuideKind) => `sapatumbuh:panduan:v3:${kind}:${userId}`;
 export const GUIDE_OPEN_EVENT = "sapatumbuh:panduan";

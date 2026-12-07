@@ -1,9 +1,12 @@
 import "server-only";
-import { and, desc, asc, eq, isNotNull } from "drizzle-orm";
+import { and, desc, asc, eq, inArray, isNotNull } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { authUsers } from "drizzle-orm/supabase";
 import { db } from "@/lib/db/client";
 import { children, measurements, posyandu, profiles } from "@/lib/db/schema";
+
+/** UUID yang tidak pernah ada: faskes tanpa Posyandu tidak melihat akun apa pun. */
+const NONE = "00000000-0000-0000-0000-000000000000";
 
 export type AccountRow = {
   id: string;
@@ -15,8 +18,15 @@ export type AccountRow = {
   confirmed: boolean;
 };
 
-/** Semua akun untuk admin. Email dibaca dari auth.users di server, tidak pernah lewat klien. */
-export async function listAccounts(): Promise<AccountRow[]> {
+/**
+ * Akun yang dikelola: admin melihat semua; akun faskes hanya akun Posyandu-nya (kader, bidan, faskes, ibu terhubung).
+ * Email dibaca dari auth.users di server, tidak pernah lewat klien.
+ */
+export async function listAccounts(actor: { role: string; posyanduId: string | null }): Promise<AccountRow[]> {
+  const where =
+    actor.role === "admin"
+      ? undefined
+      : and(eq(profiles.posyanduId, actor.posyanduId ?? NONE), inArray(profiles.role, ["kader", "bidan", "faskes", "ibu"]));
   const rows = await db()
     .select({
       id: profiles.id,
@@ -30,6 +40,7 @@ export async function listAccounts(): Promise<AccountRow[]> {
     .from(profiles)
     .leftJoin(authUsers, eq(authUsers.id, profiles.id))
     .leftJoin(posyandu, eq(posyandu.id, profiles.posyanduId))
+    .where(where)
     .orderBy(asc(profiles.role), asc(profiles.fullName));
   return rows.map(({ confirmedAt, ...row }) => ({ ...row, confirmed: confirmedAt !== null }));
 }
@@ -49,8 +60,9 @@ export type ArchivedChild = {
 
 const archiver = alias(profiles, "archiver");
 
-/** Anak yang diarsipkan kader/bidan, terbaru dulu (khusus admin). */
-export async function listArchivedChildren(): Promise<ArchivedChild[]> {
+/** Anak yang diarsipkan, terbaru dulu. Admin semua; faskes hanya Posyandu-nya. */
+export async function listArchivedChildren(actor: { role: string; posyanduId: string | null }): Promise<ArchivedChild[]> {
+  const scope = actor.role === "admin" ? undefined : eq(children.posyanduId, actor.posyanduId ?? NONE);
   const rows = await db()
     .select({
       id: children.id,
@@ -66,7 +78,7 @@ export async function listArchivedChildren(): Promise<ArchivedChild[]> {
     .from(children)
     .leftJoin(posyandu, eq(posyandu.id, children.posyanduId))
     .leftJoin(archiver, eq(archiver.id, children.archivedBy))
-    .where(isNotNull(children.archivedAt))
+    .where(and(isNotNull(children.archivedAt), scope))
     .orderBy(desc(children.archivedAt));
   const counts = await Promise.all(
     rows.map((r) => db().$count(measurements, eq(measurements.childId, r.id))),
@@ -76,7 +88,7 @@ export async function listArchivedChildren(): Promise<ArchivedChild[]> {
 
 export async function getArchivedChild(id: string) {
   const [row] = await db()
-    .select({ id: children.id, name: children.name })
+    .select({ id: children.id, name: children.name, posyanduId: children.posyanduId })
     .from(children)
     .where(and(eq(children.id, id), isNotNull(children.archivedAt)));
   return row ?? null;

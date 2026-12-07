@@ -3,10 +3,11 @@
 import { and, eq, isNotNull } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { requireRole } from "@/lib/auth/require-role";
+import { MANAGER_ROLES, requireRole } from "@/lib/auth/require-role";
 import { db } from "@/lib/db/client";
 import { getArchivedChild } from "@/lib/db/queries/admin";
 import { children, pregnancies } from "@/lib/db/schema";
+import { canRestoreChild } from "@/lib/domain/accounts";
 import { confirmsName } from "@/lib/domain/archive";
 import { formValues, invalid, zId, type FormState } from "@/lib/form";
 
@@ -19,11 +20,11 @@ function refresh() {
 }
 
 export async function restoreChild(_prev: FormState, data: FormData): Promise<FormState> {
-  await requireRole(["admin"]);
+  const actor = await requireRole(MANAGER_ROLES);
   const parsed = restoreSchema.safeParse(formValues(data));
   if (!parsed.success) return { error: "Data anak tidak ditemukan." };
   const child = await getArchivedChild(parsed.data.childId);
-  if (!child) return { error: "Data anak tidak ditemukan di arsip." };
+  if (!child || !canRestoreChild(actor, child.posyanduId)) return { error: "Data anak tidak ditemukan di arsip." };
   await db()
     .update(children)
     .set({ archivedAt: null, archivedBy: null, archiveReason: null })

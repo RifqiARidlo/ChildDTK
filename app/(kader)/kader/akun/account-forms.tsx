@@ -6,14 +6,15 @@ import { SelectField, TextField } from "@/components/ui/field";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { EMPTY_STATE } from "@/lib/form-state";
 import { createAccount, sendPasswordReset, updateAccount } from "./actions";
+import type { Role } from "@/lib/db/schema";
 import { ROLE_OPTIONS } from "./roles";
 
 type Option = { id: string; name: string };
 
-function PosyanduOptions({ posyandu }: { posyandu: Option[] }) {
+function PosyanduOptions({ posyandu, lock = false }: { posyandu: Option[]; lock?: boolean }) {
   return (
     <>
-      <option value="">Tidak ada (ibu/admin)</option>
+      {!lock && <option value="">Tidak ada (ibu/admin)</option>}
       {posyandu.map((p) => (
         <option key={p.id} value={p.id}>
           {p.name}
@@ -23,15 +24,23 @@ function PosyanduOptions({ posyandu }: { posyandu: Option[] }) {
   );
 }
 
-function RoleOptions() {
-  return ROLE_OPTIONS.map((r) => (
+function RoleOptions({ roles }: { roles: readonly Role[] }) {
+  return ROLE_OPTIONS.filter((r) => roles.includes(r.value)).map((r) => (
     <option key={r.value} value={r.value}>
       {r.label}
     </option>
   ));
 }
 
-export function CreateAccountForm({ posyandu }: { posyandu: Option[] }) {
+export function CreateAccountForm({
+  posyandu,
+  roles,
+  lockPosyandu,
+}: {
+  posyandu: Option[];
+  roles: readonly Role[];
+  lockPosyandu: boolean;
+}) {
   const [state, action] = useActionState(createAccount, EMPTY_STATE);
   const { values = {}, fieldErrors = {} } = state;
   return (
@@ -57,16 +66,16 @@ export function CreateAccountForm({ posyandu }: { posyandu: Option[] }) {
           error={fieldErrors.password}
         />
         <SelectField label="Peran" name="role" defaultValue={values.role ?? "kader"} error={fieldErrors.role}>
-          <RoleOptions />
+          <RoleOptions roles={roles} />
         </SelectField>
         <SelectField
           label="Posyandu"
           name="posyanduId"
           defaultValue={values.posyanduId ?? posyandu[0]?.id ?? ""}
-          helper="Wajib untuk kader dan bidan."
+          helper={lockPosyandu ? "Akun baru otomatis masuk Posyandu Anda." : "Wajib untuk kader, bidan, dan akun faskes."}
           error={fieldErrors.posyanduId}
         >
-          <PosyanduOptions posyandu={posyandu} />
+          <PosyanduOptions posyandu={posyandu} lock={lockPosyandu} />
         </SelectField>
       </div>
       <div className="flex justify-end">
@@ -82,14 +91,16 @@ export function AccountRowForm({
   role,
   posyanduId,
   posyandu,
-  isSelf,
+  roles,
+  lockPosyandu,
 }: {
   id: string;
   name: string;
   role: string;
   posyanduId: string | null;
   posyandu: Option[];
-  isSelf: boolean;
+  roles: readonly Role[];
+  lockPosyandu: boolean;
 }) {
   const [state, action] = useActionState(updateAccount, EMPTY_STATE);
   return (
@@ -102,11 +113,9 @@ export function AccountRowForm({
           label={`Peran ${name}`}
           name="role"
           defaultValue={role}
-          disabled={isSelf}
         >
-          <RoleOptions />
+          <RoleOptions roles={roles} />
         </SelectField>
-        {isSelf && <input type="hidden" name="role" value={role} />}
       </div>
       <div className="min-w-48">
         <SelectField
@@ -116,7 +125,7 @@ export function AccountRowForm({
           name="posyanduId"
           defaultValue={posyanduId ?? ""}
         >
-          <PosyanduOptions posyandu={posyandu} />
+          <PosyanduOptions posyandu={posyandu} lock={lockPosyandu} />
         </SelectField>
       </div>
       <SubmitButton variant="secondary">Simpan</SubmitButton>

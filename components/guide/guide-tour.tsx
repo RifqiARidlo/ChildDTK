@@ -297,13 +297,17 @@ export function GuideTour({ kind, userId }: { kind: GuideKind; userId: string })
 }
 
 /** Membuka panduan dari mana saja tanpa prop drilling. */
-export function GuideButton({ className = "" }: { className?: string }) {
+export function GuideButton({ className = "", unstyled = false }: { className?: string; unstyled?: boolean }) {
   return (
     <button
       type="button"
       data-guide="panduan"
       onClick={() => window.dispatchEvent(new Event(GUIDE_OPEN_EVENT))}
-      className={`inline-flex min-h-12 items-center gap-2 rounded-sm px-3 type-label text-action-primary hover:bg-bg-subtle ${className}`}
+      className={
+        unstyled
+          ? className
+          : `inline-flex min-h-12 items-center gap-2 rounded-sm px-3 type-label text-action-primary hover:bg-bg-subtle ${className}`
+      }
     >
       <CircleHelp aria-hidden className="size-5" />
       <span>Panduan</span>

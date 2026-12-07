@@ -1,9 +1,7 @@
 "use client";
 
-import { LogOut } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { signOut } from "@/app/(auth)/actions";
 import { IBU_NAV } from "@/components/ui/bottom-nav";
 import { APP_NAME } from "@/config/app";
 import { BrandMark } from "@/components/ui/brand-mark";
@@ -36,15 +34,6 @@ export function TopNav() {
           })}
         </nav>
         <GuideButton />
-        <form action={signOut}>
-          <button
-            type="submit"
-            className="inline-flex min-h-11 items-center gap-2 rounded-sm px-4 type-label text-action-primary hover:bg-bg-subtle"
-          >
-            <LogOut aria-hidden className="size-4" />
-            Keluar
-          </button>
-        </form>
       </div>
     </header>
   );

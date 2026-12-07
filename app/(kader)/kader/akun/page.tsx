@@ -1,7 +1,8 @@
 import { PageHeader } from "@/components/kader/page-header";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
-import { requireRole } from "@/lib/auth/require-role";
+import { MANAGER_ROLES, requireRole } from "@/lib/auth/require-role";
+import { assignableRoles, canManage, canSendReset } from "@/lib/domain/accounts";
 import { listAccounts } from "@/lib/db/queries/admin";
 import { listPosyandu } from "@/lib/db/queries/kader";
 import { AccountRowForm, ResetLinkForm, CreateAccountForm } from "./account-forms";
@@ -10,21 +11,29 @@ import { roleLabel } from "./roles";
 export const metadata = { title: "Kelola akun" };
 
 export default async function AccountsPage() {
-  const admin = await requireRole(["admin"]);
-  const [accounts, places] = await Promise.all([listAccounts(), listPosyandu()]);
-  const posyandu = places.map((p) => ({ id: p.id, name: p.name }));
+  const actor = await requireRole(MANAGER_ROLES);
+  const [accounts, places] = await Promise.all([listAccounts(actor), listPosyandu()]);
+  const isAdmin = actor.role === "admin";
+  const posyandu = places
+    .filter((p) => isAdmin || p.id === actor.posyanduId)
+    .map((p) => ({ id: p.id, name: p.name }));
+  const roles = assignableRoles(actor);
   return (
     <>
       <PageHeader
         title="Kelola akun"
-        subtitle="Khusus admin. Buat akun kader, bidan, ibu, atau admin lain, lalu atur peran dan Posyandu-nya."
+        subtitle={
+          isAdmin
+            ? "Admin pusat: buat akun faskes/Posyandu, kader, bidan, ibu, atau admin lain, lalu atur peran dan Posyandu-nya."
+            : `Akun faskes ${posyandu[0]?.name ?? ""}: buat dan atur akun kader dan bidan, serta kirim tautan atur sandi untuk kader, bidan, dan ibu yang terhubung ke Posyandu Anda.`
+        }
       />
       <Card className="max-w-3xl p-6">
         <h2 className="mb-1 type-heading">Buat akun</h2>
         <p className="mb-5 type-small text-text-secondary">
           Supabase mengirim email konfirmasi ke alamat ini. Akun bisa dipakai setelah tautannya dibuka.
         </p>
-        <CreateAccountForm posyandu={posyandu} />
+        <CreateAccountForm posyandu={posyandu} roles={roles} lockPosyandu={!isAdmin} />
       </Card>
       <section className="flex flex-col gap-3">
         <h2 className="type-heading">Daftar akun ({accounts.length})</h2>
@@ -47,7 +56,7 @@ export default async function AccountsPage() {
                   <tr key={a.id} className="border-b border-border-default align-top last:border-b-0">
                     <th scope="row" className="px-4 py-3 type-body-strong">
                       {a.fullName}
-                      {a.id === admin.id && <span className="block type-small text-text-secondary">Akun Anda</span>}
+                      {a.id === actor.id && <span className="block type-small text-text-secondary">Akun Anda</span>}
                     </th>
                     <td className="px-4 py-3 type-small">
                       {a.email ?? "—"}
@@ -58,15 +67,28 @@ export default async function AccountsPage() {
                       {a.posyanduName && <span className="block text-text-secondary">{a.posyanduName}</span>}
                     </td>
                     <td className="px-4 py-3">
-                      <AccountRowForm
-                        id={a.id}
-                        name={a.fullName}
-                        role={a.role}
-                        posyanduId={a.posyanduId}
-                        posyandu={posyandu}
-                        isSelf={a.id === admin.id}
-                      />
-                      {a.email && <ResetLinkForm id={a.id} name={a.fullName} />}
+                      {a.id !== actor.id && (canManage(actor, a) || canSendReset(actor, a)) ? (
+                        <>
+                          {canManage(actor, a) ? (
+                            <AccountRowForm
+                              id={a.id}
+                              name={a.fullName}
+                              role={a.role}
+                              posyanduId={a.posyanduId}
+                              posyandu={posyandu}
+                              roles={roles}
+                              lockPosyandu={!isAdmin}
+                            />
+                          ) : (
+                            <span className="block type-small text-text-secondary">Ibu terhubung ke Posyandu Anda</span>
+                          )}
+                          {a.email && canSendReset(actor, a) && <ResetLinkForm id={a.id} name={a.fullName} />}
+                        </>
+                      ) : (
+                        <span className="type-small text-text-secondary">
+                          {a.id === actor.id ? "Ganti sandi lewat menu Ganti kata sandi." : "Dikelola admin pusat."}
+                        </span>
+                      )}
                     </td>
                   </tr>
                 ))}

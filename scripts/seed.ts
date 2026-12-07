@@ -29,6 +29,7 @@ const ACCOUNTS = [
   { key: "admin", email: "admin@example.com", name: "Admin Contoh", role: "admin", track: null },
   { key: "kader", email: "kader@example.com", name: "Bu Rina", role: "kader", track: null },
   { key: "bidan", email: "bidan@example.com", name: "Bu Wati", role: "bidan", track: null },
+  { key: "faskes", email: "faskes@example.com", name: "Pengelola Melati", role: "faskes", track: null },
   { key: "lestari", email: "ibu.balita@example.com", name: "Ibu Lestari", role: "ibu", track: "balita" },
   { key: "sari", email: "ibu.hamil@example.com", name: "Ibu Sari", role: "ibu", track: "hamil" },
 ] as const;
@@ -181,7 +182,7 @@ async function main() {
           role: a.role,
           fullName: a.name,
           onboardingTrack: a.track,
-          posyanduId: a.role === "kader" || a.role === "bidan" ? POSYANDU_ID : null,
+          posyanduId: a.role === "kader" || a.role === "bidan" || a.role === "faskes" ? POSYANDU_ID : null,
         };
         await tx
           .insert(s.profiles)

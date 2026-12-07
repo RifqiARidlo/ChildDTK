@@ -5,11 +5,12 @@ import { eq } from "drizzle-orm";
 import { authUsers } from "drizzle-orm/supabase";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { requireRole } from "@/lib/auth/require-role";
+import { MANAGER_ROLES, requireRole } from "@/lib/auth/require-role";
 import { supabaseEnv, supabaseStateless } from "@/lib/auth/server";
 import { siteUrl } from "@/lib/auth/site-url";
 import { db } from "@/lib/db/client";
 import { posyandu, profiles, ROLES } from "@/lib/db/schema";
+import { assignableRoles, canManage, canSendReset, needsPosyandu, posyanduFor } from "@/lib/domain/accounts";
 import { formValues, invalid, zName, type FormState } from "@/lib/form";
 
 const zRole = z.enum(ROLES, { error: "Pilih peran." });
@@ -25,24 +26,32 @@ const createSchema = z.object({
 
 const updateSchema = z.object({ id: z.uuid("Akun tidak ditemukan."), role: zRole, posyanduId: zPosyandu });
 
-/** Kader dan bidan wajib punya Posyandu; ibu dan admin tidak memakai kolom ini. */
-async function checkPosyandu(role: z.infer<typeof zRole>, posyanduId: string): Promise<string | null | false> {
-  if (role !== "kader" && role !== "bidan") return null;
+type Manager = Awaited<ReturnType<typeof requireRole>>;
+type RoleValue = z.infer<typeof zRole>;
+
+/** Kader, bidan, dan faskes wajib punya Posyandu yang ada; ibu dan admin tanpa Posyandu. */
+async function checkPosyandu(actor: Manager, role: RoleValue, chosen: string): Promise<string | null | false> {
+  if (!needsPosyandu(role)) return null;
+  const posyanduId = posyanduFor(actor, role, chosen);
   if (!posyanduId) return false;
   const [row] = await db().select({ id: posyandu.id }).from(posyandu).where(eq(posyandu.id, posyanduId));
   return row ? row.id : false;
 }
 
+const NO_POSYANDU = "Kader, bidan, dan akun faskes wajib terhubung ke satu Posyandu.";
+const NOT_ALLOWED = "Anda tidak berwenang memberi peran ini.";
+
 export async function createAccount(_prev: FormState, data: FormData): Promise<FormState> {
-  await requireRole(["admin"]);
+  const actor = await requireRole(MANAGER_ROLES);
   const values = formValues(data);
   delete values.password;
   const parsed = createSchema.safeParse(formValues(data));
   if (!parsed.success) return invalid(parsed.error, values);
   const { fullName, email, password, role } = parsed.data;
-  const posyanduId = await checkPosyandu(role, parsed.data.posyanduId);
+  if (!assignableRoles(actor).includes(role)) return { error: NOT_ALLOWED, values };
+  const posyanduId = await checkPosyandu(actor, role, parsed.data.posyanduId);
   if (posyanduId === false) {
-    return { error: "Kader dan bidan wajib punya Posyandu.", fieldErrors: { posyanduId: "Pilih Posyandu." }, values };
+    return { error: NO_POSYANDU, fieldErrors: { posyanduId: "Pilih Posyandu." }, values };
   }
 
   // Klien terpisah tanpa cookie: pendaftaran ini tidak mengganti sesi admin. Kunci service role tidak dipakai.
@@ -70,17 +79,26 @@ export async function createAccount(_prev: FormState, data: FormData): Promise<F
   return { success: `Akun ${email} dibuat. ${next}` };
 }
 
+/** Akun target + pengecekan wewenang pengelola (faskes hanya kader/bidan Posyandu-nya). */
+async function managedTarget(actor: Manager, id: string) {
+  const [target] = await db()
+    .select({ role: profiles.role, posyanduId: profiles.posyanduId })
+    .from(profiles)
+    .where(eq(profiles.id, id));
+  return target && canManage(actor, target) ? target : null;
+}
+
 export async function updateAccount(_prev: FormState, data: FormData): Promise<FormState> {
-  const admin = await requireRole(["admin"]);
+  const actor = await requireRole(MANAGER_ROLES);
   const values = formValues(data);
   const parsed = updateSchema.safeParse(values);
   if (!parsed.success) return invalid(parsed.error, values);
   const { id, role } = parsed.data;
-  if (id === admin.id && role !== "admin") {
-    return { error: "Anda tidak bisa menurunkan peran akun Anda sendiri.", values };
-  }
-  const posyanduId = await checkPosyandu(role, parsed.data.posyanduId);
-  if (posyanduId === false) return { error: "Kader dan bidan wajib punya Posyandu.", values };
+  if (id === actor.id) return { error: "Peran akun Anda sendiri tidak bisa diubah di sini.", values };
+  if (!(await managedTarget(actor, id))) return { error: "Akun ini di luar wewenang Anda.", values };
+  if (!assignableRoles(actor).includes(role)) return { error: NOT_ALLOWED, values };
+  const posyanduId = await checkPosyandu(actor, role, parsed.data.posyanduId);
+  if (posyanduId === false) return { error: NO_POSYANDU, values };
   const updated = await db()
     .update(profiles)
     .set({ role, posyanduId })
@@ -91,11 +109,16 @@ export async function updateAccount(_prev: FormState, data: FormData): Promise<F
   return { success: "Tersimpan." };
 }
 
-/** Admin mengirim tautan atur ulang sandi ke email akun (tanpa kunci service role; admin tidak melihat sandi). */
+/** Pengelola mengirim tautan atur ulang sandi ke email akun (tanpa kunci service role; sandi tidak pernah terlihat). */
 export async function sendPasswordReset(_prev: FormState, data: FormData): Promise<FormState> {
-  await requireRole(["admin"]);
+  const actor = await requireRole(MANAGER_ROLES);
   const parsed = z.object({ id: z.uuid("Akun tidak ditemukan.") }).safeParse(formValues(data));
   if (!parsed.success) return { error: "Akun tidak ditemukan." };
+  const [target] = await db()
+    .select({ role: profiles.role, posyanduId: profiles.posyanduId })
+    .from(profiles)
+    .where(eq(profiles.id, parsed.data.id));
+  if (!target || !canSendReset(actor, target)) return { error: "Akun ini di luar wewenang Anda." };
   const [row] = await db().select({ email: authUsers.email }).from(authUsers).where(eq(authUsers.id, parsed.data.id));
   if (!row?.email) return { error: "Akun ini tidak punya email." };
   const { error } = await supabaseStateless().auth.resetPasswordForEmail(row.email, {

@@ -76,7 +76,7 @@ export default function ComponentsPage() {
         <EmptyState title="Belum ada data" body="Tambahkan data lebih dulu." />
         <LoadingState />
         <BottomNav />
-        <SidebarNav canSeeAnc={false} isAdmin={false} />
+        <SidebarNav canSeeAnc={false} isAdmin={false} canManage={false} pendingRequests={0} />
       </div>
     </main>
   );

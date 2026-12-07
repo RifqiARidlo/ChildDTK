@@ -39,12 +39,12 @@ async function main() {
   try {
     const db = drizzle(client);
     let posyanduId: string | null = null;
-    if (peran === "kader" || peran === "bidan") {
+    if (peran === "kader" || peran === "bidan" || peran === "faskes") {
       const places = await db.select().from(posyandu).orderBy(asc(posyandu.name));
       const chosen = parsed.data.posyandu ?? (places.length === 1 ? places[0]!.id : undefined);
       if (!chosen || !places.some((p) => p.id === chosen)) {
         const list = places.map((p) => `  ${p.id}  ${p.name}`).join("\n");
-        throw new Error(`Kader/bidan wajib --posyandu. Pilihan:\n${list}`);
+        throw new Error(`Kader/bidan/faskes wajib --posyandu. Pilihan:\n${list}`);
       }
       posyanduId = chosen;
     }
