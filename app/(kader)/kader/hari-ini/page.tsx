@@ -55,10 +55,10 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
   const visible = filter === "belum" ? rows.filter((r) => !r.measurement) : filter === "perhatian" ? attention : rows;
 
   const stats = [
-    { value: rows.length, label: "Anak terdaftar", tone: "text-text-primary", Icon: Users, filter: "semua" },
-    { value: measured.length, label: "Sudah diukur", tone: "text-status-normal-fg", Icon: CircleCheck, filter: "semua" },
-    { value: attention.length, label: "Perlu perhatian", tone: "text-status-bahaya-fg", Icon: TriangleAlert, filter: "perhatian" },
-    { value: rows.length - measured.length, label: "Belum diukur", tone: "text-text-secondary", Icon: Ruler, filter: "belum" },
+    { value: rows.length, label: "Anak terdaftar", tone: "text-action-primary", bg: "bg-bg-subtle", Icon: Users, filter: "semua" },
+    { value: measured.length, label: "Sudah diukur", tone: "text-status-normal-fg", bg: "bg-status-normal-bg", Icon: CircleCheck, filter: "semua" },
+    { value: attention.length, label: "Perlu perhatian", tone: "text-status-bahaya-fg", bg: "bg-status-bahaya-bg", Icon: TriangleAlert, filter: "perhatian" },
+    { value: rows.length - measured.length, label: "Belum diukur", tone: "text-status-waspada-fg", bg: "bg-bg-sun", Icon: Ruler, filter: "belum" },
   ];
   const progress = rows.length ? Math.round((measured.length / rows.length) * 100) : 0;
 
@@ -69,7 +69,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
         subtitle="Data contoh (fiktif)"
         action={<ButtonLink href="/kader/anak/tambah">+ Tambah anak</ButtonLink>}
       />
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div data-guide="kader-ringkasan" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {stats.map(({ Icon, ...s }) => (
           <Link
             key={s.label}
@@ -80,7 +80,9 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
               <p className="type-small text-text-secondary">{s.label}</p>
               <p className={`type-display ${s.tone}`}>{s.value}</p>
             </div>
-            <Icon aria-hidden className={`size-6 ${s.tone}`} />
+            <span aria-hidden className={`inline-flex size-10 items-center justify-center rounded-full ${s.bg}`}>
+              <Icon className={`size-5 ${s.tone}`} />
+            </span>
           </Link>
         ))}
       </div>
@@ -92,7 +94,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
           <ProgressBar value={measured.length / rows.length} label="Progres pengukuran hari ini" />
         </div>
       )}
-      <Card className="overflow-hidden">
+      <Card guide="kader-antrean" className="overflow-hidden">
         <div className="flex flex-wrap items-center gap-2 px-4 py-3 md:gap-3">
           <h2 className="type-title max-md:basis-full md:flex-1">Antrean &amp; hasil</h2>
           {FILTERS.map((f) => (

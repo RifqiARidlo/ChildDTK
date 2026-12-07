@@ -1,24 +1,29 @@
 @import "tailwindcss";
 
-/* Token GSM v2 (Figma node 52:2). Satu-satunya tempat hex/px mentah. */
+/* Token GSM v2 (Figma node 52:2), hijau disegarkan atas permintaan pengguna 7 Des 2026 (D-023).
+   Semua pasangan teks lolos WCAG AA. Satu-satunya tempat hex/px mentah. */
 @theme {
   --color-*: initial;
   --color-transparent: transparent;
-  --color-bg-page: #fafcfc;
+  --color-bg-page: #f3faf6;
   --color-bg-surface: #ffffff;
-  --color-bg-subtle: #e6f4f3;
-  --color-bg-warm: #ffe9df;
+  --color-bg-subtle: #dcf5e8;
+  --color-bg-warm: #ffe8d9;
+  --color-bg-sun: #fff4d1;
   --color-text-primary: #1f2d3d;
   --color-text-secondary: #5b6b7a;
-  --color-text-brand: #0e7c7b;
+  --color-text-brand: #047857;
   --color-text-on-primary: #ffffff;
   --color-border-default: #d5dde5;
   --color-border-strong: #7b8a99;
-  --color-border-brand: #0e7c7b;
-  --color-action-primary: #0a5f5e;
-  --color-action-primary-hover: #0e7c7b;
-  --color-accent-highlight: #ffc857;
-  --color-accent-warm: #ff8a65;
+  --color-border-brand: #059669;
+  --color-action-primary: #047857;
+  --color-action-primary-hover: #065f46;
+  --color-accent-highlight: #fbbf24;
+  --color-accent-warm: #f97316;
+  --color-hero-from: #065f46;
+  --color-hero-to: #047857;
+  --color-text-on-hero: #d1fae5;
   --color-status-normal-fg: #2e7d32;
   --color-status-normal-bg: #e8f5e9;
   --color-status-waspada-fg: #9a5b00;
@@ -46,6 +51,9 @@
   --container-dialog: 400px;
 }
 
+@utility bg-hero {
+  background: linear-gradient(135deg, var(--color-hero-from), var(--color-hero-to));
+}
 @utility border-thick {
   border-width: 1.5px;
 }
@@ -113,13 +121,21 @@
 @utility animate-rise-in {
   animation: rise-in 220ms ease-out both;
 }
-@utility backdrop-dim {
-  &::backdrop {
-    background: rgb(31 45 61 / 0.55);
-  }
+@utility spotlight {
+  box-shadow:
+    0 0 0 3px var(--color-accent-highlight),
+    0 0 0 200vmax rgb(15 23 42 / 0.6);
+  transition:
+    left 250ms ease,
+    top 250ms ease,
+    width 250ms ease,
+    height 250ms ease;
 }
 @media (prefers-reduced-motion: reduce) {
   .animate-rise-in {
     animation: none;
+  }
+  .spotlight {
+    transition: none;
   }
 }

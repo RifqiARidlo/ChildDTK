@@ -19,6 +19,8 @@ import { ageMonths, daysBetween } from "@/lib/domain/age";
 import { computeMdd, FOOD_GROUPS, mddApplies } from "@/lib/domain/mdd";
 import { plateLinks } from "@/lib/isi-piringku";
 import { lessonsFor, nextLesson, suggestFood } from "@/lib/recommend";
+import { HeadingIcon, Hero } from "@/components/ibu/hero";
+import { ChartLine, Lightbulb, Salad } from "lucide-react";
 
 export async function BalitaHome({ profile }: { profile: Profile }) {
   const date = today();
@@ -62,11 +64,7 @@ export async function BalitaHome({ profile }: { profile: Profile }) {
     <>
       <BrandBar />
       <main className="flex flex-col gap-4 px-4 py-5 lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-6 lg:px-8 lg:py-8">
-        <div className="flex flex-col items-start gap-1 lg:col-span-2 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <h1 className="type-heading-lg lg:type-hero">Halo, {profile.fullName}</h1>
-            <p className="type-body text-text-secondary">Belajar gizi seimbang untuk si kecil, 3 menit sehari.</p>
-          </div>
+        <Hero title={`Halo, ${profile.fullName}`} subtitle="Belajar gizi seimbang untuk si kecil, 3 menit sehari.">
           <ChildPicker
             selectedId={child.id}
             options={all.map((c) => ({
@@ -74,10 +72,10 @@ export async function BalitaHome({ profile }: { profile: Profile }) {
               label: `${c.name} · ${ageMonths(daysBetween(c.birthDate, date))} bulan`,
             }))}
           />
-        </div>
+        </Hero>
 
         <div className="flex flex-col gap-4 lg:gap-6">
-          <Card tone="subtle" className="flex items-center gap-6 p-4 lg:p-6">
+          <Card guide="beranda-belajar" tone="subtle" className="flex items-center gap-6 p-4 lg:p-6">
             <div className="flex flex-1 flex-col gap-2">
               {lesson ? (
                 <>
@@ -121,8 +119,13 @@ export async function BalitaHome({ profile }: { profile: Profile }) {
         </div>
 
         <div className="flex flex-col gap-4 lg:gap-6">
-          <Card className="flex flex-col gap-3 p-4 lg:p-5">
-            <h2 className="type-title">Keragaman pangan hari ini</h2>
+          <Card guide="beranda-keragaman" className="flex flex-col gap-3 p-4 lg:p-5">
+            <h2 className="flex items-center gap-3 type-title">
+              <HeadingIcon tone="sun">
+                <Salad />
+              </HeadingIcon>
+              Keragaman pangan hari ini
+            </h2>
             {mddApplies(months) ? (
               <>
                 <p className="flex items-center gap-3">
@@ -187,8 +190,13 @@ export async function BalitaHome({ profile }: { profile: Profile }) {
             )}
           </Card>
 
-          <Card className="flex flex-col gap-2 p-4 lg:p-5">
-            <h2 className="type-title">Pantau tumbuh</h2>
+          <Card guide="beranda-tumbuh" className="flex flex-col gap-2 p-4 lg:p-5">
+            <h2 className="flex items-center gap-3 type-title">
+              <HeadingIcon tone="info">
+                <ChartLine />
+              </HeadingIcon>
+              Pantau tumbuh
+            </h2>
             {lastMeasured ? (
               <>
                 <p className="type-small text-text-secondary">Hasil ukur kader, {formatDate(lastMeasured.measuredOn)}</p>
@@ -206,8 +214,13 @@ export async function BalitaHome({ profile }: { profile: Profile }) {
         </div>
 
         {tip && (
-          <Card tone="warm" className="flex flex-col gap-1 p-4 lg:col-span-2 lg:p-6">
-            <h2 className="type-title">Tips hari ini</h2>
+          <Card tone="sun" className="flex flex-col gap-1 p-4 lg:col-span-2 lg:p-6">
+            <h2 className="flex items-center gap-3 type-title">
+              <HeadingIcon tone="warm">
+                <Lightbulb />
+              </HeadingIcon>
+              Tips hari ini
+            </h2>
             <p className="type-body">{tip.text}</p>
             <p className="type-caption text-text-secondary">Sumber: {tip.source}</p>
             {tip.draft && <DraftNote />}

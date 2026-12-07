@@ -25,9 +25,15 @@ export function BottomNav() {
             key={href}
             href={href}
             aria-current={active ? "page" : undefined}
+            data-guide={`nav-${href.split("/").pop()}`}
             className={`flex min-h-16 flex-col items-center justify-center gap-1 ${active ? "type-label text-text-brand" : "type-small text-text-secondary"}`}
           >
-            <Icon aria-hidden className="size-6" />
+            <span
+              aria-hidden
+              className={`inline-flex h-8 w-14 items-center justify-center rounded-full transition-colors ${active ? "bg-bg-subtle" : ""}`}
+            >
+              <Icon className="size-6" />
+            </span>
             {label}
           </Link>
         );

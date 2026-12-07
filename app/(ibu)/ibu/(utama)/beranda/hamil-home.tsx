@@ -16,6 +16,8 @@ import { plateLinks } from "@/lib/isi-piringku";
 import { lessonsFor } from "@/lib/recommend";
 import { deleteReminder, toggleReminder } from "../../actions";
 import { AncReminderForm } from "./anc-reminder-form";
+import { HeadingIcon, Hero } from "@/components/ibu/hero";
+import { Bell } from "lucide-react";
 
 export async function HamilHome({ profile }: { profile: Profile }) {
   const date = today();
@@ -48,12 +50,9 @@ export async function HamilHome({ profile }: { profile: Profile }) {
     <>
       <BrandBar remindersHref="#pengingat" />
       <main className="flex flex-col gap-4 px-4 py-5 lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start lg:gap-6 lg:px-8 lg:py-8">
-        <div className="flex flex-col gap-1 lg:col-span-2">
-          <h1 className="type-heading-lg lg:type-hero">Halo, {profile.fullName}</h1>
-          <p className="type-body text-text-secondary">Jalur ibu hamil · 1000 Hari Pertama Kehidupan</p>
-        </div>
+        <Hero title={`Halo, ${profile.fullName}`} subtitle="Jalur ibu hamil · 1000 Hari Pertama Kehidupan" />
         <div className="flex flex-col gap-4 lg:gap-6">
-          <Card tone="warm" className="flex flex-col items-start gap-2 p-4 lg:p-6">
+          <Card guide="hamil-usia" tone="warm" className="flex flex-col items-start gap-2 p-4 lg:p-6">
             <p className="type-caption text-text-secondary">USIA KEHAMILAN</p>
             <h2 className="type-title">
               Minggu ke-{gestation.weeks} · Trimester {gestation.trimester}
@@ -65,7 +64,7 @@ export async function HamilHome({ profile }: { profile: Profile }) {
             {clinicalRules.pregnancy.provisional && <ProvisionalBadge>Perhitungan sementara</ProvisionalBadge>}
           </Card>
 
-          <section className="flex flex-col gap-3">
+          <section data-guide="hamil-materi" className="flex flex-col gap-3">
             <h2 className="type-title">Materi untuk trimester {gestation.trimester}</h2>
             {list.length === 0 && <p className="type-body text-text-secondary">Materi sedang disiapkan.</p>}
             <div className="grid gap-3 xl:grid-cols-2">
@@ -76,8 +75,13 @@ export async function HamilHome({ profile }: { profile: Profile }) {
           </section>
         </div>
         <div className="flex flex-col gap-4 lg:sticky lg:top-24 lg:gap-6">
-          <Card id="pengingat" className="flex flex-col gap-3 p-4 lg:p-5">
-            <h2 className="type-title">Pengingat hari ini</h2>
+          <Card id="pengingat" guide="hamil-pengingat" className="flex flex-col gap-3 p-4 lg:p-5">
+            <h2 className="flex items-center gap-3 type-title">
+              <HeadingIcon tone="sun">
+                <Bell />
+              </HeadingIcon>
+              Pengingat hari ini
+            </h2>
             {reminders.length === 0 && <p className="type-body text-text-secondary">Belum ada pengingat.</p>}
             {reminders.map((r) => {
               const done = r.type === "ttd" ? r.doneOn === date : r.doneOn !== null;

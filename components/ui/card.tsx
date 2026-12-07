@@ -4,6 +4,7 @@ const TONE = {
   surface: "border border-border-default bg-bg-surface",
   subtle: "bg-bg-subtle",
   warm: "bg-bg-warm",
+  sun: "bg-bg-sun",
 } as const;
 
 export function Card({
@@ -11,14 +12,17 @@ export function Card({
   className = "p-4",
   children,
   id,
+  guide,
 }: {
   tone?: keyof typeof TONE;
   className?: string;
   children: ReactNode;
   id?: string;
+  /** Penanda elemen untuk panduan bertahap (lib/guide.ts). */
+  guide?: string;
 }) {
   return (
-    <section id={id} className={`rounded-lg ${TONE[tone]} ${className}`}>
+    <section id={id} data-guide={guide} className={`rounded-lg ${TONE[tone]} ${className}`}>
       {children}
     </section>
   );
