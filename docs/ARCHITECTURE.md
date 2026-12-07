@@ -37,7 +37,9 @@ Dependensi lain: tanya pengguna dulu.
 
 ```
 app/
-  (auth)/masuk/page.tsx, daftar/page.tsx
+  page.tsx                             ← beranda publik (D-029); mulai/ = arahkan ke beranda sesuai peran
+  (auth)/masuk/page.tsx, daftar/page.tsx, lupa-sandi/, sandi-baru/, ganti-sandi/ (D-030)
+  auth/pulih/                          ← penerima tautan email atur ulang sandi (+ sesi/route.ts)
   (publik)/isi-piringku, sumber         ← halaman publik tanpa sesi dan tanpa DB (O-22, W10)
   (ibu)/ibu/layout.tsx                 ← guard role=ibu, bilah atas desktop; (utama)/layout.tsx = bilah bawah HP
        onboarding/, beranda/, belajar/, belajar/[slug]/, belajar/[slug]/kuis/,

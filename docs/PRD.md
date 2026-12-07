@@ -84,6 +84,9 @@ Benda fisik, bukan kode: puzzle piring, piring silikon, kartu panduan, dan QR. P
 - Foto resep asli menggantikan ikon bahan utama setelah tim menyediakan foto berlisensi jelas; daftar dan spesifikasi di `docs/FOTO-RESEP.md`.
 - Tautkan anak ke akun ibu (kader/bidan, lewat email) supaya hasil ukur tampil di aplikasi ibu (D-027). Diminta pengguna 8 Des 2026.
 - Admin: menu **Aktivitas** (`/kader/aktivitas`) berisi pengunjung, akun yang masuk, sesi, waktu aktif, halaman terpopuler, per hari, dan log per akun (D-028). Diminta pengguna 8 Des 2026.
+- Beranda publik di `/` dengan navbar Masuk/Daftar dan logo tim (D-029). Diminta pengguna 8 Des 2026.
+- Lupa kata sandi, ganti kata sandi (semua peran), dan admin kirim tautan atur sandi (D-030). Diminta pengguna 8 Des 2026.
+- Grafik di Laporan: sebaran kategori, tren 6 bulan, cakupan penimbangan (D-031). Diminta pengguna 8 Des 2026.
 - State kosong, loading, dan error di setiap halaman data.
 - Disclaimer "edukasi umum, bukan diagnosis" di halaman ibu; "bukan keputusan klinis" di skor prenatal.
 
