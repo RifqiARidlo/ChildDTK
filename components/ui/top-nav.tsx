@@ -27,6 +27,7 @@ export function TopNav() {
                 key={href}
                 href={href}
                 aria-current={active ? "page" : undefined}
+                data-guide={`nav-${href.split("/").pop()}`}
                 className={`inline-flex min-h-11 items-center rounded-sm px-4 ${active ? "bg-bg-subtle type-label text-action-primary" : "type-small text-text-primary hover:bg-bg-page"}`}
               >
                 {label}

@@ -64,7 +64,7 @@ export function FoodLogForm({
       {[...selected].map((key) => (
         <input key={key} type="hidden" name="keys" value={key} />
       ))}
-      <div className="flex flex-col gap-4 lg:rounded-lg lg:border lg:border-border-default lg:bg-bg-surface lg:p-6">
+      <div data-guide="catat-pilih" className="flex flex-col gap-4 lg:rounded-lg lg:border lg:border-border-default lg:bg-bg-surface lg:p-6">
         <p className="type-body text-text-secondary">
           Ketuk semua yang dimakan si kecil hari ini. Satu bahan cukup sekali.
         </p>

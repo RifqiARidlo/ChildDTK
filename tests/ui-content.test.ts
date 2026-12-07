@@ -1,4 +1,5 @@
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { getRecipe, recipes } from "@/lib/content";
 import { GUIDES } from "@/lib/guide";
@@ -12,21 +13,37 @@ function routeExists(href: string): boolean {
   return [`app/${group}/${area}/(utama)/${tail}/page.tsx`, `app/${group}/${area}/${tail}/page.tsx`].some((p) => existsSync(p));
 }
 
+const sources = (dir: string): string[] =>
+  readdirSync(dir, { recursive: true, encoding: "utf8" })
+    .filter((f) => f.endsWith(".tsx"))
+    .map((f) => readFileSync(join(dir, f), "utf8"));
+const ALL_TSX = [...sources("app"), ...sources("components")].join("\n");
+const NAV_TSX = ["components/ui/bottom-nav.tsx", "components/ui/sidebar-nav.tsx"]
+  .map((f) => readFileSync(f, "utf8"))
+  .join("\n");
+
+/** `nav-x` dibuat dari href menu; selain itu harus ada atribut `guide="x"`/`data-guide="x"` di kode. */
+function targetExists(target: string): boolean {
+  if (target.startsWith("nav-")) return new RegExp(`"/(ibu|kader)/${target.slice(4)}"`).test(NAV_TSX);
+  return ALL_TSX.includes(`guide="${target}"`);
+}
+
 describe("panduan pengguna", () => {
-  it.each(Object.entries(GUIDES))("%s: langkah lengkap dan tautan valid", (_kind, steps) => {
+  it.each(Object.entries(GUIDES))("%s: halaman dan elemen sorotan ada", (_kind, steps) => {
     expect(steps.length).toBeGreaterThanOrEqual(5);
-    expect(new Set(steps.map((s) => s.title)).size).toBe(steps.length);
+    expect(steps[0]?.target).toBeUndefined();
+    expect(steps.at(-1)?.target).toBe("panduan");
     for (const s of steps) {
-      if (s.href) expect(routeExists(s.href), s.href).toBe(true);
-      expect(Boolean(s.href)).toBe(Boolean(s.cta));
+      if (s.page) expect(routeExists(s.page), s.page).toBe(true);
+      if (s.target) expect(targetExists(s.target), s.target).toBe(true);
     }
   });
   it("ANC hanya untuk bidan dan admin; Kelola akun hanya admin", () => {
-    const hrefs = (kind: keyof typeof GUIDES) => GUIDES[kind].map((s) => s.href);
-    expect(hrefs("kader")).not.toContain("/kader/anc");
-    expect(hrefs("bidan")).toContain("/kader/anc");
-    expect(hrefs("bidan")).not.toContain("/kader/akun");
-    expect(hrefs("admin")).toContain("/kader/akun");
+    const pages = (kind: keyof typeof GUIDES) => GUIDES[kind].map((s) => s.page);
+    expect(pages("kader")).not.toContain("/kader/anc");
+    expect(pages("bidan")).toContain("/kader/anc");
+    expect(pages("bidan")).not.toContain("/kader/akun");
+    expect(pages("admin")).toContain("/kader/akun");
   });
 });
 

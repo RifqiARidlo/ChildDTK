@@ -40,6 +40,7 @@ export function SidebarNav({ canSeeAnc, isAdmin }: { canSeeAnc: boolean; isAdmin
             key={href}
             href={href}
             aria-current={active ? "page" : undefined}
+            data-guide={`nav-${href.split("/").pop()}`}
             className={`${base} ${active ? "bg-bg-subtle type-label text-action-primary" : "type-small text-text-primary hover:bg-bg-page"}`}
           >
             <Icon aria-hidden className="size-5" />

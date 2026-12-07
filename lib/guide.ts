@@ -1,7 +1,10 @@
-/** Isi panduan pengguna per peran. Teks saja; ikon dipetakan di komponen. */
+/**
+ * Isi panduan bertahap per peran. Setiap langkah menyorot elemen nyata di layar
+ * (`target` = nilai atribut `data-guide`) di halaman `page`; panduan berpindah halaman sendiri.
+ * Langkah tanpa `target` tampil di tengah layar.
+ */
 export type GuideIcon =
   | "sprout"
-  | "home"
   | "book"
   | "utensils"
   | "notebook"
@@ -15,149 +18,164 @@ export type GuideIcon =
   | "clipboard"
   | "report"
   | "userCog"
-  | "help";
+  | "help"
+  | "salad";
 
-export type GuideStep = { icon: GuideIcon; title: string; body: string; href?: string; cta?: string };
+export type GuideStep = { icon: GuideIcon; title: string; body: string; page?: string; target?: string };
 export type GuideKind = "ibu-balita" | "ibu-hamil" | "kader" | "bidan" | "admin";
 
-const DONE: GuideStep = {
+const IBU_DONE: GuideStep = {
   icon: "help",
-  title: "Siap mulai",
-  body: "Panduan ini bisa dibuka lagi kapan saja lewat tombol \"Panduan\". Semua isi aplikasi adalah edukasi umum, bukan diagnosis.",
+  title: "Panduan bisa dibuka lagi",
+  body: "Tekan tombol \"Panduan\" ini kapan saja untuk melihat penjelasan fitur lagi. Isi aplikasi adalah edukasi umum, bukan diagnosis.",
+  page: "/ibu/beranda",
+  target: "panduan",
 };
 
 const IBU_BALITA: GuideStep[] = [
   {
     icon: "sprout",
     title: "Selamat datang di SapaTumbuh",
-    body: "Teman belajar gizi untuk si kecil: materi singkat, resep MP-ASI dari bahan lokal, catatan makan, dan hasil timbang dari Posyandu.",
-  },
-  {
-    icon: "home",
-    title: "Beranda",
-    body: "Semua ringkasan ada di sini: materi yang perlu dilanjutkan, skor makan hari ini, hasil ukur terakhir, dan tips harian.",
-    href: "/ibu/beranda",
-    cta: "Buka Beranda",
+    body: "Teman belajar gizi untuk si kecil. Ikuti panduan singkat ini untuk mengenal tiap fitur; bagian yang dibahas akan disorot.",
   },
   {
     icon: "book",
-    title: "Belajar 3 menit",
-    body: "Tiap materi berisi 4 kartu pendek lalu kuis 3 soal. Lulus bila 2 soal benar, dan boleh diulang. Isinya menyesuaikan usia si kecil.",
-    href: "/ibu/belajar",
-    cta: "Buka Belajar",
+    title: "Lanjutkan belajar",
+    body: "Materi berikutnya sesuai usia si kecil. Tiap materi 4 kartu pendek lalu kuis 3 soal, sekitar 3 menit.",
+    page: "/ibu/beranda",
+    target: "beranda-belajar",
   },
   {
-    icon: "utensils",
-    title: "Resep MP-ASI",
-    body: "Pilih usia anak dan bahan yang ada di rumah. Resep dengan lauk hewani muncul paling atas.",
-    href: "/ibu/resep",
-    cta: "Buka Resep",
-  },
-  {
-    icon: "notebook",
-    title: "Catat makan",
-    body: "Ketuk makanan yang dimakan si kecil hari ini. Aplikasi menghitung berapa dari 8 kelompok pangan yang sudah terpenuhi (target minimal 5) dan memberi saran.",
-    href: "/ibu/catat",
-    cta: "Buka Catat",
+    icon: "salad",
+    title: "Keragaman pangan hari ini",
+    body: "Berapa dari 8 kelompok pangan yang sudah dimakan si kecil hari ini. Targetnya minimal 5, lengkap dengan saran makan berikutnya.",
+    page: "/ibu/beranda",
+    target: "beranda-keragaman",
   },
   {
     icon: "chart",
     title: "Pantau tumbuh",
-    body: "Hasil timbang dan ukur dari kader Posyandu muncul di beranda, lengkap dengan grafik. Ada pertanyaan? Tanyakan ke kader atau bidan.",
-    href: "/ibu/tumbuh",
-    cta: "Buka Pantau tumbuh",
+    body: "Hasil timbang dan ukur dari kader Posyandu muncul di sini, beserta grafiknya. Ada pertanyaan? Tanyakan ke kader atau bidan.",
+    page: "/ibu/beranda",
+    target: "beranda-tumbuh",
   },
-  DONE,
+  {
+    icon: "book",
+    title: "Menu Belajar",
+    body: "Semua materi dikelompokkan per tahap usia. Kuis boleh diulang kapan saja.",
+    page: "/ibu/belajar",
+    target: "nav-belajar",
+  },
+  {
+    icon: "utensils",
+    title: "Cari resep MP-ASI",
+    body: "Pilih usia anak dan ketuk bahan yang ada di rumah. Resep dengan lauk hewani tampil paling atas.",
+    page: "/ibu/resep",
+    target: "resep-filter",
+  },
+  {
+    icon: "notebook",
+    title: "Catat makan",
+    body: "Ketuk makanan yang dimakan si kecil hari ini, lalu simpan. Skor keragaman di beranda ikut diperbarui.",
+    page: "/ibu/catat",
+    target: "catat-pilih",
+  },
+  IBU_DONE,
 ];
 
 const IBU_HAMIL: GuideStep[] = [
   {
     icon: "sprout",
     title: "Selamat datang di SapaTumbuh",
-    body: "Teman belajar gizi selama hamil: usia kehamilan, pengingat, materi per trimester, dan Isi Piringku.",
+    body: "Teman belajar gizi selama hamil. Ikuti panduan singkat ini; bagian yang dibahas akan disorot.",
   },
   {
     icon: "baby",
     title: "Usia kehamilan",
-    body: "Beranda menghitung usia kehamilan dan perkiraan lahir dari HPHT yang Ibu isi. Angkanya perkiraan; ikuti hasil pemeriksaan bidan.",
-    href: "/ibu/beranda",
-    cta: "Buka Beranda",
+    body: "Dihitung dari HPHT yang Ibu isi, lengkap dengan perkiraan lahir. Angkanya perkiraan; ikuti hasil pemeriksaan bidan.",
+    page: "/ibu/beranda",
+    target: "hamil-usia",
+  },
+  {
+    icon: "book",
+    title: "Materi per trimester",
+    body: "Materi singkat dengan kuis 3 soal, dipilih sesuai trimester Ibu. Yang disarankan diberi tanda.",
+    page: "/ibu/beranda",
+    target: "hamil-materi",
   },
   {
     icon: "bell",
     title: "Pengingat TTD dan periksa hamil",
-    body: "Tandai tablet tambah darah setiap hari dan atur tanggal periksa kehamilan (ANC). Pengingat tampil di beranda.",
-    href: "/ibu/beranda",
-    cta: "Lihat pengingat",
-  },
-  {
-    icon: "book",
-    title: "Belajar per trimester",
-    body: "Materi singkat dengan kuis 3 soal, dipilih sesuai trimester Ibu.",
-    href: "/ibu/belajar",
-    cta: "Buka Belajar",
+    body: "Tandai tablet tambah darah setiap hari dan atur tanggal periksa kehamilan (ANC) berikutnya.",
+    page: "/ibu/beranda",
+    target: "hamil-pengingat",
   },
   {
     icon: "utensils",
-    title: "Isi Piringku dan resep",
-    body: "Ketuk bagian piring di beranda untuk membuka materinya. Resep MP-ASI bisa dipelajari dari sekarang untuk si kecil nanti.",
-    href: "/ibu/resep",
-    cta: "Buka Resep",
+    title: "Resep MP-ASI",
+    body: "Resep dari bahan lokal untuk si kecil nanti. Bisa dipelajari dari sekarang.",
+    page: "/ibu/resep",
+    target: "resep-filter",
   },
-  DONE,
+  IBU_DONE,
 ];
 
 const STAFF = (extra: GuideStep[]): GuideStep[] => [
   {
     icon: "sprout",
     title: "Selamat datang, petugas Posyandu",
-    body: "SapaTumbuh menghitung z-score WHO dan kategori Permenkes 2/2020 dari BB dan TB/PB, lalu memberi peringatan dini. Semua data di demo ini fiktif.",
+    body: "SapaTumbuh menghitung z-score WHO dan kategori Permenkes 2/2020 dari BB dan TB/PB, lalu memberi peringatan dini. Data di demo ini fiktif.",
   },
   {
     icon: "calendar",
-    title: "Hari ini",
-    body: "Daftar anak di Posyandu Anda beserta status hari ini. Tombol \"Ukur\" muncul untuk anak yang belum diukur. Gunakan filter untuk melihat yang perlu perhatian.",
-    href: "/kader/hari-ini",
-    cta: "Buka Hari ini",
+    title: "Ringkasan hari ini",
+    body: "Jumlah anak terdaftar, sudah diukur, perlu perhatian, dan belum diukur. Klik kartu untuk menyaring daftar di bawahnya.",
+    page: "/kader/hari-ini",
+    target: "kader-ringkasan",
   },
   {
     icon: "ruler",
-    title: "Ukur dan lihat hasil",
-    body: "Isi BB, PB/TB, dan posisi ukur (berbaring/berdiri). Hasil menampilkan kategori + z-score tiap indikator, grafik pertumbuhan, dan peringatan yang terpicu.",
-    href: "/kader/anak",
-    cta: "Pilih anak",
+    title: "Antrean dan hasil ukur",
+    body: "Tekan \"Ukur\" lalu isi BB, PB/TB, dan posisi ukur. Hasil menampilkan kategori + z-score tiap indikator dan peringatan yang terpicu.",
+    page: "/kader/hari-ini",
+    target: "kader-antrean",
+  },
+  {
+    icon: "users",
+    title: "Daftar anak",
+    body: "Tambah anak baru, cari nama, buka riwayat dan grafik, serta isi kuesioner praktik makan untuk rekomendasi konseling.",
+    page: "/kader/anak",
+    target: "nav-anak",
   },
   {
     icon: "alert",
     title: "Peringatan dini",
-    body: "Urut dari Bahaya, Risiko, lalu Waspada. Setiap peringatan menyebut aturan, angka, dan saran tindakan. Tandai \"ditindaklanjuti\" dengan catatan. Label \"ambang sementara\" berarti angkanya belum tervalidasi.",
-    href: "/kader/peringatan",
-    cta: "Buka Peringatan",
-  },
-  {
-    icon: "users",
-    title: "Daftar anak dan praktik makan",
-    body: "Tambah anak baru, cari nama, dan isi kuesioner praktik makan untuk mendapat rekomendasi konseling beserta sumbernya.",
-    href: "/kader/anak",
-    cta: "Buka Daftar anak",
+    body: "Urut dari Bahaya, Risiko, lalu Waspada; tiap peringatan menyebut aturan, angka, dan saran. Label \"ambang sementara\" berarti angkanya belum tervalidasi.",
+    page: "/kader/peringatan",
+    target: "nav-peringatan",
   },
   {
     icon: "report",
     title: "Laporan bulanan",
-    body: "Ringkasan jumlah anak per kategori status gizi dan peringatan terbuka. Unduh CSV untuk dibuka di Excel.",
-    href: "/kader/laporan",
-    cta: "Buka Laporan",
+    body: "Jumlah anak per kategori status gizi dan peringatan terbuka. Unduh CSV untuk dibuka di Excel.",
+    page: "/kader/laporan",
+    target: "nav-laporan",
   },
   ...extra,
-  DONE,
+  {
+    icon: "help",
+    title: "Panduan bisa dibuka lagi",
+    body: "Tekan tombol \"Panduan\" ini kapan saja untuk mengulang penjelasan fitur.",
+    target: "panduan",
+  },
 ];
 
 const ANC: GuideStep = {
   icon: "clipboard",
   title: "ANC dan skor risiko prenatal",
-  body: "Khusus bidan: isi kunjungan ANC. Setiap faktor risiko tampil dengan nilai, ambang, dan sumbernya. Skor ini bukan keputusan klinis.",
-  href: "/kader/anc",
-  cta: "Buka ANC",
+  body: "Khusus bidan: isi kunjungan ANC. Tiap faktor risiko tampil dengan nilai, ambang, dan sumbernya. Skor ini bukan keputusan klinis.",
+  page: "/kader/anc",
+  target: "nav-anc",
 };
 
 export const GUIDES: Record<GuideKind, GuideStep[]> = {
@@ -171,12 +189,12 @@ export const GUIDES: Record<GuideKind, GuideStep[]> = {
       icon: "userCog",
       title: "Kelola akun",
       body: "Khusus admin: buat akun kader, bidan, ibu, atau admin lain, lalu atur peran dan Posyandu-nya.",
-      href: "/kader/akun",
-      cta: "Buka Kelola akun",
+      page: "/kader/akun",
+      target: "nav-akun",
     },
   ]),
 };
 
 /** Kunci localStorage: panduan tampil otomatis sekali per akun per perangkat. Naikkan versi bila isi berubah besar. */
-export const guideStorageKey = (userId: string, kind: GuideKind) => `sapatumbuh:panduan:v1:${kind}:${userId}`;
+export const guideStorageKey = (userId: string, kind: GuideKind) => `sapatumbuh:panduan:v2:${kind}:${userId}`;
 export const GUIDE_OPEN_EVENT = "sapatumbuh:panduan";

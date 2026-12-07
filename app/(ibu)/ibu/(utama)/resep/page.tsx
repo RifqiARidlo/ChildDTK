@@ -52,7 +52,7 @@ export default async function RecipesPage({ searchParams }: { searchParams: Prom
     <>
       <TitleBar title="Resep MP-ASI" subtitle="Pangan lokal, sesuai usia si kecil dan bahan yang ada di rumah." />
       <main className="flex flex-col gap-4 px-4 py-4 lg:grid lg:grid-cols-[320px_minmax(0,1fr)] lg:items-start lg:gap-8 lg:px-8 lg:py-6">
-        <div className="flex flex-col gap-4 lg:sticky lg:top-24 lg:rounded-lg lg:border lg:border-border-default lg:bg-bg-surface lg:p-5">
+        <div data-guide="resep-filter" className="flex flex-col gap-4 lg:sticky lg:top-24 lg:rounded-lg lg:border lg:border-border-default lg:bg-bg-surface lg:p-5">
           <form
             role="search"
             className="flex min-h-12 items-center gap-2 rounded-sm border border-border-strong bg-bg-surface px-4"
