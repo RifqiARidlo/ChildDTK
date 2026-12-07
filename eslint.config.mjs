@@ -7,5 +7,5 @@ export default defineConfig([
   ...nextTs,
   { rules: { "no-console": "error", "@typescript-eslint/no-explicit-any": "error" } },
   { files: ["scripts/**"], rules: { "no-console": "off" } },
-  globalIgnores([".next/**", "out/**", "coverage/**", "next-env.d.ts", "drizzle/**"]),
+  globalIgnores([".next/**", "out/**", "coverage/**", "next-env.d.ts", "drizzle/**", "tools/figma-*/**"]),
 ]);

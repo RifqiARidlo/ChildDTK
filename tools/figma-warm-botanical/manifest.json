@@ -1,0 +1,13 @@
+{
+  "name": "GSM K2: Warm Botanical Green",
+  "id": "gsm-k2-warm-botanical-local",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] },
+  "menu": [
+    { "name": "1. Cek dulu (tidak mengubah apa pun)", "command": "cek" },
+    { "name": "2. Terapkan palet Warm Botanical Green", "command": "terapkan" }
+  ]
+}
