@@ -58,7 +58,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
     { value: rows.length, label: "Anak terdaftar", tone: "text-action-primary", bg: "bg-bg-subtle", Icon: Users, filter: "semua" },
     { value: measured.length, label: "Sudah diukur", tone: "text-status-normal-fg", bg: "bg-status-normal-bg", Icon: CircleCheck, filter: "semua" },
     { value: attention.length, label: "Perlu perhatian", tone: "text-status-bahaya-fg", bg: "bg-status-bahaya-bg", Icon: TriangleAlert, filter: "perhatian" },
-    { value: rows.length - measured.length, label: "Belum diukur", tone: "text-status-waspada-fg", bg: "bg-bg-sun", Icon: Ruler, filter: "belum" },
+    { value: rows.length - measured.length, label: "Belum diukur", tone: "text-text-secondary", bg: "bg-bg-warm", Icon: Ruler, filter: "belum" },
   ];
   const progress = rows.length ? Math.round((measured.length / rows.length) * 100) : 0;
 

@@ -1,29 +1,29 @@
 @import "tailwindcss";
 
-/* Token GSM v2 (Figma node 52:2), hijau disegarkan atas permintaan pengguna 7 Des 2026 (D-023).
-   Semua pasangan teks lolos WCAG AA. Satu-satunya tempat hex/px mentah. */
+/* Token GSM v2 (Figma node 52:2), palet "Warm Botanical Green" (D-024, 7 Des 2026).
+   Semua pasangan teks lolos WCAG AA; accent-* hanya untuk ilustrasi/fill, bukan teks.
+   Token status gizi (Permenkes 2/2020) tidak diubah. Satu-satunya tempat hex/px mentah. */
 @theme {
   --color-*: initial;
   --color-transparent: transparent;
-  --color-bg-page: #f3faf6;
+  --color-bg-page: #f7faf7;
   --color-bg-surface: #ffffff;
-  --color-bg-subtle: #dcf5e8;
-  --color-bg-warm: #ffe8d9;
-  --color-bg-sun: #fff4d1;
-  --color-text-primary: #1f2d3d;
-  --color-text-secondary: #5b6b7a;
-  --color-text-brand: #047857;
+  --color-bg-subtle: #e4f1e8;
+  --color-bg-warm: #f8f3e8;
+  --color-text-primary: #1a2620;
+  --color-text-secondary: #53665c;
+  --color-text-brand: #247150;
   --color-text-on-primary: #ffffff;
-  --color-border-default: #d5dde5;
-  --color-border-strong: #7b8a99;
-  --color-border-brand: #059669;
-  --color-action-primary: #047857;
-  --color-action-primary-hover: #065f46;
-  --color-accent-highlight: #fbbf24;
-  --color-accent-warm: #f97316;
-  --color-hero-from: #065f46;
-  --color-hero-to: #047857;
-  --color-text-on-hero: #d1fae5;
+  --color-border-default: #d4e0d8;
+  --color-border-strong: #768a7f;
+  --color-border-brand: #247150;
+  --color-action-primary: #1d5c42;
+  --color-action-primary-hover: #247150;
+  --color-accent-highlight: #67b98a;
+  --color-accent-warm: #d9896c;
+  --color-hero-from: #1d5c42;
+  --color-hero-to: #247150;
+  --color-text-on-hero: #e4f1e8;
   --color-status-normal-fg: #2e7d32;
   --color-status-normal-bg: #e8f5e9;
   --color-status-waspada-fg: #9a5b00;
@@ -124,7 +124,7 @@
 @utility spotlight {
   box-shadow:
     0 0 0 3px var(--color-accent-highlight),
-    0 0 0 200vmax rgb(15 23 42 / 0.6);
+    0 0 0 200vmax rgb(26 38 32 / 0.6);
   transition:
     left 250ms ease,
     top 250ms ease,

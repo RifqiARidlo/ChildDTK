@@ -17,8 +17,9 @@ export function Hero({ title, subtitle, children }: { title: string; subtitle: s
 }
 
 /** Ikon kecil berwarna di depan judul kartu. */
-export function HeadingIcon({ tone, children }: { tone: "sun" | "info" | "warm" | "mint"; children: ReactNode }) {
-  const bg = { sun: "bg-bg-sun text-status-waspada-fg", info: "bg-status-info-bg text-status-info-fg", warm: "bg-bg-warm text-status-risiko-fg", mint: "bg-bg-subtle text-action-primary" }[tone];
+export function HeadingIcon({ tone, children }: { tone: "oat" | "mint"; children: ReactNode }) {
+  // Bukan warna status gizi, supaya ikon hiasan tidak terbaca sebagai status.
+  const bg = { oat: "bg-bg-warm text-accent-warm", mint: "bg-bg-subtle text-text-brand" }[tone];
   return (
     <span aria-hidden className={`inline-flex size-9 shrink-0 items-center justify-center rounded-sm [&>svg]:size-5 ${bg}`}>
       {children}

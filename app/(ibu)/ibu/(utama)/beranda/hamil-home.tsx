@@ -77,7 +77,7 @@ export async function HamilHome({ profile }: { profile: Profile }) {
         <div className="flex flex-col gap-4 lg:sticky lg:top-24 lg:gap-6">
           <Card id="pengingat" guide="hamil-pengingat" className="flex flex-col gap-3 p-4 lg:p-5">
             <h2 className="flex items-center gap-3 type-title">
-              <HeadingIcon tone="sun">
+              <HeadingIcon tone="oat">
                 <Bell />
               </HeadingIcon>
               Pengingat hari ini

@@ -4,7 +4,6 @@ const TONE = {
   surface: "border border-border-default bg-bg-surface",
   subtle: "bg-bg-subtle",
   warm: "bg-bg-warm",
-  sun: "bg-bg-sun",
 } as const;
 
 export function Card({

@@ -7,9 +7,9 @@ import { PLATE_PARTS, type PlateLinks, type PlatePartKey } from "@/lib/isi-pirin
 
 const STYLE: Record<PlatePartKey, { fill: string; dot: string }> = {
   pokok: { fill: "fill-accent-highlight", dot: "bg-accent-highlight" },
-  sayur: { fill: "fill-text-brand", dot: "bg-text-brand" },
+  sayur: { fill: "fill-action-primary", dot: "bg-action-primary" },
   lauk: { fill: "fill-accent-warm", dot: "bg-accent-warm" },
-  buah: { fill: "fill-bg-warm", dot: "bg-bg-warm" },
+  buah: { fill: "fill-border-strong", dot: "bg-border-strong" },
 };
 
 function slice(from: number, to: number): string {
