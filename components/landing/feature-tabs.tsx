@@ -39,12 +39,12 @@ const TABS = [
   },
 ] as const;
 
-/** Warna kotak ikon bergantian (hiasan): hijau, oat, terakota, mint. */
+/** Warna kotak ikon bergantian (hiasan): hijau, laut, plum, zaitun. */
 const TILE = [
   "bg-bg-subtle text-action-primary",
-  "bg-bg-warm text-accent-warm",
-  "bg-plate-lauk text-plate-fish",
-  "bg-plate-buah text-plate-orange",
+  "bg-bg-sea text-accent-sea",
+  "bg-bg-plum text-accent-plum",
+  "bg-bg-olive text-accent-olive",
 ];
 
 /** Tab fitur (pola ARIA tabs: panah kiri/kanan berpindah tab). */
@@ -57,10 +57,20 @@ export function FeatureTabs() {
     setActive(next);
     refs.current[next]?.focus();
   };
-  const tab = TABS[active]!;
   return (
     <div className="flex flex-col gap-6">
-      <div role="tablist" aria-label="Fitur per pengguna" className="inline-flex self-start rounded-full bg-bg-subtle p-1" onKeyDown={onKey}>
+      <div
+        role="tablist"
+        aria-label="Fitur per pengguna"
+        className="relative grid grid-cols-2 self-start rounded-full bg-bg-subtle p-1"
+        onKeyDown={onKey}
+      >
+        {/* Pil aktif yang bergeser halus di belakang tombol tab (lebar tab sama, jadi cukup translateX). */}
+        <span
+          aria-hidden
+          style={{ transform: `translateX(${active * 100}%)` }}
+          className="absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-action-primary shadow-card transition-transform duration-300 ease-out motion-reduce:transition-none"
+        />
         {TABS.map((t, i) => (
           <button
             key={t.key}
@@ -73,26 +83,41 @@ export function FeatureTabs() {
             aria-controls={`panel-${t.key}`}
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
-            className={`min-h-11 rounded-full px-5 type-label transition-colors ${i === active ? "bg-action-primary text-text-on-primary" : "text-action-primary hover:bg-bg-surface"}`}
+            className={`relative min-h-11 rounded-full px-5 type-label transition-colors duration-300 ${i === active ? "text-text-on-primary" : "text-action-primary"}`}
           >
             {t.label}
           </button>
         ))}
       </div>
-      <div role="tabpanel" id={`panel-${tab.key}`} aria-labelledby={`tab-${tab.key}`} key={tab.key} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {tab.items.map(({ Icon, title, body }, i) => (
-          <div
-            key={title}
-            style={{ animationDelay: `${i * 50}ms` }}
-            className="flex flex-col gap-2 rounded-lg border border-border-default bg-bg-surface p-5 shadow-card transition hover:-translate-y-1 hover:border-border-brand hover:shadow-lift animate-rise-in motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-          >
-            <span className={`inline-flex size-11 items-center justify-center rounded-md ${TILE[i % TILE.length]}`}>
-              <Icon aria-hidden className="size-6" />
-            </span>
-            <h3 className="type-title">{title}</h3>
-            <p className="type-small text-text-secondary">{body}</p>
-          </div>
-        ))}
+      <div className="overflow-hidden">
+        <div
+          style={{ transform: `translateX(-${active * 100}%)` }}
+          className="flex transition-transform duration-500 ease-out motion-reduce:transition-none"
+        >
+          {TABS.map((tab, t) => (
+            <div
+              key={tab.key}
+              role="tabpanel"
+              id={`panel-${tab.key}`}
+              aria-labelledby={`tab-${tab.key}`}
+              inert={t !== active}
+              className={`grid w-full shrink-0 gap-4 p-1 transition-opacity duration-500 sm:grid-cols-2 lg:grid-cols-3 ${t === active ? "opacity-100" : "opacity-0"}`}
+            >
+              {tab.items.map(({ Icon, title, body }, i) => (
+                <div
+                  key={title}
+                  className="flex flex-col gap-2 rounded-lg border border-border-default bg-bg-surface p-5 shadow-card transition hover:-translate-y-1 hover:border-border-brand hover:shadow-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                >
+                  <span className={`inline-flex size-11 items-center justify-center rounded-md ${TILE[i % TILE.length]}`}>
+                    <Icon aria-hidden className="size-6" />
+                  </span>
+                  <h3 className="type-title">{title}</h3>
+                  <p className="type-small text-text-secondary">{body}</p>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

@@ -4,6 +4,7 @@ import { IsiPiringku } from "@/components/ibu/isi-piringku";
 import { FeatureTabs } from "@/components/landing/feature-tabs";
 import { RecoveryRedirect } from "@/components/landing/recovery-redirect";
 import { SiteNav } from "@/components/landing/site-nav";
+import { SITE_LINKS } from "@/components/landing/site-links";
 import { BrandMark } from "@/components/ui/brand-mark";
 import { ButtonLink } from "@/components/ui/button";
 import { APP_NAME } from "@/config/app";
@@ -12,6 +13,14 @@ import { foodItems, lessons, recipes, sourceDocs } from "@/lib/content";
 import { plateExamples } from "@/lib/isi-piringku";
 
 export const metadata = { title: { absolute: `${APP_NAME} · Gizi ibu dan anak` } };
+
+/** Warna nomor langkah bergantian (hiasan). */
+const STEP_TONES = [
+  "bg-action-primary text-text-on-primary",
+  "bg-accent-sea text-text-on-primary",
+  "bg-accent-plum text-text-on-primary",
+  "bg-accent-olive text-text-on-primary",
+];
 
 const STEPS = [
   { Icon: Sprout, title: "Daftar sebagai ibu", body: "Isi data anak atau HPHT. Gratis, cukup dengan email." },
@@ -112,7 +121,7 @@ export default async function LandingPage() {
             {STEPS.map(({ Icon, title, body }, i) => (
               <li key={title} className="relative flex flex-col gap-2 rounded-lg border border-border-default bg-bg-surface p-5 shadow-card">
                 <span className="flex items-center gap-3">
-                  <span className={`inline-flex size-9 items-center justify-center rounded-full type-label ${i % 2 ? "bg-accent-warm text-text-primary" : "bg-action-primary text-text-on-primary"}`}>
+                  <span className={`inline-flex size-9 items-center justify-center rounded-full type-label ${STEP_TONES[i % STEP_TONES.length]}`}>
                     {i + 1}
                   </span>
                   <Icon aria-hidden className="size-6 text-text-brand" />
@@ -153,15 +162,11 @@ export default async function LandingPage() {
             Edukasi umum, bukan diagnosis. Konsultasikan ke tenaga kesehatan. Semua data contoh di demo ini fiktif.
           </p>
           <nav aria-label="Tautan bawah" className="flex flex-wrap gap-4">
-            <Link href="/isi-piringku" className="inline-flex min-h-11 items-center type-small text-action-primary">
-              Isi Piringku
-            </Link>
-            <Link href="/sumber" className="inline-flex min-h-11 items-center type-small text-action-primary">
-              Sumber
-            </Link>
-            <Link href="/masuk" className="inline-flex min-h-11 items-center type-small text-action-primary">
-              Masuk
-            </Link>
+            {SITE_LINKS.map((l) => (
+              <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center type-small text-action-primary">
+                {l.label}
+              </Link>
+            ))}
           </nav>
         </div>
       </footer>
@@ -195,7 +200,7 @@ function HeroPreview() {
           <span className="rounded-full bg-status-normal-bg px-3 py-1 type-label text-status-normal-fg">Normal · −0,82 SD</span>
         </div>
         <div className="flex items-center gap-3 rounded-md border border-border-default p-3">
-          <span className="inline-flex size-12 items-center justify-center rounded-md bg-bg-warm text-accent-warm">
+          <span className="inline-flex size-12 items-center justify-center rounded-md bg-bg-plum text-accent-plum">
             <UtensilsCrossed className="size-6" />
           </span>
           <div>
