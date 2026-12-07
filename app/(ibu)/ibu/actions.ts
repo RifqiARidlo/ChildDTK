@@ -14,6 +14,7 @@ import { activePregnancy, CHILD_COOKIE, getMyChild } from "@/lib/db/queries/ibu"
 import { children, foodLogs, lessonProgress, pregnancies, profiles, reminders } from "@/lib/db/schema";
 import { ageMonths, daysBetween } from "@/lib/domain/age";
 import { formValues, invalid, zDate, zId, zName, type FormState } from "@/lib/form";
+import { parseCustomFood } from "@/lib/domain/custom-food";
 
 async function rememberChild(childId: string) {
   (await cookies()).set(CHILD_COOKIE, childId, {
@@ -146,7 +147,9 @@ export async function submitQuiz(input: unknown): Promise<QuizResult> {
 
 const foodSchema = z.object({
   childId: zId,
-  keys: z.array(z.string().refine((key) => Boolean(getFood(key)), { message: "Bahan tidak dikenal." })).max(300),
+  keys: z
+    .array(z.string().refine((key) => Boolean(getFood(key) ?? parseCustomFood(key)), { message: "Bahan tidak dikenal." }))
+    .max(300),
 });
 
 export async function saveFoodLog(_prev: FormState, data: FormData): Promise<FormState> {

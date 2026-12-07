@@ -9,6 +9,7 @@ import { ChipButton } from "@/components/ui/chip";
 import { SegmentBar } from "@/components/ui/progress-bar";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { clinicalRules } from "@/config/clinical-rules";
+import { CUSTOM_GROUPS, CUSTOM_NAME_MAX, customFoodKey, parseCustomFood, type CustomFood } from "@/lib/domain/custom-food";
 import { computeMdd, FOOD_GROUPS, type FoodGroupId } from "@/lib/domain/mdd";
 import { EMPTY_STATE } from "@/lib/form-state";
 import { pickSuggestion } from "@/lib/suggest";
@@ -31,7 +32,13 @@ export function FoodLogForm({
   const [state, action] = useActionState(saveFoodLog, EMPTY_STATE);
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set(initial));
   const [showAll, setShowAll] = useState(false);
-  const eaten = foods.filter((f) => selected.has(f.key));
+  const [custom, setCustom] = useState<CustomFood[]>(() =>
+    initial.map(parseCustomFood).filter((f): f is CustomFood => f !== null),
+  );
+  const [newName, setNewName] = useState("");
+  const [newGroup, setNewGroup] = useState<FoodGroupId>(CUSTOM_GROUPS[0]!);
+  const [addError, setAddError] = useState<string | null>(null);
+  const eaten = [...foods, ...custom].filter((f) => selected.has(f.key));
   const mdd = computeMdd(eaten);
   const suggestion = pickSuggestion(mdd, foods, new Set(recipeFoods));
   const visible = foods.filter((f) => showAll || f.featured || selected.has(f.key));
@@ -44,7 +51,20 @@ export function FoodLogForm({
     if (!next.delete(key)) next.add(key);
     setSelected(next);
   };
-  const chip = (f: Food) => (
+  const addCustom = () => {
+    const existing = foods.find((f) => f.name.toLowerCase() === newName.trim().toLowerCase());
+    const key = existing?.key ?? customFoodKey(newGroup, newName);
+    if (!key) {
+      setAddError(`Tulis nama makanan 2–${CUSTOM_NAME_MAX} huruf, tanpa simbol khusus.`);
+      return;
+    }
+    const parsed = parseCustomFood(key);
+    if (parsed && !custom.some((c) => c.key === key)) setCustom([...custom, parsed]);
+    setSelected(new Set(selected).add(key));
+    setNewName("");
+    setAddError(null);
+  };
+  const chip = (f: Food | CustomFood) => (
     <ChipButton
       key={f.key}
       state={selected.has(f.key) ? "selected" : "default"}
@@ -83,6 +103,67 @@ export function FoodLogForm({
             )}
           </div>
         )}
+        {custom.length > 0 && (
+          <fieldset className="flex flex-col gap-2">
+            <legend className="mb-2 type-label text-text-secondary">Makanan yang Ibu tambahkan</legend>
+            <div className="flex flex-wrap gap-2">{custom.map(chip)}</div>
+          </fieldset>
+        )}
+        <fieldset className="flex flex-col gap-2 rounded-md bg-bg-page p-3">
+          <legend className="sr-only">Tambah makanan yang tidak ada di daftar</legend>
+          <p className="type-label">Tidak ada di daftar? Tulis sendiri</p>
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <label htmlFor="makanan-lain" className="sr-only">
+              Nama makanan
+            </label>
+            <input
+              id="makanan-lain"
+              value={newName}
+              maxLength={CUSTOM_NAME_MAX}
+              onChange={(e) => setNewName(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  addCustom();
+                }
+              }}
+              placeholder="Contoh: ikan tongkol, buah naga"
+              aria-invalid={addError ? true : undefined}
+              aria-describedby={addError ? "makanan-lain-galat" : undefined}
+              className="min-h-12 min-w-0 flex-1 rounded-sm border border-border-strong bg-bg-surface px-3 type-body placeholder:text-text-secondary"
+            />
+            <label htmlFor="kelompok-lain" className="sr-only">
+              Kelompok pangan
+            </label>
+            <select
+              id="kelompok-lain"
+              value={newGroup}
+              onChange={(e) => setNewGroup(Number(e.target.value) as FoodGroupId)}
+              className="min-h-12 rounded-sm border border-border-strong bg-bg-surface px-3 type-body"
+            >
+              {FOOD_GROUPS.filter((g) => CUSTOM_GROUPS.includes(g.id)).map((g) => (
+                <option key={g.id} value={g.id}>
+                  {g.label}
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              onClick={addCustom}
+              className="min-h-12 rounded-sm border border-border-brand bg-bg-surface px-4 type-label text-action-primary hover:bg-bg-subtle"
+            >
+              Tambah
+            </button>
+          </div>
+          {addError && (
+            <p id="makanan-lain-galat" className="type-small text-status-bahaya-fg">
+              {addError}
+            </p>
+          )}
+          <p className="type-caption text-text-secondary">
+            Pilih kelompok pangannya supaya ikut dihitung di skor. Ragu? Tanyakan ke kader.
+          </p>
+        </fieldset>
       </div>
       <div className="flex flex-col gap-4 lg:sticky lg:top-24">
         {scored ? (

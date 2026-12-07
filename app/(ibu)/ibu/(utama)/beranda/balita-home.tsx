@@ -16,6 +16,7 @@ import { foodItems, tips } from "@/lib/content";
 import { formatDate, today } from "@/lib/date";
 import { foodKeysOn, listProgress, myChildMeasurements, selectedChild } from "@/lib/db/queries/ibu";
 import { ageMonths, daysBetween } from "@/lib/domain/age";
+import { parseCustomFood } from "@/lib/domain/custom-food";
 import { computeMdd, FOOD_GROUPS, mddApplies } from "@/lib/domain/mdd";
 import { plateLinks } from "@/lib/isi-piringku";
 import { lessonsFor, nextLesson, suggestFood } from "@/lib/recommend";
@@ -51,7 +52,7 @@ export async function BalitaHome({ profile }: { profile: Profile }) {
   const track = lessonsFor(context);
   const doneCount = track.filter((l) => completed.has(l.slug)).length;
   const lesson = nextLesson(context, completed);
-  const mdd = computeMdd(foodItems().filter((f) => keys.includes(f.key)));
+  const mdd = computeMdd([...foodItems().filter((f) => keys.includes(f.key)), ...keys.flatMap((k) => parseCustomFood(k) ?? [])]);
   const suggestion = suggestFood(mdd, foodItems());
   const groups = [...FOOD_GROUPS].sort(
     (a, b) => Number(mdd.emptyGroups.includes(a.id)) - Number(mdd.emptyGroups.includes(b.id)),
@@ -121,7 +122,7 @@ export async function BalitaHome({ profile }: { profile: Profile }) {
         <div className="flex flex-col gap-4 lg:gap-6">
           <Card guide="beranda-keragaman" className="flex flex-col gap-3 p-4 lg:p-5">
             <h2 className="flex items-center gap-3 type-title">
-              <HeadingIcon tone="sun">
+              <HeadingIcon tone="oat">
                 <Salad />
               </HeadingIcon>
               Keragaman pangan hari ini
@@ -192,7 +193,7 @@ export async function BalitaHome({ profile }: { profile: Profile }) {
 
           <Card guide="beranda-tumbuh" className="flex flex-col gap-2 p-4 lg:p-5">
             <h2 className="flex items-center gap-3 type-title">
-              <HeadingIcon tone="info">
+              <HeadingIcon tone="mint">
                 <ChartLine />
               </HeadingIcon>
               Pantau tumbuh
@@ -214,9 +215,9 @@ export async function BalitaHome({ profile }: { profile: Profile }) {
         </div>
 
         {tip && (
-          <Card tone="sun" className="flex flex-col gap-1 p-4 lg:col-span-2 lg:p-6">
+          <Card tone="warm" className="flex flex-col gap-1 p-4 lg:col-span-2 lg:p-6">
             <h2 className="flex items-center gap-3 type-title">
-              <HeadingIcon tone="warm">
+              <HeadingIcon tone="mint">
                 <Lightbulb />
               </HeadingIcon>
               Tips hari ini

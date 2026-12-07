@@ -9,6 +9,7 @@ import { foodItems, getFood, recipeHasAnimal, recipes } from "@/lib/content";
 import { today } from "@/lib/date";
 import { selectedChild } from "@/lib/db/queries/ibu";
 import { ageMonths, daysBetween } from "@/lib/domain/age";
+import { CUSTOM_NAME_MAX, cleanFoodName } from "@/lib/domain/custom-food";
 import { formatNumber } from "@/lib/domain/format";
 import { recipeIcon } from "@/lib/recipe-visual";
 import { AGE_BANDS, ageBandLabel, filterRecipes } from "@/lib/recommend";
@@ -18,7 +19,8 @@ export const metadata = { title: "Resep MP-ASI" };
 const AGES = AGE_BANDS;
 const FEATURED_COUNT = 4;
 
-type Query = { usia?: string | string[]; bahan?: string | string[]; q?: string | string[] };
+type Query = { usia?: string | string[]; bahan?: string | string[]; lain?: string | string[]; q?: string | string[] };
+const MAX_TERMS = 5;
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 export default async function RecipesPage({ searchParams }: { searchParams: Promise<Query> }) {
@@ -28,16 +30,21 @@ export default async function RecipesPage({ searchParams }: { searchParams: Prom
   const months = child ? ageMonths(daysBetween(child.birthDate, today())) : null;
   const search = (first(query.q) ?? "").slice(0, 100);
   const foods = [query.bahan ?? []].flat().filter((key) => getFood(key));
+  // Bahan tulis sendiri: dirapikan, tanpa duplikat, paling banyak 5.
+  const terms = [
+    ...new Set([query.lain ?? []].flat().flatMap((t) => cleanFoodName(t)?.toLowerCase() ?? [])),
+  ].slice(0, MAX_TERMS);
   const fromProfile = AGES.find((a) => months !== null && months >= a.range[0] && months <= a.range[1]);
   const usia = first(query.usia);
   // Tanpa pilihan: pakai usia anak dari profil. "semua" mematikan filter usia.
   const age = usia === undefined ? fromProfile : AGES.find((a) => a.key === usia);
-  const list = filterRecipes({ ageRange: age?.range ?? null, foods, search });
+  const list = filterRecipes({ ageRange: age?.range ?? null, foods, search, terms });
 
-  const href = (next: { usia?: string; bahan?: string[] }) => {
+  const href = (next: { usia?: string; bahan?: string[]; lain?: string[] }) => {
     const params = new URLSearchParams();
     params.set("usia", next.usia ?? age?.key ?? "semua");
     for (const key of next.bahan ?? foods) params.append("bahan", key);
+    for (const term of next.lain ?? terms) params.append("lain", term);
     if (search) params.set("q", search);
     return `/ibu/resep?${params}`;
   };
@@ -73,6 +80,9 @@ export default async function RecipesPage({ searchParams }: { searchParams: Prom
             {foods.map((key) => (
               <input key={key} type="hidden" name="bahan" value={key} />
             ))}
+            {terms.map((term) => (
+              <input key={term} type="hidden" name="lain" value={term} />
+            ))}
           </form>
           <section className="flex flex-col gap-2">
             <h2 className="type-label">Usia anak</h2>
@@ -106,6 +116,46 @@ export default async function RecipesPage({ searchParams }: { searchParams: Prom
                   ))}
                 </div>
               </details>
+            )}
+            {terms.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {terms.map((term) => (
+                  <ChipLink key={term} selected href={href({ lain: terms.filter((t) => t !== term) })}>
+                    {term} <span aria-hidden>×</span>
+                    <span className="sr-only">(hapus)</span>
+                  </ChipLink>
+                ))}
+              </div>
+            )}
+            {terms.length < MAX_TERMS && (
+              <form className="flex gap-2" aria-label="Tambah bahan lain">
+                <input type="hidden" name="usia" value={age?.key ?? "semua"} />
+                {foods.map((key) => (
+                  <input key={key} type="hidden" name="bahan" value={key} />
+                ))}
+                {terms.map((term) => (
+                  <input key={term} type="hidden" name="lain" value={term} />
+                ))}
+                {search && <input type="hidden" name="q" value={search} />}
+                <label htmlFor="bahan-lain" className="sr-only">
+                  Bahan lain yang ada di rumah
+                </label>
+                <input
+                  id="bahan-lain"
+                  name="lain"
+                  required
+                  minLength={2}
+                  maxLength={CUSTOM_NAME_MAX}
+                  placeholder="Tulis bahan lain, mis. labu"
+                  className="min-h-12 min-w-0 flex-1 rounded-sm border border-border-strong bg-bg-surface px-3 type-body placeholder:text-text-secondary"
+                />
+                <button
+                  type="submit"
+                  className="min-h-12 rounded-sm border border-border-brand bg-bg-surface px-4 type-label text-action-primary hover:bg-bg-subtle"
+                >
+                  Tambah
+                </button>
+              </form>
             )}
           </section>
         </div>

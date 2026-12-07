@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { getRecipe, recipes } from "@/lib/content";
 import { GUIDES } from "@/lib/guide";
 import { recipeIcon } from "@/lib/recipe-visual";
+import { filterRecipes } from "@/lib/recommend";
 
 /** `/ibu/resep` → `app/(ibu)/ibu/(utama)/resep/page.tsx` atau `app/(ibu)/ibu/resep/page.tsx`. */
 function routeExists(href: string): boolean {
@@ -53,5 +54,20 @@ describe("ilustrasi resep", () => {
     const icons = recipes().map(recipeIcon);
     expect(icons).toContain("fish");
     expect(icons).toContain("egg");
+  });
+});
+
+describe("resep dengan bahan tulis sendiri", () => {
+  it("bahan bebas mencocokkan judul atau nama bahan", () => {
+    const all = filterRecipes({ ageRange: null, foods: [], search: "" });
+    const byTerm = filterRecipes({ ageRange: null, foods: [], search: "", terms: ["tempe"] });
+    expect(byTerm.length).toBeGreaterThan(0);
+    expect(byTerm.length).toBeLessThan(all.length);
+    expect(filterRecipes({ ageRange: null, foods: [], search: "", terms: ["durian montong"] })).toHaveLength(0);
+  });
+  it("digabung (atau) dengan chip bahan", () => {
+    const tempe = filterRecipes({ ageRange: null, foods: [], search: "", terms: ["tempe"] }).length;
+    const both = filterRecipes({ ageRange: null, foods: ["telur-ayam"], search: "", terms: ["tempe"] }).length;
+    expect(both).toBeGreaterThanOrEqual(tempe);
   });
 });

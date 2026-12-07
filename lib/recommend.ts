@@ -16,23 +16,35 @@ export const AGE_BANDS = [
 
 export const ageBandLabel = ([min, max]: readonly [number, number]) => `${min}–${max + 1} bln`;
 
-export type RecipeFilter = { ageRange: readonly [number, number] | null; foods: readonly string[]; search: string };
+export type RecipeFilter = {
+  ageRange: readonly [number, number] | null;
+  foods: readonly string[];
+  search: string;
+  /** Bahan yang ditulis sendiri oleh ibu (tidak ada di daftar chip); dicocokkan ke judul dan nama bahan resep. */
+  terms?: readonly string[];
+};
+
+function recipeTexts(r: Recipe): string[] {
+  const names = r.ingredients.flatMap((i) => {
+    const food = getFood(i.foodKey);
+    return food ? [food.name, ...food.aliases] : [];
+  });
+  return [r.title, ...names].map((t) => t.toLowerCase());
+}
 
 /** Filter kombinasi; urut pangan hewani dulu, lalu jumlah bahan yang cocok. */
-export function filterRecipes({ ageRange, foods, search }: RecipeFilter): Recipe[] {
+export function filterRecipes({ ageRange, foods, search, terms = [] }: RecipeFilter): Recipe[] {
   const needle = search.trim().toLowerCase();
-  const matches = (r: Recipe) => r.ingredients.filter((i) => foods.includes(i.foodKey)).length;
+  const wanted = terms.map((t) => t.toLowerCase());
+  const matches = (r: Recipe) => {
+    const texts = recipeTexts(r);
+    const typed = wanted.filter((t) => texts.some((text) => text.includes(t))).length;
+    return r.ingredients.filter((i) => foods.includes(i.foodKey)).length + typed;
+  };
   return recipes()
     .filter((r) => !ageRange || (r.ageMonths[0] <= ageRange[1] && r.ageMonths[1] >= ageRange[0]))
-    .filter((r) => foods.length === 0 || matches(r) > 0)
-    .filter((r) => {
-      if (!needle) return true;
-      const names = r.ingredients.flatMap((i) => {
-        const food = getFood(i.foodKey);
-        return food ? [food.name, ...food.aliases] : [];
-      });
-      return [r.title, ...names].some((text) => text.toLowerCase().includes(needle));
-    })
+    .filter((r) => (foods.length === 0 && wanted.length === 0) || matches(r) > 0)
+    .filter((r) => !needle || recipeTexts(r).some((text) => text.includes(needle)))
     .sort(
       (a, b) =>
         Number(recipeHasAnimal(b)) - Number(recipeHasAnimal(a)) ||
