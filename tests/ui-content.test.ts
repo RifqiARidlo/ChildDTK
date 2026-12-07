@@ -71,3 +71,29 @@ describe("resep dengan bahan tulis sendiri", () => {
     expect(both).toBeGreaterThanOrEqual(tempe);
   });
 });
+
+describe("Isi Piringku per usia", () => {
+  it("usia anak dipetakan ke pilihan usia piring", async () => {
+    const { plateAgeFor } = await import("@/lib/isi-piringku-parts");
+    expect([3, 6, 8, 9, 11, 12, 23, 24, 40].map(plateAgeFor)).toEqual([
+      "6-8", "6-8", "6-8", "9-11", "9-11", "12-23", "12-23", "24+", "24+",
+    ]);
+  });
+
+  it("setiap pilihan usia punya resep yang cocok untuk tiap bagian piring yang punya resep", async () => {
+    const { plateLinksByAge, plateChildNote } = await import("@/lib/isi-piringku");
+    const { getRecipe } = await import("@/lib/content");
+    const { PLATE_AGES } = await import("@/lib/isi-piringku-parts");
+    const byAge = plateLinksByAge();
+    for (const age of PLATE_AGES) {
+      for (const links of Object.values(byAge[age.key])) {
+        for (const r of links.recipes) {
+          const recipe = getRecipe(r.href.split("/").pop()!);
+          expect(recipe).toBeDefined();
+          expect(recipe!.ageMonths[0] <= age.recipeRange[1] && recipe!.ageMonths[1] >= age.recipeRange[0]).toBe(true);
+        }
+      }
+    }
+    expect(plateChildNote()?.source).toContain("Kemenkes");
+  });
+});

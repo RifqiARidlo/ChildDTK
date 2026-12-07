@@ -18,7 +18,8 @@ import { foodKeysOn, listProgress, myChildMeasurements, selectedChild } from "@/
 import { ageMonths, daysBetween } from "@/lib/domain/age";
 import { parseCustomFood } from "@/lib/domain/custom-food";
 import { computeMdd, FOOD_GROUPS, mddApplies } from "@/lib/domain/mdd";
-import { plateExamples, plateLinks } from "@/lib/isi-piringku";
+import { plateChildNote, plateExamples, plateLinksByAge } from "@/lib/isi-piringku";
+import { plateAgeFor } from "@/lib/isi-piringku-parts";
 import { lessonsFor, nextLesson, suggestFood } from "@/lib/recommend";
 import { HeadingIcon, Hero } from "@/components/ibu/hero";
 import { ChartLine, Lightbulb, Salad } from "lucide-react";
@@ -47,6 +48,10 @@ export async function BalitaHome({ profile }: { profile: Profile }) {
   ]);
   const lastMeasured = growth.at(-1);
   const months = ageMonths(daysBetween(child.birthDate, date));
+  const youngestChild = [...all].sort((a, b) => a.birthDate.localeCompare(b.birthDate)).at(-1);
+  const youngest = youngestChild
+    ? { name: youngestChild.name.split(" ")[0], months: ageMonths(daysBetween(youngestChild.birthDate, date)) }
+    : null;
   const context = { track: "balita", months, trimester: null } as const;
   const completed = new Set(progress.filter((p) => p.completedAt).map((p) => p.lessonSlug));
   const track = lessonsFor(context);
@@ -76,7 +81,7 @@ export async function BalitaHome({ profile }: { profile: Profile }) {
         </Hero>
 
         <div className="flex flex-col gap-4 lg:gap-6">
-          <Card guide="beranda-belajar" tone="subtle" className="flex items-center gap-6 p-4 lg:p-6">
+          <Card guide="beranda-belajar" tone="warm" className="flex items-center gap-6 p-4 lg:p-6">
             <div className="flex flex-1 flex-col gap-2">
               {lesson ? (
                 <>
@@ -211,7 +216,15 @@ export async function BalitaHome({ profile }: { profile: Profile }) {
             </Link>
           </Card>
 
-          {months >= features.isiPiringkuMinMonths && <IsiPiringku links={plateLinks({ withRecipes: true })} examples={plateExamples()} />}
+          {months >= features.isiPiringkuMinMonths && (
+            <IsiPiringku
+              linksByAge={plateLinksByAge()}
+              defaultAge={plateAgeFor(youngest?.months ?? months)}
+              ageHint={youngest ? `disarankan untuk ${youngest.name} (${youngest.months} bulan)` : undefined}
+              childNote={plateChildNote()}
+              examples={plateExamples()}
+            />
+          )}
         </div>
 
         {tip && (

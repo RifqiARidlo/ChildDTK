@@ -9,6 +9,9 @@ import { today } from "@/lib/date";
 import { listProgress, selectedChild } from "@/lib/db/queries/ibu";
 import { ageMonths, daysBetween } from "@/lib/domain/age";
 import { lessonsFor, STAGES } from "@/lib/recommend";
+import { IsiPiringku } from "@/components/ibu/isi-piringku";
+import { plateChildNote, plateExamples, plateLinks, plateLinksByAge } from "@/lib/isi-piringku";
+import { plateAgeFor } from "@/lib/isi-piringku-parts";
 import { LessonCards } from "./lesson-cards";
 
 export const metadata = { title: "Materi" };
@@ -18,7 +21,9 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   const lesson = getLesson((await params).slug);
   if (!lesson) notFound();
   const track = profile.onboardingTrack;
-  const [{ child }, progress] = await Promise.all([selectedChild(profile.id), listProgress(profile.id)]);
+  const [{ all, child }, progress] = await Promise.all([selectedChild(profile.id), listProgress(profile.id)]);
+  const youngest = [...all].sort((a, b) => a.birthDate.localeCompare(b.birthDate)).at(-1);
+  const youngestMonths = youngest ? ageMonths(daysBetween(youngest.birthDate, today())) : null;
   const months = track === "balita" && child ? ageMonths(daysBetween(child.birthDate, today())) : null;
   const path = lessonsFor({ track, months, trimester: null });
   const done = new Set(progress.filter((p) => p.completedAt).map((p) => p.lessonSlug));
@@ -40,6 +45,23 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
             <h1 className="sr-only lg:not-sr-only lg:type-hero">{lesson.title}</h1>
           </div>
           <LessonCards slug={lesson.slug} cards={lesson.cards} months={months} />
+          {lesson.slug === "isi-piringku" &&
+            (track === "balita" ? (
+              <IsiPiringku
+                title="Coba piringnya"
+                linksByAge={plateLinksByAge()}
+                defaultAge={plateAgeFor(youngestMonths ?? 24)}
+                ageHint={
+                  youngest && youngestMonths !== null
+                    ? `disarankan untuk ${youngest.name.split(" ")[0]} (${youngestMonths} bulan)`
+                    : undefined
+                }
+                childNote={plateChildNote()}
+                examples={plateExamples()}
+              />
+            ) : (
+              <IsiPiringku title="Coba piringnya" links={plateLinks({ withRecipes: false })} examples={plateExamples()} />
+            ))}
           <div className="flex flex-col gap-2 lg:hidden">
             {lesson.draft && <DraftNote />}
             <Disclaimer pregnant={track === "hamil"} />

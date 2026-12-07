@@ -54,3 +54,24 @@ export type PlateLinks = Record<
 >;
 
 export type PlateExamples = Record<PlatePartKey, string[]>;
+
+/**
+ * Pilihan usia untuk rekomendasi resep di Isi Piringku. Resep MP-ASI Kemenkes hanya sampai 23 bulan, jadi
+ * "2 tahun ke atas" memakai resep 12–23 bulan. Proporsi piring sendiri tetap versi dewasa (O-05, O-21).
+ */
+export const PLATE_AGES = [
+  { key: "6-8", label: "6–8 bln", recipeRange: [6, 8] },
+  { key: "9-11", label: "9–11 bln", recipeRange: [9, 11] },
+  { key: "12-23", label: "12–23 bln", recipeRange: [12, 23] },
+  { key: "24+", label: "2 thn ke atas", recipeRange: [12, 23] },
+] as const satisfies readonly { key: string; label: string; recipeRange: readonly [number, number] }[];
+
+export type PlateAgeKey = (typeof PLATE_AGES)[number]["key"];
+
+/** Kelompok usia piring untuk anak `months` bulan (di bawah 6 bulan → 6–8 bln, MP-ASI pertama). */
+export function plateAgeFor(months: number): PlateAgeKey {
+  if (months >= 24) return "24+";
+  if (months >= 12) return "12-23";
+  if (months >= 9) return "9-11";
+  return "6-8";
+}
