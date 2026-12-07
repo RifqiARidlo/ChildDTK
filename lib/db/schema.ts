@@ -258,3 +258,27 @@ export const feedingAssessments = pgTable(
   },
   (t) => [index("feeding_child_idx").on(t.childId)],
 ).enableRLS();
+
+/**
+ * Log kunjungan halaman untuk laporan aktivitas admin. Hanya jalur halaman (tanpa query, ID diganti `:id`)
+ * dan lama halaman terlihat; isi formulir/data kesehatan tidak dicatat. Disimpan 180 hari.
+ */
+export const pageViews = pgTable(
+  "page_views",
+  {
+    // Dibuat klien per tampilan halaman supaya detak berikutnya memperbarui baris yang sama.
+    id: uuid("id").primaryKey(),
+    visitorId: uuid("visitor_id").notNull(),
+    sessionId: uuid("session_id").notNull(),
+    profileId: uuid("profile_id").references(() => profiles.id, { onDelete: "set null" }),
+    role: text("role", { enum: ROLES }),
+    path: text("path").notNull(),
+    startedAt: timestamp("started_at", { withTimezone: true }).notNull().defaultNow(),
+    durationMs: integer("duration_ms").notNull().default(0),
+  },
+  (t) => [
+    index("page_views_started_idx").on(t.startedAt),
+    index("page_views_profile_idx").on(t.profileId),
+    check("page_views_duration_check", sql`${t.durationMs} >= 0`),
+  ],
+).enableRLS();

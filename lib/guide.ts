@@ -144,7 +144,7 @@ const STAFF = (extra: GuideStep[]): GuideStep[] => [
   {
     icon: "users",
     title: "Daftar anak",
-    body: "Tambah anak baru, cari nama, buka riwayat dan grafik, serta isi kuesioner praktik makan. Data yang salah atau ganda bisa dihapus dari halaman detail anak.",
+    body: "Tambah anak baru, cari nama, buka riwayat dan grafik, serta isi kuesioner praktik makan. Di halaman detail anak: tautkan ke akun ibu (lewat email) supaya hasil ukur tampil di aplikasi ibu, atau hapus data yang salah/ganda.",
     page: "/kader/anak",
     target: "nav-anak",
   },
@@ -199,6 +199,13 @@ export const GUIDES: Record<GuideKind, GuideStep[]> = {
       body: "Anak yang dihapus kader/bidan masuk ke sini. Pulihkan bila keliru, atau hapus permanen beserta seluruh riwayatnya.",
       page: "/kader/arsip",
       target: "nav-arsip",
+    },
+    {
+      icon: "chart",
+      title: "Aktivitas pengguna",
+      body: "Berapa pengunjung, siapa saja yang masuk, halaman yang paling sering dibuka, dan lama waktu aktif. Klik \"Lihat\" untuk log tiap akun.",
+      page: "/kader/aktivitas",
+      target: "nav-aktivitas",
     },
   ]),
 };

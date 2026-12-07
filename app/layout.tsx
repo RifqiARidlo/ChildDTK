@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
+import { ActivityTracker } from "@/components/activity-tracker";
 import { APP_NAME } from "@/config/app";
 import "./globals.css";
 
@@ -23,7 +24,10 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="id" className={`${inter.variable} ${plusJakarta.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <ActivityTracker />
+      </body>
     </html>
   );
 }

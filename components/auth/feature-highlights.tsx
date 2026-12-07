@@ -44,6 +44,10 @@ export function FeatureHighlights() {
       <Link href="/isi-piringku" className="inline-flex min-h-12 items-center type-body-strong text-action-primary">
         Coba Isi Piringku tanpa masuk →
       </Link>
+      <p className="type-caption text-text-secondary">
+        Untuk evaluasi aplikasi, SapaTumbuh mencatat halaman yang dibuka dan lama waktunya. Isi formulir dan data
+        kesehatan tidak ikut dicatat.
+      </p>
     </section>
   );
 }

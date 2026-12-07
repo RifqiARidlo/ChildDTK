@@ -1,6 +1,6 @@
 "use client";
 
-import { Archive, Calendar, ChartLine, ClipboardList, TriangleAlert, UserCog, Users } from "lucide-react";
+import { Activity, Archive, Calendar, ChartLine, ClipboardList, TriangleAlert, UserCog, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -21,6 +21,7 @@ export function SidebarNav({ canSeeAnc, isAdmin }: { canSeeAnc: boolean; isAdmin
       ? [
           { href: "/kader/akun", label: "Kelola akun", Icon: UserCog, disabledNote: null },
           { href: "/kader/arsip", label: "Arsip anak", Icon: Archive, disabledNote: null },
+          { href: "/kader/aktivitas", label: "Aktivitas", Icon: Activity, disabledNote: null },
         ]
       : []),
   ];
