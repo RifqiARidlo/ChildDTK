@@ -82,6 +82,8 @@ Benda fisik, bukan kode: puzzle piring, piring silikon, kartu panduan, dan QR. P
 - Hapus data anak (kader/bidan/admin) dari halaman detail anak, dengan alasan dan konfirmasi nama; data masuk **Arsip anak** (`/kader/arsip`, khusus admin) yang bisa dipulihkan atau dihapus permanen (D-025). Diminta tim 7 Des 2026.
 - Makanan/bahan tulis sendiri: di Catat makan (nama + kelompok pangan, ikut skor) dan di Resep (filter bahan bebas) (D-026). Diminta tim 7 Des 2026.
 - Foto resep asli menggantikan ikon bahan utama setelah tim menyediakan foto berlisensi jelas; daftar dan spesifikasi di `docs/FOTO-RESEP.md`.
+- Tautkan anak ke akun ibu (kader/bidan, lewat email) supaya hasil ukur tampil di aplikasi ibu (D-027). Diminta pengguna 8 Des 2026.
+- Admin: menu **Aktivitas** (`/kader/aktivitas`) berisi pengunjung, akun yang masuk, sesi, waktu aktif, halaman terpopuler, per hari, dan log per akun (D-028). Diminta pengguna 8 Des 2026.
 - State kosong, loading, dan error di setiap halaman data.
 - Disclaimer "edukasi umum, bukan diagnosis" di halaman ibu; "bukan keputusan klinis" di skor prenatal.
 

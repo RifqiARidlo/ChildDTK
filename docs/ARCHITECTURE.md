@@ -63,6 +63,7 @@ data/
 drizzle/                               ← migrasi
 scripts/seed.ts                        ← akun demo + data fiktif
 scripts/create-account.ts              ← `npm run akun:buat`: akun terkonfirmasi tanpa email (lokal, kunci service role)
+tools/figma-warm-botanical/            ← plugin Figma lokal sekali pakai: migrasi palet GSM ke D-024 (lihat README di folder itu)
 tests/  domain/*.test.ts, fixtures/who-anthro-cases.csv (O-08)
 ```
 
@@ -74,15 +75,16 @@ Semua tabel: `id uuid pk default gen_random_uuid()`, `created_at timestamptz def
 |---|---|---|
 | `posyandu` | name, village, puskesmas | |
 | `profiles` | id (= auth.users.id), role (`ibu`/`kader`/`bidan`/`admin`), full_name, posyandu_id? , onboarding_track (`balita`/`hamil`)? | Dibuat saat daftar; role default `ibu` |
-| `children` | name, sex (`L`/`P`), birth_date (date), mother_name, mother_profile_id?, posyandu_id?, created_by | Anak bisa didaftarkan ibu (punya mother_profile_id) atau kader (tanpa akun ibu) |
+| `children` | name, sex (`L`/`P`), birth_date (date), mother_name, mother_profile_id?, posyandu_id?, created_by, archived_at?, archived_by?, archive_reason? | Anak bisa didaftarkan ibu (punya mother_profile_id) atau kader; kader/bidan menautkannya ke akun ibu lewat email (D-027). `archived_at` terisi = dihapus kader/bidan, hanya terlihat di Arsip admin (D-025) |
 | `measurements` | child_id, measured_on (date), age_days, weight_kg numeric(5,2)?, length_height_cm numeric(5,1)?, position (`recumbent`/`standing`), source (`manual`/`device`), measured_by, z_lhfa?, z_wfa?, z_wflh?, categories jsonb, flags jsonb, calc_version | z-score disimpan saat simpan + versi engine |
 | `alerts` | child_id, measurement_id, rule_code, level (`waspada`/`risiko`/`bahaya`), title, reason, recommendation, provisional bool, status (`open`/`done`), resolved_by?, resolved_at?, resolution_note? | Satu aturan terpicu = satu baris |
 | `pregnancies` | mother_profile_id?, mother_name, mother_birth_date, lmp_date (HPHT), gravida, posyandu_id?, linked_child_id? | |
 | `anc_visits` | pregnancy_id, visit_date, gestational_weeks, maternal_height_cm?, muac_cm?, hb_g_dl?, interval_months?, risk_factors jsonb, risk_count, rules_version, recorded_by | |
-| `food_logs` | child_id, log_date, food_key (dari `content/food-items.json`), created_by | unique(child_id, log_date, food_key) |
+| `food_logs` | child_id, log_date, food_key (dari `content/food-items.json`, atau `custom:<kelompok>:<nama>` untuk makanan tulis sendiri, D-026), created_by | unique(child_id, log_date, food_key) |
 | `lesson_progress` | profile_id, lesson_slug, completed_at?, best_score, attempts | unique(profile_id, lesson_slug) |
 | `reminders` | profile_id, type (`ttd`/`anc`), label, due_on?, done_on? | In-app saja |
 | `feeding_assessments` | child_id, assessed_on, answers jsonb, recommendations jsonb, rules_version, assessed_by | K-07 |
+| `page_views` | id (dibuat klien per tampilan halaman), visitor_id (acak per perangkat), session_id (per tab, baru setelah 30 menit diam), profile_id?, role?, path (tanpa query, ID → `:id`), started_at, duration_ms (waktu aktif) | Log aktivitas admin (D-028). Ditulis lewat `POST /api/kunjungan`; dihapus setelah 180 hari |
 
 ## 5. Keamanan & otorisasi
 

@@ -10,6 +10,7 @@ Diminta tim 7 Des 2026: ikon resep diganti foto makanan sungguhan. Dokumen ini b
 - **Tanpa wajah orang**, tanpa merek dagang, tanpa teks/watermark.
 - **Lisensi wajib jelas:** foto sendiri/tim, atau lisensi bebas pakai (mis. Unsplash, Pexels, CC BY). Catat sumber dan lisensinya di kolom "Sumber foto"; untuk CC BY, nama pembuat akan ditampilkan.
 - Foto dari buku resep Kemenkes hanya boleh dipakai bila lisensinya mengizinkan.
+- **Jangan** mengambil foto/cuplikan dari video atau akun media (mis. Facebook Sajian Sedap, Instagram, YouTube): hak ciptanya milik media tersebut. Boleh dipakai sebagai contoh gaya foto, lalu difoto ulang sendiri, atau setelah ada izin tertulis dari pemiliknya.
 
 ## Daftar resep (30)
 
