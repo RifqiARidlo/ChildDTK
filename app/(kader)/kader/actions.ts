@@ -8,7 +8,14 @@ import { clinicalRules } from "@/config/clinical-rules";
 import { ANC_ROLES, requireRole, STAFF_ROLES } from "@/lib/auth/require-role";
 import { today } from "@/lib/date";
 import { db } from "@/lib/db/client";
-import { ewsHistory, getChild, getPregnancy, listPosyandu } from "@/lib/db/queries/kader";
+import {
+  ewsHistory,
+  findMotherByEmail,
+  getChild,
+  getPregnancy,
+  listPosyandu,
+  possibleDuplicates,
+} from "@/lib/db/queries/kader";
 import { alerts, ancVisits, children, feedingAssessments, measurements, pregnancies } from "@/lib/db/schema";
 import { ageMonths, daysBetween, fullYears, gestationalAge } from "@/lib/domain/age";
 import { ARCHIVE_REASONS, confirmsName, type ArchiveReason } from "@/lib/domain/archive";
@@ -293,6 +300,48 @@ export async function saveAncVisit(_prev: FormState, data: FormData): Promise<Fo
     .onConflictDoUpdate({ target: [ancVisits.pregnancyId, ancVisits.visitDate], set: row });
   revalidatePath(`/kader/anc/${pregnancyId}`);
   return { success: intent === "draft" ? "Draf tersimpan." : "Skor dihitung dan disimpan.", values };
+}
+
+/* ---------- Tautkan anak ke akun ibu ---------- */
+
+const motherLinkSchema = z.object({
+  childId: zId,
+  email: z.email("Tulis email akun ibu yang benar.").trim().toLowerCase(),
+});
+
+/** Kader/bidan menautkan anak ke akun ibu, supaya hasil ukur tampil di aplikasi ibu. */
+export async function linkChildToMother(_prev: FormState, data: FormData): Promise<FormState> {
+  const profile = await requireRole(STAFF_ROLES);
+  const values = formValues(data);
+  const parsed = motherLinkSchema.safeParse(values);
+  if (!parsed.success) return invalid(parsed.error, values);
+  const child = await getChild(profile, parsed.data.childId);
+  if (!child) return { error: "Data anak tidak ditemukan.", values };
+  const mother = await findMotherByEmail(parsed.data.email);
+  if (!mother) {
+    const message = "Akun ibu dengan email ini tidak ditemukan. Pastikan ibu sudah daftar di SapaTumbuh.";
+    return { error: message, fieldErrors: { email: message }, values };
+  }
+  await db().update(children).set({ motherProfileId: mother.id }).where(eq(children.id, child.id));
+  const dupes = await possibleDuplicates(mother.id, child);
+  revalidatePath(`/kader/anak/${child.id}`);
+  revalidatePath("/ibu", "layout");
+  const note = dupes.length
+    ? ` Catatan: ${mother.fullName} juga punya data anak "${dupes.map((d) => d.name).join(", ")}" dengan tanggal lahir sama yang ia buat sendiri. Bila itu anak yang sama, minta ibu memakai data ini.`
+    : "";
+  return { success: `Tertaut ke akun ${mother.fullName}. Hasil ukur kini tampil di aplikasi ibu.${note}` };
+}
+
+export async function unlinkChildFromMother(_prev: FormState, data: FormData): Promise<FormState> {
+  const profile = await requireRole(STAFF_ROLES);
+  const parsed = z.object({ childId: zId }).safeParse(formValues(data));
+  if (!parsed.success) return { error: "Data anak tidak ditemukan." };
+  const child = await getChild(profile, parsed.data.childId);
+  if (!child) return { error: "Data anak tidak ditemukan." };
+  await db().update(children).set({ motherProfileId: null }).where(eq(children.id, child.id));
+  revalidatePath(`/kader/anak/${child.id}`);
+  revalidatePath("/ibu", "layout");
+  return { success: "Tautan ke akun ibu dilepas." };
 }
 
 const linkSchema = z.object({ pregnancyId: zId, childId: zId });

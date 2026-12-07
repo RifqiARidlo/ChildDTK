@@ -4,17 +4,19 @@ import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { formatDate, today } from "@/lib/date";
-import { listMeasurements } from "@/lib/db/queries/kader";
+import { linkedMother, listMeasurements } from "@/lib/db/queries/kader";
 import { ageMonths, daysBetween } from "@/lib/domain/age";
 import { formatNumber, formatWeight } from "@/lib/domain/format";
 import { loadChild, sexLabel } from "./load-child";
 import { ArchiveChildForm } from "@/components/kader/archive-forms";
+import { LinkMotherCard } from "@/components/kader/link-mother-form";
 
 export const metadata = { title: "Detail anak" };
 
 export default async function ChildPage({ params }: { params: Promise<{ childId: string }> }) {
   const { child } = await loadChild(params);
-  const rows = (await listMeasurements(child.id)).reverse();
+  const [history, mother] = await Promise.all([listMeasurements(child.id), linkedMother(child.motherProfileId)]);
+  const rows = history.reverse();
   const months = ageMonths(daysBetween(child.birthDate, today()));
   return (
     <>
@@ -113,6 +115,7 @@ export default async function ChildPage({ params }: { params: Promise<{ childId:
           </Card>
         </>
       )}
+      <LinkMotherCard childId={child.id} linked={mother} />
       <ArchiveChildForm childId={child.id} childName={child.name} />
     </>
   );

@@ -1,5 +1,6 @@
 import "server-only";
 import { and, asc, desc, eq, gte, ilike, inArray, isNull, lt, sql, type SQL } from "drizzle-orm";
+import { authUsers } from "drizzle-orm/supabase";
 import type { Profile } from "@/lib/auth/require-role";
 import { db } from "@/lib/db/client";
 import {
@@ -213,4 +214,40 @@ export async function reportRows(profile: Profile, month: string): Promise<Repor
       openAlerts: open.filter((a) => a.measurementId === m?.id).map((a) => ({ level: a.level, title: a.title })),
     };
   });
+}
+
+/** Akun ibu (peran `ibu`) berdasarkan email login. Email dibaca dari auth.users di server saja. */
+export async function findMotherByEmail(email: string) {
+  const [row] = await db()
+    .select({ id: profiles.id, fullName: profiles.fullName })
+    .from(profiles)
+    .innerJoin(authUsers, eq(authUsers.id, profiles.id))
+    .where(and(eq(profiles.role, "ibu"), sql`lower(${authUsers.email}) = ${email.toLowerCase()}`));
+  return row ?? null;
+}
+
+/** Nama dan email akun ibu yang tertaut ke anak, untuk ditampilkan ke petugas. */
+export async function linkedMother(profileId: string | null) {
+  if (!profileId) return null;
+  const [row] = await db()
+    .select({ fullName: profiles.fullName, email: authUsers.email })
+    .from(profiles)
+    .leftJoin(authUsers, eq(authUsers.id, profiles.id))
+    .where(eq(profiles.id, profileId));
+  return row ?? null;
+}
+
+/** Anak lain milik ibu yang tanggal lahirnya sama: kemungkinan data ganda yang dibuat ibu sendiri. */
+export function possibleDuplicates(motherId: string, child: Child) {
+  return db()
+    .select({ id: children.id, name: children.name })
+    .from(children)
+    .where(
+      and(
+        eq(children.motherProfileId, motherId),
+        eq(children.birthDate, child.birthDate),
+        sql`${children.id} <> ${child.id}`,
+        isNull(children.archivedAt),
+      ),
+    );
 }
