@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { BrandBar, Disclaimer } from "@/components/ibu/app-bar";
 import { IsiPiringku } from "@/components/ibu/isi-piringku";
@@ -23,7 +24,14 @@ import { Bell } from "lucide-react";
 /** Jumlah kartu materi yang tampil di beranda versi HP. */
 const MOBILE_LESSONS = 3;
 
-export async function HamilHome({ profile }: { profile: Profile }) {
+/** Penempatan baris desktop; bergeser satu baris bila kartu ganda (D-035) tampil di bawah sapaan. */
+const ROWS = {
+  single: { reminders: "lg:row-start-2", lessons: "lg:row-start-3", plate: "lg:row-start-4" },
+  dual: { reminders: "lg:row-start-3", lessons: "lg:row-start-4", plate: "lg:row-start-5" },
+};
+
+export async function HamilHome({ profile, dual }: { profile: Profile; dual?: ReactNode }) {
+  const rows = ROWS[dual ? "dual" : "single"];
   const date = today();
   const [pregnancy, reminders, progress] = await Promise.all([
     activePregnancy(profile.id),
@@ -54,7 +62,8 @@ export async function HamilHome({ profile }: { profile: Profile }) {
     <>
       <BrandBar />
       <main className="flex flex-col gap-4 px-4 py-5 lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start lg:gap-6 lg:px-8 lg:py-8">
-        <Hero title={`Halo, ${profile.fullName}`} subtitle="Jalur ibu hamil · 1000 Hari Pertama Kehidupan" />
+        <Hero title={`Halo, ${profile.fullName}`} subtitle={dual ? "Hamil sambil mengasuh si kecil · 1000 Hari Pertama Kehidupan" : "Jalur ibu hamil · 1000 Hari Pertama Kehidupan"} />
+        {dual}
         <Card guide="hamil-usia" tone="warm" className="flex flex-col items-start gap-2 p-4 lg:col-start-1 lg:p-6">
           <p className="type-caption text-text-secondary">USIA KEHAMILAN</p>
           <h2 className="type-title">
@@ -66,7 +75,7 @@ export async function HamilHome({ profile }: { profile: Profile }) {
           </p>
           {clinicalRules.pregnancy.provisional && <ProvisionalBadge>Perhitungan sementara</ProvisionalBadge>}
         </Card>
-        <Card id="pengingat" guide="hamil-pengingat" className="flex flex-col gap-3 p-4 lg:col-start-2 lg:row-span-2 lg:row-start-2 lg:p-5">
+        <Card id="pengingat" guide="hamil-pengingat" className={`flex flex-col gap-3 p-4 lg:col-start-2 lg:row-span-2 lg:p-5 ${rows.reminders}`}>
           <h2 className="flex items-center gap-3 type-title">
             <HeadingIcon tone="oat">
               <Bell />
@@ -109,7 +118,7 @@ export async function HamilHome({ profile }: { profile: Profile }) {
           })}
           <AncReminderForm minDate={date} />
         </Card>
-        <section data-guide="hamil-materi" className="flex flex-col gap-3 lg:col-start-1 lg:row-span-2 lg:row-start-3">
+        <section data-guide="hamil-materi" className={`flex flex-col gap-3 lg:col-start-1 lg:row-span-2 ${rows.lessons}`}>
           <h2 className="type-title">Materi untuk trimester {gestation.trimester}</h2>
           {list.length === 0 && <p className="type-body text-text-secondary">Materi sedang disiapkan.</p>}
           <div className="grid gap-3 xl:grid-cols-2">
@@ -129,7 +138,7 @@ export async function HamilHome({ profile }: { profile: Profile }) {
             </Link>
           )}
         </section>
-        <div className="lg:col-start-2 lg:row-start-4">
+        <div className={`lg:col-start-2 ${rows.plate}`}>
           <IsiPiringku links={plateLinks({ withRecipes: false })} examples={plateExamples()} />
         </div>
         <div className="lg:col-span-2">

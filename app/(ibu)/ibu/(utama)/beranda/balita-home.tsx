@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { BrandBar, Disclaimer, DraftNote } from "@/components/ibu/app-bar";
 import { ChildPicker } from "@/components/ibu/child-picker";
@@ -24,7 +25,7 @@ import { lessonsFor, nextLesson, suggestFood } from "@/lib/recommend";
 import { HeadingIcon, Hero } from "@/components/ibu/hero";
 import { ChartLine, Lightbulb, Salad } from "lucide-react";
 
-export async function BalitaHome({ profile }: { profile: Profile }) {
+export async function BalitaHome({ profile, dual }: { profile: Profile; dual?: ReactNode }) {
   const date = today();
   const { all, child } = await selectedChild(profile.id);
   if (!child) {
@@ -70,7 +71,7 @@ export async function BalitaHome({ profile }: { profile: Profile }) {
     <>
       <BrandBar />
       <main className="flex flex-col gap-4 px-4 py-5 lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-6 lg:px-8 lg:py-8">
-        <Hero title={`Halo, ${profile.fullName}`} subtitle="Belajar gizi seimbang untuk si kecil, 3 menit sehari.">
+        <Hero title={`Halo, ${profile.fullName}`} subtitle={dual ? "Mengasuh si kecil sambil hamil · belajar gizi 3 menit sehari." : "Belajar gizi seimbang untuk si kecil, 3 menit sehari."}>
           <ChildPicker
             selectedId={child.id}
             options={all.map((c) => ({
@@ -79,6 +80,7 @@ export async function BalitaHome({ profile }: { profile: Profile }) {
             }))}
           />
         </Hero>
+        {dual}
 
         <div className="flex flex-col gap-4 lg:gap-6">
           <Card guide="beranda-belajar" tone="warm" className="flex items-center gap-6 p-4 lg:p-6">

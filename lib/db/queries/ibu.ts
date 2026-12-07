@@ -65,3 +65,9 @@ export async function myChildMeasurements(profileId: string, childId: string) {
   if (!child) return [];
   return db().select().from(measurements).where(eq(measurements.childId, child.id)).orderBy(asc(measurements.measuredOn));
 }
+
+/** Anak + kehamilan aktif ibu: dasar kartu "hamil sambil mengasuh si kecil" (D-035). */
+export async function motherSituation(profileId: string) {
+  const [all, pregnancy] = await Promise.all([listMyChildren(profileId), activePregnancy(profileId)]);
+  return { children: all, pregnancy };
+}

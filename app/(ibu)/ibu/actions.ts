@@ -10,7 +10,7 @@ import { requireMother, requireRole } from "@/lib/auth/require-role";
 import { getFood, getLesson } from "@/lib/content";
 import { today } from "@/lib/date";
 import { db } from "@/lib/db/client";
-import { activePregnancy, CHILD_COOKIE, getMyChild } from "@/lib/db/queries/ibu";
+import { activePregnancy, CHILD_COOKIE, getMyChild, listMyChildren } from "@/lib/db/queries/ibu";
 import { children, foodLogs, lessonProgress, pregnancies, profiles, reminders } from "@/lib/db/schema";
 import { ageMonths, daysBetween } from "@/lib/domain/age";
 import { formValues, invalid, zDate, zId, zName, type FormState } from "@/lib/form";
@@ -217,4 +217,20 @@ export async function deleteReminder(data: FormData): Promise<void> {
     .delete(reminders)
     .where(and(eq(reminders.id, parsed.data), eq(reminders.profileId, profile.id), eq(reminders.type, "anc")));
   revalidatePath("/ibu/beranda");
+}
+
+/* ---------- Fokus ibu yang hamil sambil mengasuh balita (D-035) ---------- */
+
+/** Pindah fokus beranda/Belajar. Hanya ke fokus yang datanya ada (anak terdaftar / kehamilan aktif). */
+export async function setFocus(data: FormData): Promise<void> {
+  const profile = await requireMother();
+  const parsed = z.object({ fokus: z.enum(["balita", "hamil"]) }).safeParse(formValues(data));
+  if (!parsed.success || parsed.data.fokus === profile.onboardingTrack) return;
+  const available =
+    parsed.data.fokus === "hamil"
+      ? (await activePregnancy(profile.id)) !== null
+      : (await listMyChildren(profile.id)).length > 0;
+  if (!available) return;
+  await db().update(profiles).set({ onboardingTrack: parsed.data.fokus }).where(eq(profiles.id, profile.id));
+  revalidatePath("/ibu", "layout");
 }

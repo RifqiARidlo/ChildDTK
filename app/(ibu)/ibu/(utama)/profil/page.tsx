@@ -1,4 +1,4 @@
-import { Baby, Building2, KeyRound, LogOut, Plus, UserRound } from "lucide-react";
+import { Baby, Building2, HeartPulse, KeyRound, LogOut, Plus, UserRound } from "lucide-react";
 import Link from "next/link";
 import { signOut } from "@/app/(auth)/actions";
 import { GuideButton } from "@/components/guide/guide-tour";
@@ -11,9 +11,9 @@ import { requireMother } from "@/lib/auth/require-role";
 import { supabaseServer } from "@/lib/auth/server";
 import { formatDate, localDate, today } from "@/lib/date";
 import { myConnection } from "@/lib/db/queries/connections";
-import { listMyChildren } from "@/lib/db/queries/ibu";
+import { activePregnancy, listMyChildren } from "@/lib/db/queries/ibu";
 import { listPosyandu } from "@/lib/db/queries/kader";
-import { ageMonths, daysBetween } from "@/lib/domain/age";
+import { ageMonths, daysBetween, gestationalAge } from "@/lib/domain/age";
 import { CancelRequestForm, ConnectForm, LeaveForm } from "./profile-forms";
 
 export const metadata = { title: "Profil" };
@@ -24,13 +24,15 @@ const ROW = "flex min-h-14 w-full items-center gap-3 px-4 text-left hover:bg-bg-
 export default async function ProfilePage() {
   const profile = await requireMother();
   const supabase = await supabaseServer();
-  const [{ data: auth }, kids, connection, places] = await Promise.all([
+  const [{ data: auth }, kids, pregnancy, connection, places] = await Promise.all([
     supabase.auth.getUser(),
     listMyChildren(profile.id),
+    activePregnancy(profile.id),
     myConnection(profile.id),
     listPosyandu(),
   ]);
   const date = today();
+  const gestation = pregnancy && gestationalAge(pregnancy.lmpDate, date);
   const { connected, latest } = connection;
   const pending = latest?.status === "pending" ? latest : null;
 
@@ -47,14 +49,18 @@ export default async function ProfilePage() {
             <p className="type-title">{profile.fullName}</p>
             <p className="truncate type-small text-text-secondary">{auth.user?.email}</p>
             <p className="type-small text-text-secondary">
-              Jalur: {profile.onboardingTrack === "hamil" ? "Ibu hamil" : "Ibu balita"}
+              {kids.length > 0 && gestation
+                ? "Ibu balita + sedang hamil"
+                : profile.onboardingTrack === "hamil"
+                  ? "Ibu hamil"
+                  : "Ibu balita"}
             </p>
           </div>
         </Card>
 
         <Card className="flex flex-col gap-3 p-4 lg:p-5">
           <h2 className="flex items-center gap-2 type-title">
-            <HeadingIcon tone="plum">
+            <HeadingIcon tone="sea">
               <Baby className="size-5" />
             </HeadingIcon>
             Anak saya
@@ -81,14 +87,34 @@ export default async function ProfilePage() {
             <Plus aria-hidden className="size-5" />
             Tambah anak
           </ButtonLink>
-          <Link href="/ibu/onboarding" className="inline-flex min-h-11 items-center self-start type-small text-text-brand">
-            Ganti jalur (ibu balita / ibu hamil)
-          </Link>
         </Card>
 
         <Card className="flex flex-col gap-3 p-4 lg:p-5">
           <h2 className="flex items-center gap-2 type-title">
-            <HeadingIcon tone="sea">
+            <HeadingIcon tone="plum">
+              <HeartPulse className="size-5" />
+            </HeadingIcon>
+            Kehamilan
+          </h2>
+          {gestation ? (
+            <p className="rounded-md bg-bg-plum p-3 type-body">
+              Minggu ke-{gestation.weeks} · trimester {gestation.trimester} · perkiraan lahir{" "}
+              {formatDate(gestation.dueDate)}
+            </p>
+          ) : (
+            <p className="type-small text-text-secondary">
+              Sedang hamil lagi? Tambahkan data kehamilan; data anak tetap tersimpan dan Ibu bisa berpindah tampilan
+              di Beranda.
+            </p>
+          )}
+          <ButtonLink variant="secondary" href="/ibu/onboarding?jalur=hamil" className="self-start">
+            {gestation ? "Ubah HPHT" : <><Plus aria-hidden className="size-5" />Tambah data kehamilan</>}
+          </ButtonLink>
+        </Card>
+
+        <Card className="flex flex-col gap-3 p-4 lg:p-5">
+          <h2 className="flex items-center gap-2 type-title">
+            <HeadingIcon tone="mint">
               <Building2 className="size-5" />
             </HeadingIcon>
             Posyandu

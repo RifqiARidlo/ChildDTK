@@ -43,6 +43,10 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
               <p className="type-body">Materi per trimester dan pengingat kontrol kehamilan.</p>
               <ButtonLink href="/ibu/onboarding?jalur=hamil">Pilih jalur ibu hamil</ButtonLink>
             </Card>
+            <p className="rounded-md border border-border-default bg-bg-surface p-3 type-small">
+              <span className="type-body-strong">Hamil sambil mengasuh balita?</span> Pilih salah satu dulu. Setelah itu
+              tambahkan yang lain lewat menu Profil; Beranda akan menampilkan keduanya.
+            </p>
           </>
         ) : (
           <ButtonLink variant="ghost" href="/ibu/onboarding">

@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { Disclaimer, TitleBar } from "@/components/ibu/app-bar";
 import { byStage } from "@/components/ibu/learning-path";
-import { LessonLink } from "@/components/ibu/lesson-link";
+import { LessonLink, STAGE_TONE } from "@/components/ibu/lesson-link";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ProgressBar, ProgressRing } from "@/components/ui/progress-bar";
 import { requireMother } from "@/lib/auth/require-role";
 import { today } from "@/lib/date";
-import { activePregnancy, listProgress, selectedChild } from "@/lib/db/queries/ibu";
+import { DualFocus } from "@/components/ibu/dual-focus";
+import { activePregnancy, listProgress, motherSituation, selectedChild } from "@/lib/db/queries/ibu";
 import { ageMonths, daysBetween, gestationalAge } from "@/lib/domain/age";
 import { lessonsFor, nextLesson } from "@/lib/recommend";
 
@@ -28,9 +29,10 @@ async function contextFor(profileId: string, track: "balita" | "hamil") {
 
 export default async function LessonsPage() {
   const profile = await requireMother();
-  const [{ label, ...context }, progress] = await Promise.all([
+  const [{ label, ...context }, progress, situation] = await Promise.all([
     contextFor(profile.id, profile.onboardingTrack),
     listProgress(profile.id),
+    motherSituation(profile.id),
   ]);
   // Daftar ibu hamil tidak disaring trimester agar semua materi jalur hamil tetap bisa dibuka.
   const listContext = { ...context, trimester: null };
@@ -44,6 +46,7 @@ export default async function LessonsPage() {
     <>
       <TitleBar title="Belajar" subtitle="Dari tahu, ke paham, ke praktik: baca 4 kartu lalu jawab 3 soal." />
       <main className="flex flex-col gap-5 px-4 py-4 lg:gap-8 lg:px-8 lg:py-6">
+        <DualFocus situation={situation} focus={profile.onboardingTrack} />
         <Card tone="subtle" className="flex items-center gap-5 p-4 lg:p-6">
           <div className="flex flex-1 flex-col gap-2">
             <p className="type-caption text-action-primary">JALUR BELAJAR{label ? ` · ${label.toUpperCase()}` : ""}</p>
@@ -71,8 +74,11 @@ export default async function LessonsPage() {
         {byStage(list).map((stage, i) => (
           <section key={stage.id} className="flex flex-col gap-3">
             <div>
-              <h2 className="type-title">
-                {i + 1} · {stage.label}
+              <h2 className="flex items-center gap-2 type-title">
+                <span aria-hidden className={`inline-flex size-8 items-center justify-center rounded-full type-label ${STAGE_TONE[stage.id]}`}>
+                  {i + 1}
+                </span>
+                {stage.label}
               </h2>
               <p className="type-small text-text-secondary">{stage.hint}</p>
             </div>
