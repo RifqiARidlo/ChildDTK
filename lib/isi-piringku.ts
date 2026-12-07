@@ -1,6 +1,6 @@
 import { getFood, getLesson } from "@/lib/content";
 import type { FoodGroupId } from "@/lib/domain/mdd";
-import { PLATE_PARTS, type PlateLinks } from "@/lib/isi-piringku-parts";
+import { PLATE_PARTS, type PlateExamples, type PlateLinks } from "@/lib/isi-piringku-parts";
 import { filterRecipes } from "@/lib/recommend";
 
 /** Resep MP-ASI paling tua (12–24 bln) yang memuat kelompok pangan bagian ini. Tanpa resep untuk jalur hamil. */
@@ -24,4 +24,11 @@ export function plateLinks({ withRecipes }: { withRecipes: boolean }): PlateLink
     ] as const;
   });
   return Object.fromEntries(entries) as PlateLinks;
+}
+
+/** Nama bahan contoh per bagian piring (dari daftar bahan). */
+export function plateExamples(): PlateExamples {
+  return Object.fromEntries(
+    PLATE_PARTS.map((part) => [part.key, part.examples.flatMap((key) => getFood(key)?.name ?? [])]),
+  ) as PlateExamples;
 }

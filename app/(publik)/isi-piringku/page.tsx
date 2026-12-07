@@ -5,6 +5,7 @@ import { IsiPiringku } from "@/components/ibu/isi-piringku";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getLesson } from "@/lib/content";
+import { plateExamples } from "@/lib/isi-piringku";
 
 export const metadata = { title: "Isi Piringku" };
 
@@ -15,7 +16,7 @@ export default function PublicPlatePage() {
   return (
     <>
       <h1 className="type-heading-lg">{lesson.title}</h1>
-      <IsiPiringku title="Satu piring sekali makan" />
+      <IsiPiringku title="Satu piring sekali makan" examples={plateExamples()} />
       {lesson.cards.map((card) => (
         <Card key={card.title} className="flex flex-col gap-2 p-4">
           <h2 className="type-title">{card.title}</h2>

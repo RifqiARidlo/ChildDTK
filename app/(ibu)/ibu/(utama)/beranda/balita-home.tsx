@@ -18,7 +18,7 @@ import { foodKeysOn, listProgress, myChildMeasurements, selectedChild } from "@/
 import { ageMonths, daysBetween } from "@/lib/domain/age";
 import { parseCustomFood } from "@/lib/domain/custom-food";
 import { computeMdd, FOOD_GROUPS, mddApplies } from "@/lib/domain/mdd";
-import { plateLinks } from "@/lib/isi-piringku";
+import { plateExamples, plateLinks } from "@/lib/isi-piringku";
 import { lessonsFor, nextLesson, suggestFood } from "@/lib/recommend";
 import { HeadingIcon, Hero } from "@/components/ibu/hero";
 import { ChartLine, Lightbulb, Salad } from "lucide-react";
@@ -211,7 +211,7 @@ export async function BalitaHome({ profile }: { profile: Profile }) {
             </Link>
           </Card>
 
-          {months >= features.isiPiringkuMinMonths && <IsiPiringku links={plateLinks({ withRecipes: true })} />}
+          {months >= features.isiPiringkuMinMonths && <IsiPiringku links={plateLinks({ withRecipes: true })} examples={plateExamples()} />}
         </div>
 
         {tip && (

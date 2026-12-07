@@ -12,7 +12,7 @@ import type { Profile } from "@/lib/auth/require-role";
 import { formatDate, today } from "@/lib/date";
 import { activePregnancy, listProgress, listReminders } from "@/lib/db/queries/ibu";
 import { gestationalAge } from "@/lib/domain/age";
-import { plateLinks } from "@/lib/isi-piringku";
+import { plateExamples, plateLinks } from "@/lib/isi-piringku";
 import { lessonsFor } from "@/lib/recommend";
 import { deleteReminder, toggleReminder } from "../../actions";
 import { AncReminderForm } from "./anc-reminder-form";
@@ -118,7 +118,7 @@ export async function HamilHome({ profile }: { profile: Profile }) {
             })}
             <AncReminderForm minDate={date} />
           </Card>
-          <IsiPiringku links={plateLinks({ withRecipes: false })} />
+          <IsiPiringku links={plateLinks({ withRecipes: false })} examples={plateExamples()} />
         </div>
         <div className="lg:col-span-2">
           <Disclaimer pregnant />
