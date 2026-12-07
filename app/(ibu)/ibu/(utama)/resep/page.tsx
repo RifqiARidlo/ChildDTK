@@ -1,6 +1,7 @@
 import { Search } from "lucide-react";
 import Link from "next/link";
 import { Disclaimer, TitleBar } from "@/components/ibu/app-bar";
+import { RecipeArt } from "@/components/ibu/recipe-art";
 import { Chip, ChipLink } from "@/components/ui/chip";
 import { EmptyState } from "@/components/ui/empty-state";
 import { requireMother } from "@/lib/auth/require-role";
@@ -9,6 +10,7 @@ import { today } from "@/lib/date";
 import { selectedChild } from "@/lib/db/queries/ibu";
 import { ageMonths, daysBetween } from "@/lib/domain/age";
 import { formatNumber } from "@/lib/domain/format";
+import { recipeIcon } from "@/lib/recipe-visual";
 import { AGE_BANDS, ageBandLabel, filterRecipes } from "@/lib/recommend";
 
 export const metadata = { title: "Resep MP-ASI" };
@@ -130,14 +132,9 @@ export default async function RecipesPage({ searchParams }: { searchParams: Prom
               <Link
                 key={r.slug}
                 href={`/ibu/resep/${r.slug}`}
-                className="flex gap-3 rounded-lg border border-border-default bg-bg-surface p-3 hover:border-border-brand"
+                className="flex gap-3 rounded-lg border border-border-default bg-bg-surface p-3 transition hover:-translate-y-0.5 hover:border-border-brand hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
-                <span
-                  aria-hidden
-                  className="inline-flex size-22 shrink-0 items-center justify-center rounded-md bg-bg-warm type-caption text-text-secondary"
-                >
-                  Foto
-                </span>
+                <RecipeArt icon={recipeIcon(r)} animal={recipeHasAnimal(r)} />
                 <span className="flex flex-1 flex-col items-start gap-1">
                   <span className="type-body-strong">{r.title}</span>
                   <span className="type-small text-text-secondary">

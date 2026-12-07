@@ -6,6 +6,8 @@ import { requireMother } from "@/lib/auth/require-role";
 import { getFood, getRecipe, recipeHasAnimal } from "@/lib/content";
 import { formatNumber } from "@/lib/domain/format";
 import { ageBandLabel } from "@/lib/recommend";
+import { RecipeArt } from "@/components/ibu/recipe-art";
+import { recipeIcon } from "@/lib/recipe-visual";
 
 export const metadata = { title: "Resep" };
 
@@ -18,12 +20,11 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
       <BackBar title="Resep MP-ASI" href="/ibu/resep" />
       <main className="flex flex-col gap-4 px-4 py-4 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-x-8 lg:px-8">
         <div className="flex flex-col items-start gap-2 lg:col-span-2">
-          <span
-            aria-hidden
-            className="mb-2 hidden h-48 w-full items-center justify-center rounded-lg bg-bg-warm type-caption text-text-secondary lg:flex"
-          >
-            Foto
-          </span>
+          <RecipeArt
+            icon={recipeIcon(recipe)}
+            animal={recipeHasAnimal(recipe)}
+            className="mb-2 h-32 w-full lg:h-48 [&>svg]:size-20"
+          />
           <h1 className="type-heading-lg lg:type-hero">{recipe.title}</h1>
           <p className="type-body text-text-secondary">
             {[

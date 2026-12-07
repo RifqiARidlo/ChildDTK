@@ -1,9 +1,13 @@
+import { CircleCheck, Ruler, TriangleAlert, Users } from "lucide-react";
+import Link from "next/link";
 import { PageHeader } from "@/components/kader/page-header";
 import { ZBadge } from "@/components/kader/z-badge";
+import { Avatar } from "@/components/ui/avatar";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ChipLink } from "@/components/ui/chip";
 import { EmptyState } from "@/components/ui/empty-state";
+import { ProgressBar } from "@/components/ui/progress-bar";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { requireRole, STAFF_ROLES } from "@/lib/auth/require-role";
 import { formatLongDate, today } from "@/lib/date";
@@ -51,11 +55,12 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
   const visible = filter === "belum" ? rows.filter((r) => !r.measurement) : filter === "perhatian" ? attention : rows;
 
   const stats = [
-    { value: rows.length, label: "Anak terdaftar", tone: "text-text-primary" },
-    { value: measured.length, label: "Sudah diukur", tone: "text-text-primary" },
-    { value: attention.length, label: "Perlu perhatian", tone: "text-status-bahaya-fg" },
-    { value: rows.length - measured.length, label: "Belum diukur", tone: "text-text-secondary" },
+    { value: rows.length, label: "Anak terdaftar", tone: "text-text-primary", Icon: Users, filter: "semua" },
+    { value: measured.length, label: "Sudah diukur", tone: "text-status-normal-fg", Icon: CircleCheck, filter: "semua" },
+    { value: attention.length, label: "Perlu perhatian", tone: "text-status-bahaya-fg", Icon: TriangleAlert, filter: "perhatian" },
+    { value: rows.length - measured.length, label: "Belum diukur", tone: "text-text-secondary", Icon: Ruler, filter: "belum" },
   ];
+  const progress = rows.length ? Math.round((measured.length / rows.length) * 100) : 0;
 
   return (
     <>
@@ -64,17 +69,29 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
         subtitle="Data contoh (fiktif)"
         action={<ButtonLink href="/kader/anak/tambah">+ Tambah anak</ButtonLink>}
       />
-      <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {stats.map((s) => (
-          <div
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {stats.map(({ Icon, ...s }) => (
+          <Link
             key={s.label}
-            className="flex flex-col-reverse gap-1 rounded-lg border border-border-default bg-bg-surface p-4"
+            href={`/kader/hari-ini?filter=${s.filter}`}
+            className={`flex items-start justify-between gap-2 rounded-lg border bg-bg-surface p-4 transition hover:border-border-brand hover:shadow-md motion-reduce:transition-none ${filter === s.filter && s.filter !== "semua" ? "border-border-brand" : "border-border-default"}`}
           >
-            <dt className="type-small text-text-secondary">{s.label}</dt>
-            <dd className={`type-display ${s.tone}`}>{s.value}</dd>
-          </div>
+            <div className="flex flex-col-reverse gap-1">
+              <p className="type-small text-text-secondary">{s.label}</p>
+              <p className={`type-display ${s.tone}`}>{s.value}</p>
+            </div>
+            <Icon aria-hidden className={`size-6 ${s.tone}`} />
+          </Link>
         ))}
-      </dl>
+      </div>
+      {rows.length > 0 && (
+        <div className="flex flex-col gap-1.5">
+          <p className="type-small text-text-secondary">
+            Progres hari ini: {measured.length} dari {rows.length} anak sudah diukur ({progress}%)
+          </p>
+          <ProgressBar value={measured.length / rows.length} label="Progres pengukuran hari ini" />
+        </div>
+      )}
       <Card className="overflow-hidden">
         <div className="flex flex-wrap items-center gap-2 px-4 py-3 md:gap-3">
           <h2 className="type-title max-md:basis-full md:flex-1">Antrean &amp; hasil</h2>
@@ -144,7 +161,10 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
                   {visible.map(({ child, measurement, alerts }) => (
                     <tr key={child.id} className="border-b border-border-default last:border-b-0">
                       <th scope="row" className="px-4 py-2.5 type-body-strong">
-                        {child.name}
+                        <span className="flex items-center gap-3">
+                          <Avatar name={child.name} sex={child.sex} />
+                          {child.name}
+                        </span>
                       </th>
                       <td className="px-4 py-2.5 type-small whitespace-nowrap">
                         {ageMonths(daysBetween(child.birthDate, date))} bln

@@ -1,6 +1,7 @@
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { PageHeader } from "@/components/kader/page-header";
+import { Avatar } from "@/components/ui/avatar";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -74,7 +75,10 @@ export default async function ChildrenPage({ searchParams }: { searchParams: Pro
                 {rows.map((child) => (
                   <tr key={child.id} className="border-b border-border-default last:border-b-0">
                     <th scope="row" className="px-4 py-2.5 type-body-strong">
-                      {child.name}
+                      <span className="flex items-center gap-3">
+                        <Avatar name={child.name} sex={child.sex} />
+                        {child.name}
+                      </span>
                     </th>
                     <td className="px-4 py-2.5 type-small">{child.sex === "L" ? "Laki-laki" : "Perempuan"}</td>
                     <td className="px-4 py-2.5 type-small">{formatDate(child.birthDate)}</td>

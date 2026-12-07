@@ -1,13 +1,14 @@
 import { ArrowLeft, Bell } from "lucide-react";
 import Link from "next/link";
 import { APP_NAME } from "@/config/app";
+import { BrandMark } from "@/components/ui/brand-mark";
 
 const BAR = "flex min-h-14 items-center gap-3 border-b border-border-default bg-bg-surface px-4";
 
 export function BrandBar({ remindersHref }: { remindersHref?: string }) {
   return (
     <header className={`${BAR} lg:hidden`}>
-      <span aria-hidden className="size-8 rounded-sm bg-action-primary" />
+      <BrandMark />
       <span className="flex-1 type-title">{APP_NAME}</span>
       {remindersHref && (
         <Link

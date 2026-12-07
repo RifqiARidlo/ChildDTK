@@ -98,3 +98,28 @@
     cursor: pointer;
   }
 }
+
+/* Gerak ringan; dimatikan bila pengguna memilih kurangi gerakan. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility animate-rise-in {
+  animation: rise-in 220ms ease-out both;
+}
+@utility backdrop-dim {
+  &::backdrop {
+    background: rgb(31 45 61 / 0.55);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise-in {
+    animation: none;
+  }
+}

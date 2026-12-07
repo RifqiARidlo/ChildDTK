@@ -1,13 +1,14 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { APP_NAME } from "@/config/app";
+import { BrandMark } from "@/components/ui/brand-mark";
 
 /** Halaman publik: tanpa sesi, tanpa data pribadi, tanpa akses database. */
 export default function PublicLayout({ children }: { children: ReactNode }) {
   return (
     <div className="mx-auto flex min-h-dvh max-w-3xl flex-col">
       <header className="flex min-h-14 items-center gap-3 border-b border-border-default bg-bg-surface px-4">
-        <span aria-hidden className="size-8 rounded-sm bg-action-primary" />
+        <BrandMark />
         <Link href="/" className="flex-1 type-title">
           {APP_NAME}
         </Link>
