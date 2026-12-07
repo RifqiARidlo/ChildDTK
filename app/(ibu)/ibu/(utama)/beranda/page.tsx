@@ -16,6 +16,9 @@ export default async function HomePage() {
         <ButtonLink variant="ghost" href="/ibu/onboarding">
           Tambah anak / ganti jalur
         </ButtonLink>
+        <ButtonLink variant="ghost" href="/ganti-sandi">
+          Ganti kata sandi
+        </ButtonLink>
         <GuideButton className="justify-center lg:hidden" />
         <form action={signOut} className="grid lg:hidden">
           <Button type="submit" variant="ghost">

@@ -12,6 +12,9 @@ export default function SignInPage() {
         <p className="type-body text-text-secondary">Untuk ibu, kader, dan bidan.</p>
       </div>
       <AuthForm action={signIn} submitLabel="Masuk" />
+      <Link href="/lupa-sandi" className="-mt-2 inline-flex min-h-11 items-center self-start type-body-strong text-text-brand">
+        Lupa kata sandi?
+      </Link>
       <p className="type-body">
         Belum punya akun?{" "}
         <Link href="/daftar" className="inline-flex min-h-12 items-center type-body-strong text-text-brand underline">

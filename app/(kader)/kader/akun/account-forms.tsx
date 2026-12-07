@@ -5,7 +5,7 @@ import { Notice } from "@/components/ui/card";
 import { SelectField, TextField } from "@/components/ui/field";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { EMPTY_STATE } from "@/lib/form-state";
-import { createAccount, updateAccount } from "./actions";
+import { createAccount, sendPasswordReset, updateAccount } from "./actions";
 import { ROLE_OPTIONS } from "./roles";
 
 type Option = { id: string; name: string };
@@ -122,6 +122,20 @@ export function AccountRowForm({
       <SubmitButton variant="secondary">Simpan</SubmitButton>
       {state.error && <p className="w-full type-small text-status-bahaya-fg" role="alert">{state.error}</p>}
       {state.success && <p className="w-full type-small text-status-normal-fg" role="status">{state.success}</p>}
+    </form>
+  );
+}
+
+export function ResetLinkForm({ id, name }: { id: string; name: string }) {
+  const [state, action] = useActionState(sendPasswordReset, EMPTY_STATE);
+  return (
+    <form action={action} className="flex flex-col gap-1">
+      <input type="hidden" name="id" value={id} />
+      <SubmitButton variant="ghost" pendingLabel="Mengirim…" className="px-3">
+        Kirim tautan atur sandi<span className="sr-only"> untuk {name}</span>
+      </SubmitButton>
+      {state.error && <p className="type-small text-status-bahaya-fg" role="alert">{state.error}</p>}
+      {state.success && <p className="type-small text-status-normal-fg" role="status">{state.success}</p>}
     </form>
   );
 }

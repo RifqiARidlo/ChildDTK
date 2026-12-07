@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { signOut } from "@/app/(auth)/actions";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { SidebarNav } from "@/components/ui/sidebar-nav";
 import { APP_NAME } from "@/config/app";
 import { requireRole, STAFF_ROLES } from "@/lib/auth/require-role";
@@ -15,7 +15,7 @@ export default async function KaderLayout({ children }: { children: ReactNode })
   const posyandu = await getPosyandu(profile);
   return (
     <div className="min-h-dvh lg:flex">
-      <aside className="flex shrink-0 flex-col gap-2 border-border-default bg-bg-surface px-3 pt-3 max-lg:border-b lg:min-h-dvh lg:w-sidebar lg:border-r lg:py-5">
+      <aside className="flex shrink-0 flex-col gap-2 border-border-default bg-bg-surface px-3 pt-3 max-lg:border-b lg:sticky lg:top-0 lg:h-dvh lg:w-sidebar lg:overflow-y-auto lg:border-r lg:py-5">
         <div className="flex items-center gap-2.5 px-2">
           <BrandMark />
           <span className="flex min-w-0 flex-1 flex-col">
@@ -39,6 +39,9 @@ export default async function KaderLayout({ children }: { children: ReactNode })
         </div>
         <SidebarNav canSeeAnc={profile.role !== "kader"} isAdmin={profile.role === "admin"} />
         <GuideButton className="w-full justify-center max-lg:hidden lg:mt-auto" />
+        <ButtonLink variant="ghost" href="/ganti-sandi" className="w-full max-lg:hidden">
+          Ganti kata sandi
+        </ButtonLink>
         <form action={signOut} className="max-lg:hidden">
           <Button type="submit" variant="ghost" className="w-full">
             Keluar

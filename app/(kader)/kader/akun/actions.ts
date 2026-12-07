@@ -2,10 +2,12 @@
 
 import { createClient } from "@supabase/supabase-js";
 import { eq } from "drizzle-orm";
+import { authUsers } from "drizzle-orm/supabase";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireRole } from "@/lib/auth/require-role";
-import { supabaseEnv } from "@/lib/auth/server";
+import { supabaseEnv, supabaseStateless } from "@/lib/auth/server";
+import { siteUrl } from "@/lib/auth/site-url";
 import { db } from "@/lib/db/client";
 import { posyandu, profiles, ROLES } from "@/lib/db/schema";
 import { formValues, invalid, zName, type FormState } from "@/lib/form";
@@ -87,4 +89,19 @@ export async function updateAccount(_prev: FormState, data: FormData): Promise<F
   if (updated.length === 0) return { error: "Akun tidak ditemukan.", values };
   revalidatePath("/kader/akun");
   return { success: "Tersimpan." };
+}
+
+/** Admin mengirim tautan atur ulang sandi ke email akun (tanpa kunci service role; admin tidak melihat sandi). */
+export async function sendPasswordReset(_prev: FormState, data: FormData): Promise<FormState> {
+  await requireRole(["admin"]);
+  const parsed = z.object({ id: z.uuid("Akun tidak ditemukan.") }).safeParse(formValues(data));
+  if (!parsed.success) return { error: "Akun tidak ditemukan." };
+  const [row] = await db().select({ email: authUsers.email }).from(authUsers).where(eq(authUsers.id, parsed.data.id));
+  if (!row?.email) return { error: "Akun ini tidak punya email." };
+  const { error } = await supabaseStateless().auth.resetPasswordForEmail(row.email, {
+    redirectTo: `${await siteUrl()}/auth/pulih`,
+  });
+  if (error?.status === 429) return { error: "Batas kirim email tercapai. Coba lagi nanti." };
+  if (error) return { error: "Email belum bisa dikirim. Coba lagi nanti." };
+  return { success: `Tautan atur ulang sandi dikirim ke ${row.email}.` };
 }
