@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 const TONE = {
-  surface: "border border-border-default bg-bg-surface",
+  surface: "border border-border-default bg-bg-surface shadow-card",
   subtle: "bg-bg-subtle",
   warm: "bg-bg-warm",
 } as const;

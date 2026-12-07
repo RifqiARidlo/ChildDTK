@@ -24,6 +24,23 @@
   --color-hero-from: #1d5c42;
   --color-hero-to: #247150;
   --color-text-on-hero: #e4f1e8;
+  /* Ilustrasi piring Isi Piringku (D-032): hanya untuk gambar makanan, bukan teks atau status. */
+  --color-plate-rim: #fbfaf6;
+  --color-plate-pokok: #f4ead4;
+  --color-plate-rice: #fffdf8;
+  --color-plate-grain: #e6d5ad;
+  --color-plate-sayur: #dcefdc;
+  --color-plate-leaf: #3f8f5a;
+  --color-plate-leaf-dark: #2b6a41;
+  --color-plate-carrot: #e8894a;
+  --color-plate-lauk: #f6e3d9;
+  --color-plate-fish: #c9785a;
+  --color-plate-egg: #fffaf0;
+  --color-plate-yolk: #f0b43c;
+  --color-plate-tempe: #d8bf8c;
+  --color-plate-buah: #fbf0cf;
+  --color-plate-banana: #f2cb4f;
+  --color-plate-orange: #f0973a;
   --color-status-normal-fg: #2e7d32;
   --color-status-normal-bg: #e8f5e9;
   --color-status-waspada-fg: #9a5b00;
@@ -49,10 +66,17 @@
   --container-phone: 480px;
   --container-page: 1180px;
   --container-dialog: 400px;
+
+  --shadow-card: 0 1px 2px rgb(26 38 32 / 0.04), 0 6px 20px -8px rgb(29 92 66 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(26 38 32 / 0.05), 0 16px 32px -12px rgb(29 92 66 / 0.25);
 }
 
 @utility bg-hero {
-  background: linear-gradient(135deg, var(--color-hero-from), var(--color-hero-to));
+  /* Cahaya hangat terakota + oat supaya hijau tidak datar. */
+  background:
+    radial-gradient(circle at 88% 12%, rgb(217 137 108 / 0.38), transparent 42%),
+    radial-gradient(circle at 8% 100%, rgb(248 243 232 / 0.16), transparent 40%),
+    linear-gradient(135deg, var(--color-hero-from), var(--color-hero-to));
 }
 @utility border-thick {
   border-width: 1.5px;

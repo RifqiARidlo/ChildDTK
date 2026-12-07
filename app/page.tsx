@@ -70,7 +70,7 @@ export default async function LandingPage() {
           </div>
         </section>
 
-        <section aria-label="Isi aplikasi" className="border-b border-border-default bg-bg-surface">
+        <section aria-label="Isi aplikasi" className="border-b border-border-default bg-bg-warm">
           <dl className="mx-auto grid max-w-page grid-cols-2 gap-6 px-4 py-8 lg:grid-cols-4 lg:px-8">
             {facts.map((f) => (
               <div key={f.label} className="flex flex-col-reverse gap-1">
@@ -100,7 +100,7 @@ export default async function LandingPage() {
                 Ketuk bagian piring untuk melihat porsi dan contoh makanannya. Panduan sekali makan dari Kemenkes.
               </p>
             </div>
-            <div className="rounded-lg bg-bg-surface p-4 lg:p-8">
+            <div className="rounded-lg bg-bg-surface p-4 shadow-card lg:p-8">
               <IsiPiringku bare title="" examples={plateExamples()} />
             </div>
           </div>
@@ -110,9 +110,9 @@ export default async function LandingPage() {
           <h2 className="type-heading-lg">Cara kerja</h2>
           <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map(({ Icon, title, body }, i) => (
-              <li key={title} className="relative flex flex-col gap-2 rounded-lg border border-border-default bg-bg-surface p-5">
+              <li key={title} className="relative flex flex-col gap-2 rounded-lg border border-border-default bg-bg-surface p-5 shadow-card">
                 <span className="flex items-center gap-3">
-                  <span className="inline-flex size-9 items-center justify-center rounded-full bg-action-primary type-label text-text-on-primary">
+                  <span className={`inline-flex size-9 items-center justify-center rounded-full type-label ${i % 2 ? "bg-accent-warm text-text-primary" : "bg-action-primary text-text-on-primary"}`}>
                     {i + 1}
                   </span>
                   <Icon aria-hidden className="size-6 text-text-brand" />

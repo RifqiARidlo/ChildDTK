@@ -39,6 +39,14 @@ const TABS = [
   },
 ] as const;
 
+/** Warna kotak ikon bergantian (hiasan): hijau, oat, terakota, mint. */
+const TILE = [
+  "bg-bg-subtle text-action-primary",
+  "bg-bg-warm text-accent-warm",
+  "bg-plate-lauk text-plate-fish",
+  "bg-plate-buah text-plate-orange",
+];
+
 /** Tab fitur (pola ARIA tabs: panah kiri/kanan berpindah tab). */
 export function FeatureTabs() {
   const [active, setActive] = useState(0);
@@ -76,9 +84,9 @@ export function FeatureTabs() {
           <div
             key={title}
             style={{ animationDelay: `${i * 50}ms` }}
-            className="flex flex-col gap-2 rounded-lg border border-border-default bg-bg-surface p-5 transition hover:-translate-y-1 hover:border-border-brand hover:shadow-md animate-rise-in motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            className="flex flex-col gap-2 rounded-lg border border-border-default bg-bg-surface p-5 shadow-card transition hover:-translate-y-1 hover:border-border-brand hover:shadow-lift animate-rise-in motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
-            <span className="inline-flex size-11 items-center justify-center rounded-md bg-bg-subtle text-action-primary">
+            <span className={`inline-flex size-11 items-center justify-center rounded-md ${TILE[i % TILE.length]}`}>
               <Icon aria-hidden className="size-6" />
             </span>
             <h3 className="type-title">{title}</h3>
