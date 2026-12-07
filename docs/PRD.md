@@ -91,6 +91,7 @@ Benda fisik, bukan kode: puzzle piring, piring silikon, kartu panduan, dan QR. P
 - Isi Piringku bergambar dengan pilihan usia rekomendasi resep (default anak termuda), juga di Materi 2 (D-032). Diminta pengguna 8 Des 2026.
 - Manajemen pengguna berjenjang: admin pusat → akun faskes/Posyandu → kader & bidan; ibu mandiri dan bisa minta terhubung dari Profil, disetujui kader/bidan/faskes Posyandu itu (D-033). Diminta pengguna 8 Des 2026.
 - Profil ibu (`/ibu/profil`): data anak, tambah anak, Posyandu, ganti kata sandi, panduan, keluar (D-033). Diminta pengguna 8 Des 2026.
+- Ibu hamil sambil mengasuh balita: kartu sorotan di Beranda dan Belajar untuk memindah fokus anak/kehamilan; Profil memuat keduanya (D-035). Diminta pengguna 8 Des 2026.
 - State kosong, loading, dan error di setiap halaman data.
 - Disclaimer "edukasi umum, bukan diagnosis" di halaman ibu; "bukan keputusan klinis" di skor prenatal.
 
