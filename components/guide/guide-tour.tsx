@@ -306,7 +306,7 @@ export function GuideButton({ className = "" }: { className?: string }) {
       className={`inline-flex min-h-12 items-center gap-2 rounded-sm px-3 type-label text-action-primary hover:bg-bg-subtle ${className}`}
     >
       <CircleHelp aria-hidden className="size-5" />
-      Panduan
+      <span>Panduan</span>
     </button>
   );
 }

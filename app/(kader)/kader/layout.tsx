@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { signOut } from "@/app/(auth)/actions";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { KeyRound, LogOut } from "lucide-react";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import { SidebarNav } from "@/components/ui/sidebar-nav";
 import { APP_NAME } from "@/config/app";
 import { requireRole, STAFF_ROLES } from "@/lib/auth/require-role";
@@ -9,6 +11,9 @@ import { BrandMark } from "@/components/ui/brand-mark";
 import { GuideButton, GuideTour } from "@/components/guide/guide-tour";
 
 const ROLE_LABEL = { ibu: "Ibu", kader: "Kader", bidan: "Bidan", admin: "Admin" } as const;
+
+/** Baris aksi di kaki sidebar: sejajar dengan item navigasi. */
+const FOOT = "flex min-h-11 items-center gap-3 rounded-sm px-3 hover:bg-bg-subtle";
 
 export default async function KaderLayout({ children }: { children: ReactNode }) {
   const profile = await requireRole(STAFF_ROLES);
@@ -24,7 +29,14 @@ export default async function KaderLayout({ children }: { children: ReactNode })
               {posyandu?.name ?? "Semua Posyandu"} · {ROLE_LABEL[profile.role]}: {profile.fullName}
             </span>
           </span>
-          <GuideButton className="lg:hidden" />
+          <GuideButton className="lg:hidden max-sm:[&>span]:sr-only" />
+          <Link
+            href="/ganti-sandi"
+            aria-label="Ganti kata sandi"
+            className="inline-flex size-12 items-center justify-center rounded-sm text-action-primary hover:bg-bg-subtle lg:hidden"
+          >
+            <KeyRound aria-hidden className="size-5" />
+          </Link>
           <form action={signOut} className="lg:hidden">
             <Button type="submit" variant="ghost" className="-mr-2 px-3">
               Keluar
@@ -38,15 +50,19 @@ export default async function KaderLayout({ children }: { children: ReactNode })
           </p>
         </div>
         <SidebarNav canSeeAnc={profile.role !== "kader"} isAdmin={profile.role === "admin"} />
-        <GuideButton className="w-full justify-center max-lg:hidden lg:mt-auto" />
-        <ButtonLink variant="ghost" href="/ganti-sandi" className="w-full max-lg:hidden">
-          Ganti kata sandi
-        </ButtonLink>
-        <form action={signOut} className="max-lg:hidden">
-          <Button type="submit" variant="ghost" className="w-full">
-            Keluar
-          </Button>
-        </form>
+        <div className="flex flex-col gap-1 border-t border-border-default pt-3 max-lg:hidden lg:mt-auto">
+          <GuideButton className={`${FOOT} type-small`} />
+          <Link href="/ganti-sandi" className={`${FOOT} type-small text-action-primary`}>
+            <KeyRound aria-hidden className="size-5" />
+            Ganti kata sandi
+          </Link>
+          <form action={signOut}>
+            <button type="submit" className={`${FOOT} w-full type-small text-action-primary`}>
+              <LogOut aria-hidden className="size-5" />
+              Keluar
+            </button>
+          </form>
+        </div>
       </aside>
       <main className="flex min-w-0 flex-1 flex-col gap-6 px-4 py-7 md:px-8">{children}</main>
       <GuideTour kind={profile.role === "ibu" ? "kader" : profile.role} userId={profile.id} />
