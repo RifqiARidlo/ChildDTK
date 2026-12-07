@@ -16,7 +16,7 @@ import {
   listPosyandu,
   possibleDuplicates,
 } from "@/lib/db/queries/kader";
-import { alerts, ancVisits, children, feedingAssessments, measurements, pregnancies } from "@/lib/db/schema";
+import { alerts, ancVisits, children, feedingAssessments, measurements, pregnancies, profiles } from "@/lib/db/schema";
 import { ageMonths, daysBetween, fullYears, gestationalAge } from "@/lib/domain/age";
 import { ARCHIVE_REASONS, confirmsName, type ArchiveReason } from "@/lib/domain/archive";
 import { assessMeasurement } from "@/lib/domain/assess";
@@ -322,7 +322,16 @@ export async function linkChildToMother(_prev: FormState, data: FormData): Promi
     const message = "Akun ibu dengan email ini tidak ditemukan. Pastikan ibu sudah daftar di SapaTumbuh.";
     return { error: message, fieldErrors: { email: message }, values };
   }
-  await db().update(children).set({ motherProfileId: mother.id }).where(eq(children.id, child.id));
+  await db().transaction(async (tx) => {
+    await tx.update(children).set({ motherProfileId: mother.id }).where(eq(children.id, child.id));
+    // D-033: ibu yang belum punya Posyandu ikut terhubung ke Posyandu anak yang ditautkan petugas.
+    if (child.posyanduId) {
+      await tx
+        .update(profiles)
+        .set({ posyanduId: child.posyanduId })
+        .where(and(eq(profiles.id, mother.id), eq(profiles.role, "ibu"), isNull(profiles.posyanduId)));
+    }
+  });
   const dupes = await possibleDuplicates(mother.id, child);
   revalidatePath(`/kader/anak/${child.id}`);
   revalidatePath("/ibu", "layout");
