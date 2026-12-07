@@ -20,3 +20,9 @@ export function parseDecimal(text: string): number | null {
   const clean = text.trim().replace(",", ".");
   return /^\d+(\.\d+)?$/.test(clean) ? Number(clean) : null;
 }
+
+/** Rasio 0–1 jadi persen gaya Indonesia tanpa desimal bila bulat, mis. 0.125 → "12,5%". */
+export function formatPercent(ratio: number): string {
+  const pct = Math.round(ratio * 1000) / 10;
+  return `${Number.isInteger(pct) ? pct : formatNumber(pct, 1)}%`;
+}

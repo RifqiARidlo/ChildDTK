@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { reportCsv, summarizeReport, type ReportRow } from "@/lib/domain/report";
+import { formatPercent } from "@/lib/domain/format";
+import { previousMonths, reportCsv, reportTrend, summarizeReport, type ReportRow } from "@/lib/domain/report";
 
 const measured: ReportRow = {
   name: "Anak Contoh",
@@ -46,5 +47,28 @@ describe("laporan Posyandu", () => {
   it("CSV menetralkan teks yang diawali karakter rumus", () => {
     const row = reportCsv([notMeasured]).split("\r\n")[1]!;
     expect(row.startsWith(`"'=SUM(A1)"`)).toBe(true);
+  });
+});
+
+describe("tren laporan", () => {
+  it("persentase risiko+bahaya dihitung dari anak yang diukur; null bila belum ada yang diukur", () => {
+    const trend = reportTrend([
+      { month: "2026-11", summary: summarizeReport([notMeasured]) },
+      { month: "2026-12", summary: summarizeReport([measured, { ...measured, measurement: null }]) },
+    ]);
+    expect(trend[0]!.percent.lhfa).toBeNull();
+    expect(trend[1]).toMatchObject({ total: 2, measured: 1, flagged: { lhfa: 1, wfa: 0, wflh: 0 } });
+    expect(trend[1]!.percent.lhfa).toBe(100);
+    expect(trend[1]!.percent.wfa).toBe(0);
+  });
+
+  it("bulan-bulan sebelumnya melewati pergantian tahun", () => {
+    expect(previousMonths("2027-02", 4)).toEqual(["2026-11", "2026-12", "2027-01", "2027-02"]);
+  });
+
+  it("format persen gaya Indonesia", () => {
+    expect(formatPercent(0.125)).toBe("12,5%");
+    expect(formatPercent(1 / 3)).toBe("33,3%");
+    expect(formatPercent(0.5)).toBe("50%");
   });
 });

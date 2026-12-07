@@ -171,6 +171,61 @@ export async function latestFeeding(childId: string) {
 }
 
 /** K-08: anak di wilayah petugas + pengukuran terakhir pada bulan `month` (YYYY-MM) + peringatan terbukanya. */
+/** Baris laporan untuk beberapa bulan sekaligus (tren); tanpa daftar peringatan. Anak = yang terdaftar sekarang. */
+export async function trendRows(profile: Profile, months: readonly string[]): Promise<Map<string, ReportRow[]>> {
+  const result = new Map<string, ReportRow[]>(months.map((m) => [m, []]));
+  const first = months[0];
+  const last = months.at(-1);
+  if (!first || !last) return result;
+  const [year, mon] = last.split("-").map(Number) as [number, number];
+  const to = mon === 12 ? `${year + 1}-01-01` : `${year}-${String(mon + 1).padStart(2, "0")}-01`;
+  const kids = await db().select().from(children).where(childScope(profile));
+  if (kids.length === 0) return result;
+  const rows = await db()
+    .select()
+    .from(measurements)
+    .where(
+      and(
+        inArray(
+          measurements.childId,
+          kids.map((c) => c.id),
+        ),
+        gte(measurements.measuredOn, `${first}-01`),
+        lt(measurements.measuredOn, to),
+      ),
+    )
+    .orderBy(desc(measurements.measuredOn));
+  for (const month of months) {
+    const latest = new Map<string, Measurement>();
+    for (const m of rows) if (m.measuredOn.startsWith(month) && !latest.has(m.childId)) latest.set(m.childId, m);
+    result.set(
+      month,
+      kids.map((child) => {
+        const m = latest.get(child.id);
+        return {
+          name: child.name,
+          sex: child.sex,
+          birthDate: child.birthDate,
+          motherName: child.motherName,
+          measurement: m
+            ? {
+                measuredOn: m.measuredOn,
+                ageDays: m.ageDays,
+                weightKg: m.weightKg,
+                lengthHeightCm: m.lengthHeightCm,
+                position: m.position,
+                z: { lhfa: m.zLhfa, wfa: m.zWfa, wflh: m.zWflh },
+                categories: m.categories,
+              }
+            : null,
+          openAlerts: [],
+        };
+      }),
+    );
+  }
+  return result;
+}
+
 export async function reportRows(profile: Profile, month: string): Promise<ReportRow[]> {
   const from = `${month}-01`;
   const [year, mon] = month.split("-").map(Number) as [number, number];

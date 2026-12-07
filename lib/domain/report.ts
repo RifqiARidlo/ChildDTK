@@ -50,6 +50,46 @@ export function summarizeReport(rows: readonly ReportRow[]): ReportSummary {
   return { total: rows.length, measured: measured.length, categories, alerts };
 }
 
+/** Indikator tren: anak berkategori status `risiko` atau `bahaya` (pita Permenkes 2/2020 di config/clinical-rules.ts). */
+export const TREND_INDICATORS: readonly { key: Indicator; label: string; term: string }[] = [
+  { key: "lhfa", label: "Pendek dan sangat pendek (PB/U–TB/U)", term: "stunting" },
+  { key: "wfa", label: "BB kurang dan sangat kurang (BB/U)", term: "underweight" },
+  { key: "wflh", label: "Gizi kurang dan gizi buruk (BB/PB–BB/TB)", term: "wasting" },
+];
+
+export type TrendPoint = {
+  month: string;
+  total: number;
+  measured: number;
+  /** Jumlah anak risiko/bahaya per indikator; persen null bila belum ada yang diukur. */
+  flagged: Record<Indicator, number>;
+  percent: Record<Indicator, number | null>;
+};
+
+export function reportTrend(months: readonly { month: string; summary: ReportSummary }[]): TrendPoint[] {
+  return months.map(({ month, summary }) => {
+    const flagged = Object.fromEntries(
+      REPORT_INDICATORS.map(({ key }) => [
+        key,
+        summary.categories[key].filter((c) => c.status === "risiko" || c.status === "bahaya").reduce((n, c) => n + c.count, 0),
+      ]),
+    ) as Record<Indicator, number>;
+    const percent = Object.fromEntries(
+      REPORT_INDICATORS.map(({ key }) => [key, summary.measured ? (flagged[key] / summary.measured) * 100 : null]),
+    ) as Record<Indicator, number | null>;
+    return { month, total: summary.total, measured: summary.measured, flagged, percent };
+  });
+}
+
+/** `count` bulan berurutan yang berakhir di `month` (YYYY-MM), terlama dulu. */
+export function previousMonths(month: string, count: number): string[] {
+  const [year, mon] = month.split("-").map(Number) as [number, number];
+  return Array.from({ length: count }, (_, i) => {
+    const d = new Date(Date.UTC(year, mon - 1 - (count - 1 - i), 1));
+    return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+  });
+}
+
 /** Angka gaya Indonesia (koma desimal, tanpa tanda minus tipografis) agar terbaca Excel berbahasa Indonesia. */
 function csvNumber(value: number | null, decimals: number): string {
   return value === null ? "" : value.toFixed(decimals).replace(".", ",");
