@@ -3,6 +3,7 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { requireMother } from "@/lib/auth/require-role";
 import { BalitaHome } from "./balita-home";
 import { HamilHome } from "./hamil-home";
+import { GuideButton } from "@/components/guide/guide-tour";
 
 export const metadata = { title: "Beranda" };
 
@@ -15,6 +16,7 @@ export default async function HomePage() {
         <ButtonLink variant="ghost" href="/ibu/onboarding">
           Tambah anak / ganti jalur
         </ButtonLink>
+        <GuideButton className="justify-center lg:hidden" />
         <form action={signOut} className="grid lg:hidden">
           <Button type="submit" variant="ghost">
             Keluar

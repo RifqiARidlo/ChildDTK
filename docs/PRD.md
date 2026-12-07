@@ -78,6 +78,7 @@ Benda fisik, bukan kode: puzzle piring, piring silikon, kartu panduan, dan QR. P
 - Admin: menu **Kelola akun** (`/kader/akun`) untuk membuat akun dan mengubah peran/Posyandu (O-10, 6 Des 2026). Kriteria: hanya admin yang bisa membuka; admin tidak bisa menurunkan perannya sendiri; kader/bidan wajib punya Posyandu.
 - Halaman publik tanpa login (usulan disetujui pengguna 6 Des 2026): `/isi-piringku` (tujuan QR kartu P3, O-22) dan `/sumber` (daftar dokumen sumber, W10). Kriteria: tidak membaca database atau sesi; setiap kartu tetap menyebut sumber.
 - Isi Piringku interaktif (W2): ketuk bagian piring untuk membuka materi terkait dan 2 resep MP-ASI 12–24 bln yang memuat kelompok pangan itu. Jalur hamil hanya mendapat tautan materi.
+- Panduan pengguna bertahap per peran (ibu balita, ibu hamil, kader, bidan, admin): tampil otomatis saat pertama masuk (sekali per akun per perangkat, disimpan di `localStorage`), bisa dibuka lagi lewat tombol "Panduan". Diminta pengguna 7 Des 2026.
 - State kosong, loading, dan error di setiap halaman data.
 - Disclaimer "edukasi umum, bukan diagnosis" di halaman ibu; "bukan keputusan klinis" di skor prenatal.
 
