@@ -26,10 +26,11 @@ Target: MVP yang bisa didemokan end-to-end oleh orang di luar tim, memakai data 
 
 | Peran | Cara dapat akun | Bisa melihat |
 |---|---|---|
-| `ibu` | Daftar sendiri (email + kata sandi) | Hanya data dirinya, anaknya, kehamilannya |
-| `kader` | Dibuat admin (menu Kelola akun, seed, atau `npm run akun:buat`) | Data anak di Posyandu-nya |
-| `bidan` | Dibuat admin (menu Kelola akun) | Data anak & kehamilan di Posyandu-nya + form ANC |
-| `admin` | Seed, atau dibuat admin lain | Semua (untuk demo & manajemen akun) |
+| `ibu` | Daftar sendiri (email + kata sandi). Mandiri; boleh minta terhubung ke satu Posyandu dari Profil | Hanya data dirinya, anaknya, kehamilannya |
+| `kader` | Dibuat akun faskes atau admin (Kelola akun, seed, atau `npm run akun:buat`); wajib terikat satu Posyandu | Data anak di Posyandu-nya; menyetujui permintaan ibu |
+| `bidan` | Dibuat akun faskes atau admin; wajib terikat satu Posyandu | Data anak & kehamilan di Posyandu-nya + form ANC; menyetujui permintaan ibu |
+| `faskes` | Dibuat admin; satu akun pengelola per Posyandu/faskes (D-033) | Seperti kader untuk Posyandu-nya (tanpa ANC) + Kelola akun kader/bidan, tautan atur sandi untuk kader/bidan/ibu terhubung, Arsip anak (pulihkan) |
+| `admin` | Seed, atau dibuat admin lain | Pusat: semua Posyandu, Faskes & Posyandu, Kelola akun, Arsip (termasuk hapus permanen), Aktivitas |
 
 ## 4. Cakupan MVP
 
@@ -88,6 +89,8 @@ Benda fisik, bukan kode: puzzle piring, piring silikon, kartu panduan, dan QR. P
 - Lupa kata sandi, ganti kata sandi (semua peran), dan admin kirim tautan atur sandi (D-030). Diminta pengguna 8 Des 2026.
 - Grafik di Laporan: sebaran kategori, tren 6 bulan, cakupan penimbangan (D-031). Diminta pengguna 8 Des 2026.
 - Isi Piringku bergambar dengan pilihan usia rekomendasi resep (default anak termuda), juga di Materi 2 (D-032). Diminta pengguna 8 Des 2026.
+- Manajemen pengguna berjenjang: admin pusat → akun faskes/Posyandu → kader & bidan; ibu mandiri dan bisa minta terhubung dari Profil, disetujui kader/bidan/faskes Posyandu itu (D-033). Diminta pengguna 8 Des 2026.
+- Profil ibu (`/ibu/profil`): data anak, tambah anak, Posyandu, ganti kata sandi, panduan, keluar (D-033). Diminta pengguna 8 Des 2026.
 - State kosong, loading, dan error di setiap halaman data.
 - Disclaimer "edukasi umum, bukan diagnosis" di halaman ibu; "bukan keputusan klinis" di skor prenatal.
 

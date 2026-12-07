@@ -76,7 +76,8 @@ Semua tabel: `id uuid pk default gen_random_uuid()`, `created_at timestamptz def
 | Tabel | Kolom utama | Catatan |
 |---|---|---|
 | `posyandu` | name, village, puskesmas | |
-| `profiles` | id (= auth.users.id), role (`ibu`/`kader`/`bidan`/`admin`), full_name, posyandu_id? , onboarding_track (`balita`/`hamil`)? | Dibuat saat daftar; role default `ibu` |
+| `profiles` | id (= auth.users.id), role (`ibu`/`kader`/`bidan`/`faskes`/`admin`), full_name, posyandu_id? , onboarding_track (`balita`/`hamil`)? | Dibuat saat daftar; role default `ibu`. posyandu_id wajib untuk kader/bidan/faskes; untuk ibu terisi setelah permintaan disetujui (D-033) |
+| `connection_requests` | id, mother_profile_id, posyandu_id, status (`pending`/`accepted`/`rejected`/`cancelled`), note? (≤ 200), decided_by?, decided_at?, created_at | Permintaan ibu terhubung ke Posyandu (D-033). Disetujui: profil ibu + anak/kehamilan tanpa Posyandu masuk Posyandu itu |
 | `children` | name, sex (`L`/`P`), birth_date (date), mother_name, mother_profile_id?, posyandu_id?, created_by, archived_at?, archived_by?, archive_reason? | Anak bisa didaftarkan ibu (punya mother_profile_id) atau kader; kader/bidan menautkannya ke akun ibu lewat email (D-027). `archived_at` terisi = dihapus kader/bidan, hanya terlihat di Arsip admin (D-025) |
 | `measurements` | child_id, measured_on (date), age_days, weight_kg numeric(5,2)?, length_height_cm numeric(5,1)?, position (`recumbent`/`standing`), source (`manual`/`device`), measured_by, z_lhfa?, z_wfa?, z_wflh?, categories jsonb, flags jsonb, calc_version | z-score disimpan saat simpan + versi engine |
 | `alerts` | child_id, measurement_id, rule_code, level (`waspada`/`risiko`/`bahaya`), title, reason, recommendation, provisional bool, status (`open`/`done`), resolved_by?, resolved_at?, resolution_note? | Satu aturan terpicu = satu baris |
