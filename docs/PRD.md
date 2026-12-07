@@ -79,6 +79,9 @@ Benda fisik, bukan kode: puzzle piring, piring silikon, kartu panduan, dan QR. P
 - Halaman publik tanpa login (usulan disetujui pengguna 6 Des 2026): `/isi-piringku` (tujuan QR kartu P3, O-22) dan `/sumber` (daftar dokumen sumber, W10). Kriteria: tidak membaca database atau sesi; setiap kartu tetap menyebut sumber.
 - Isi Piringku interaktif (W2): ketuk bagian piring untuk membuka materi terkait dan 2 resep MP-ASI 12–24 bln yang memuat kelompok pangan itu. Jalur hamil hanya mendapat tautan materi.
 - Panduan pengguna bertahap per peran (ibu balita, ibu hamil, kader, bidan, admin) dengan sorotan: panduan membuka halaman fitur, menyorot elemennya, dan menjelaskannya di samping. Tampil otomatis saat pertama masuk (sekali per akun per perangkat, disimpan di `localStorage`), bisa dibuka lagi lewat tombol "Panduan". Diminta pengguna 7 Des 2026.
+- Hapus data anak (kader/bidan/admin) dari halaman detail anak, dengan alasan dan konfirmasi nama; data masuk **Arsip anak** (`/kader/arsip`, khusus admin) yang bisa dipulihkan atau dihapus permanen (D-025). Diminta tim 7 Des 2026.
+- Makanan/bahan tulis sendiri: di Catat makan (nama + kelompok pangan, ikut skor) dan di Resep (filter bahan bebas) (D-026). Diminta tim 7 Des 2026.
+- Foto resep asli menggantikan ikon bahan utama setelah tim menyediakan foto berlisensi jelas; daftar dan spesifikasi di `docs/FOTO-RESEP.md`.
 - State kosong, loading, dan error di setiap halaman data.
 - Disclaimer "edukasi umum, bukan diagnosis" di halaman ibu; "bukan keputusan klinis" di skor prenatal.
 
