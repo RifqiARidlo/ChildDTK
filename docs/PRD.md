@@ -87,6 +87,7 @@ Benda fisik, bukan kode: puzzle piring, piring silikon, kartu panduan, dan QR. P
 - Beranda publik di `/` dengan navbar Masuk/Daftar dan logo tim (D-029). Diminta pengguna 8 Des 2026.
 - Lupa kata sandi, ganti kata sandi (semua peran), dan admin kirim tautan atur sandi (D-030). Diminta pengguna 8 Des 2026.
 - Grafik di Laporan: sebaran kategori, tren 6 bulan, cakupan penimbangan (D-031). Diminta pengguna 8 Des 2026.
+- Isi Piringku bergambar dengan pilihan usia rekomendasi resep (default anak termuda), juga di Materi 2 (D-032). Diminta pengguna 8 Des 2026.
 - State kosong, loading, dan error di setiap halaman data.
 - Disclaimer "edukasi umum, bukan diagnosis" di halaman ibu; "bukan keputusan klinis" di skor prenatal.
 
