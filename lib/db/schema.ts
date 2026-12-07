@@ -64,6 +64,10 @@ export const children = pgTable(
       .notNull()
       .references(() => profiles.id),
     createdAt: createdAt(),
+    // Dihapus kader/bidan = diarsipkan; hilang dari semua tampilan, bisa dipulihkan atau dihapus permanen oleh admin.
+    archivedAt: timestamp("archived_at", { withTimezone: true }),
+    archivedBy: uuid("archived_by").references(() => profiles.id),
+    archiveReason: text("archive_reason"),
   },
   (t) => [
     check("children_sex_check", sql`${t.sex} in ('L', 'P')`),

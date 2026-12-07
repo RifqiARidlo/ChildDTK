@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Archive,
   Baby,
   BarChart3,
   Bell,
@@ -40,6 +41,7 @@ const ICONS: Record<GuideIcon, typeof Sprout> = {
   userCog: UserCog,
   help: CircleHelp,
   salad: Salad,
+  archive: Archive,
 };
 
 const SEEN_EVENT = "sapatumbuh:panduan-dilihat";
@@ -236,7 +238,7 @@ export function GuideTour({ kind, userId }: { kind: GuideKind; userId: string })
       >
         <div key={step} className="flex flex-col gap-3 animate-rise-in">
           <div className="flex items-center gap-3">
-            <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-bg-sun text-action-primary">
+            <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-bg-subtle text-action-primary">
               <Icon aria-hidden className="size-5" />
             </span>
             <p className="flex-1 type-caption text-text-secondary">

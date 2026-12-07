@@ -19,7 +19,8 @@ export type GuideIcon =
   | "report"
   | "userCog"
   | "help"
-  | "salad";
+  | "salad"
+  | "archive";
 
 export type GuideStep = { icon: GuideIcon; title: string; body: string; page?: string; target?: string };
 export type GuideKind = "ibu-balita" | "ibu-hamil" | "kader" | "bidan" | "admin";
@@ -69,14 +70,14 @@ const IBU_BALITA: GuideStep[] = [
   {
     icon: "utensils",
     title: "Cari resep MP-ASI",
-    body: "Pilih usia anak dan ketuk bahan yang ada di rumah. Resep dengan lauk hewani tampil paling atas.",
+    body: "Pilih usia anak dan ketuk bahan yang ada di rumah, atau tulis bahan lain sendiri. Resep dengan lauk hewani tampil paling atas.",
     page: "/ibu/resep",
     target: "resep-filter",
   },
   {
     icon: "notebook",
     title: "Catat makan",
-    body: "Ketuk makanan yang dimakan si kecil hari ini, lalu simpan. Skor keragaman di beranda ikut diperbarui.",
+    body: "Ketuk makanan yang dimakan si kecil hari ini, lalu simpan. Tidak ada di daftar? Tulis sendiri dan pilih kelompok pangannya.",
     page: "/ibu/catat",
     target: "catat-pilih",
   },
@@ -143,7 +144,7 @@ const STAFF = (extra: GuideStep[]): GuideStep[] => [
   {
     icon: "users",
     title: "Daftar anak",
-    body: "Tambah anak baru, cari nama, buka riwayat dan grafik, serta isi kuesioner praktik makan untuk rekomendasi konseling.",
+    body: "Tambah anak baru, cari nama, buka riwayat dan grafik, serta isi kuesioner praktik makan. Data yang salah atau ganda bisa dihapus dari halaman detail anak.",
     page: "/kader/anak",
     target: "nav-anak",
   },
@@ -191,6 +192,13 @@ export const GUIDES: Record<GuideKind, GuideStep[]> = {
       body: "Khusus admin: buat akun kader, bidan, ibu, atau admin lain, lalu atur peran dan Posyandu-nya.",
       page: "/kader/akun",
       target: "nav-akun",
+    },
+    {
+      icon: "archive",
+      title: "Arsip anak",
+      body: "Anak yang dihapus kader/bidan masuk ke sini. Pulihkan bila keliru, atau hapus permanen beserta seluruh riwayatnya.",
+      page: "/kader/arsip",
+      target: "nav-arsip",
     },
   ]),
 };

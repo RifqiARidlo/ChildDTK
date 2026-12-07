@@ -1,12 +1,13 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost";
+export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 
 const VARIANT: Record<ButtonVariant, string> = {
   primary: "bg-action-primary text-text-on-primary hover:bg-action-primary-hover",
   secondary: "border-thick border-border-brand bg-bg-surface text-action-primary hover:bg-bg-subtle",
   ghost: "text-action-primary hover:bg-bg-subtle",
+  danger: "border-thick border-status-bahaya-fg bg-bg-surface text-status-bahaya-fg hover:bg-status-bahaya-bg",
 };
 
 export function buttonClass(variant: ButtonVariant = "primary", className = ""): string {

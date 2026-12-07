@@ -23,15 +23,15 @@ function Helper({ id, error, helper }: { id: string; error?: string; helper?: Re
 
 type FieldProps = { label: string; name: string; error?: string; helper?: ReactNode };
 
-export function TextField({ label, name, error, helper, ...props }: FieldProps & ComponentProps<"input">) {
-  const describedBy = `${name}-help`;
+export function TextField({ label, name, error, helper, id = name, ...props }: FieldProps & ComponentProps<"input">) {
+  const describedBy = `${id}-help`;
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={name} className="type-label">
+      <label htmlFor={id} className="type-label">
         {label}
       </label>
       <input
-        id={name}
+        id={id}
         name={name}
         aria-invalid={Boolean(error)}
         aria-describedby={describedBy}

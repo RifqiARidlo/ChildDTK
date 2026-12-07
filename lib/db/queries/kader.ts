@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, desc, eq, gte, ilike, inArray, lt, sql, type SQL } from "drizzle-orm";
+import { and, asc, desc, eq, gte, ilike, inArray, isNull, lt, sql, type SQL } from "drizzle-orm";
 import type { Profile } from "@/lib/auth/require-role";
 import { db } from "@/lib/db/client";
 import {
@@ -29,7 +29,9 @@ function scope(profile: Profile, column: typeof children.posyanduId | typeof pre
   return eq(column, profile.posyanduId);
 }
 
-export const childScope = (profile: Profile) => scope(profile, children.posyanduId);
+/** Anak aktif di wilayah petugas. Anak yang diarsipkan hanya terlihat di halaman Arsip (admin). */
+export const childScope = (profile: Profile): SQL =>
+  and(scope(profile, children.posyanduId), isNull(children.archivedAt)) ?? NOTHING;
 
 export async function getPosyandu(profile: Profile) {
   if (!profile.posyanduId) return null;

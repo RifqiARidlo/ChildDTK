@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PageHeader } from "@/components/kader/page-header";
 import { Avatar } from "@/components/ui/avatar";
 import { Button, ButtonLink } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { Card, Notice } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { TextField } from "@/components/ui/field";
 import { requireRole, STAFF_ROLES } from "@/lib/auth/require-role";
@@ -13,9 +13,13 @@ import { ageMonths, daysBetween } from "@/lib/domain/age";
 
 export const metadata = { title: "Daftar anak" };
 
-export default async function ChildrenPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+export default async function ChildrenPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string; dihapus?: string }>;
+}) {
   const profile = await requireRole(STAFF_ROLES);
-  const { q } = await searchParams;
+  const { q, dihapus } = await searchParams;
   const search = (typeof q === "string" ? q : "").trim().slice(0, 100);
   const rows = await listChildren(profile, search);
   const date = today();
@@ -26,6 +30,11 @@ export default async function ChildrenPage({ searchParams }: { searchParams: Pro
         subtitle={`${rows.length} anak · data contoh (fiktif)`}
         action={<ButtonLink href="/kader/anak/tambah">+ Tambah anak</ButtonLink>}
       />
+      {dihapus === "1" && (
+        <Notice tone="success">
+          Data anak dihapus dari daftar dan disimpan di arsip. Admin bisa memulihkannya bila keliru.
+        </Notice>
+      )}
       <form role="search" className="flex flex-wrap items-end gap-3">
         <div className="min-w-60 flex-1">
           <TextField label="Cari nama anak" name="q" type="search" defaultValue={search} />

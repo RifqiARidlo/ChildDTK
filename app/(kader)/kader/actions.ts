@@ -1,6 +1,6 @@
 "use server";
 
-import { and, eq } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -11,6 +11,7 @@ import { db } from "@/lib/db/client";
 import { ewsHistory, getChild, getPregnancy, listPosyandu } from "@/lib/db/queries/kader";
 import { alerts, ancVisits, children, feedingAssessments, measurements, pregnancies } from "@/lib/db/schema";
 import { ageMonths, daysBetween, fullYears, gestationalAge } from "@/lib/domain/age";
+import { ARCHIVE_REASONS, confirmsName, type ArchiveReason } from "@/lib/domain/archive";
 import { assessMeasurement } from "@/lib/domain/assess";
 import { evaluateFeeding } from "@/lib/domain/feeding-rules";
 import { FOOD_GROUPS, type FoodGroupId } from "@/lib/domain/mdd";
@@ -63,6 +64,36 @@ export async function addChild(_prev: FormState, data: FormData): Promise<FormSt
     .returning({ id: children.id });
   revalidatePath("/kader", "layout");
   redirect(`/kader/anak/${row!.id}`);
+}
+
+/* ---------- Hapus (arsip) anak ---------- */
+
+const archiveSchema = z.object({
+  childId: zId,
+  reason: z.enum(ARCHIVE_REASONS.map((r) => r.value) as [ArchiveReason, ...ArchiveReason[]], {
+    error: "Pilih alasan.",
+  }),
+  confirmName: z.string().max(200),
+});
+
+/** Kader/bidan/admin menghapus anak dari daftar: data diarsipkan, bukan dihapus permanen. */
+export async function archiveChild(_prev: FormState, data: FormData): Promise<FormState> {
+  const profile = await requireRole(STAFF_ROLES);
+  const values = formValues(data);
+  const parsed = archiveSchema.safeParse(values);
+  if (!parsed.success) return invalid(parsed.error, values);
+  const child = await getChild(profile, parsed.data.childId);
+  if (!child) return { error: "Data anak tidak ditemukan atau sudah dihapus." };
+  if (!confirmsName(parsed.data.confirmName, child.name)) {
+    return { error: "Nama tidak cocok.", fieldErrors: { confirmName: `Ketik "${child.name}" untuk konfirmasi.` }, values };
+  }
+  await db()
+    .update(children)
+    .set({ archivedAt: new Date(), archivedBy: profile.id, archiveReason: parsed.data.reason })
+    .where(and(eq(children.id, child.id), isNull(children.archivedAt)));
+  revalidatePath("/kader", "layout");
+  revalidatePath("/ibu", "layout");
+  redirect("/kader/anak?dihapus=1");
 }
 
 /* ---------- K-02 ---------- */

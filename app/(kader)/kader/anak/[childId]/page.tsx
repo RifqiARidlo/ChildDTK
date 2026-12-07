@@ -8,6 +8,7 @@ import { listMeasurements } from "@/lib/db/queries/kader";
 import { ageMonths, daysBetween } from "@/lib/domain/age";
 import { formatNumber, formatWeight } from "@/lib/domain/format";
 import { loadChild, sexLabel } from "./load-child";
+import { ArchiveChildForm } from "@/components/kader/archive-forms";
 
 export const metadata = { title: "Detail anak" };
 
@@ -112,6 +113,7 @@ export default async function ChildPage({ params }: { params: Promise<{ childId:
           </Card>
         </>
       )}
+      <ArchiveChildForm childId={child.id} childName={child.name} />
     </>
   );
 }

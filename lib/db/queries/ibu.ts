@@ -10,7 +10,7 @@ export function listMyChildren(profileId: string) {
   return db()
     .select()
     .from(children)
-    .where(eq(children.motherProfileId, profileId))
+    .where(and(eq(children.motherProfileId, profileId), isNull(children.archivedAt)))
     .orderBy(desc(children.birthDate));
 }
 
@@ -18,7 +18,7 @@ export async function getMyChild(profileId: string, childId: string) {
   const [row] = await db()
     .select()
     .from(children)
-    .where(and(eq(children.id, childId), eq(children.motherProfileId, profileId)));
+    .where(and(eq(children.id, childId), eq(children.motherProfileId, profileId), isNull(children.archivedAt)));
   return row ?? null;
 }
 
