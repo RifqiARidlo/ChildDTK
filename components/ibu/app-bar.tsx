@@ -3,7 +3,7 @@ import Link from "next/link";
 import { APP_NAME } from "@/config/app";
 import { BrandMark } from "@/components/ui/brand-mark";
 
-const BAR = "flex min-h-14 items-center gap-3 border-b border-border-default bg-bg-surface px-4";
+const BAR = "flex min-h-14 items-center gap-3 bg-bg-surface/70 px-4 backdrop-blur-xl";
 
 export function BrandBar() {
   return (

@@ -8,8 +8,9 @@ import { MobileMenu } from "./mobile-menu";
 /** Navbar situs publik. `appHref` terisi bila pengguna sudah masuk. Di HP, tautan pindah ke menu. */
 export function SiteNav({ appHref }: { appHref: string | null }) {
   return (
-    <header className="sticky top-0 z-20 border-b border-border-default bg-bg-surface/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-page items-center gap-3 px-4 lg:gap-8 lg:px-8">
+    // D-038: navbar berupa pil kaca yang mengambang di atas halaman.
+    <header className="sticky top-0 z-30 px-3 pt-3 lg:px-6">
+      <div className="glass mx-auto flex h-16 max-w-page items-center gap-3 rounded-full pr-2 pl-4 shadow-card lg:gap-8 lg:pl-5">
         <Link href="/" className="flex min-h-11 items-center gap-2.5">
           <BrandMark />
           <span className="type-title">{APP_NAME}</span>

@@ -5,7 +5,7 @@ import Link from "next/link";
 /** Pintu masuk game Main Bareng Piri (D-037), dipakai di beranda publik, /isi-piringku, dan beranda ibu. */
 export function PiriCard({ className = "" }: { className?: string }) {
   return (
-    <div className={`flex items-center gap-4 rounded-lg bg-bg-sea p-4 lg:p-5 ${className}`}>
+    <div className={`flex items-center gap-4 rounded-xl bg-bg-surface/80 p-4 shadow-card lg:p-5 ${className}`}>
       <Image src="/piri/piri-melambai.webp" alt="" width={221} height={179} className="h-20 w-auto shrink-0 animate-bob" />
       <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
         <h2 className="type-title">Main Bareng Piri</h2>

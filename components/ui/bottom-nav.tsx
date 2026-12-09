@@ -17,7 +17,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Navigasi utama"
-      className="sticky bottom-0 z-10 grid grid-cols-5 border-t border-border-default bg-bg-surface py-1 lg:hidden"
+      className="glass sticky bottom-3 z-20 mx-3 mb-3 grid grid-cols-5 rounded-full px-1 py-1 shadow-lift lg:hidden"
     >
       {IBU_NAV.map(({ href, label, Icon }) => {
         const active = pathname.startsWith(href);

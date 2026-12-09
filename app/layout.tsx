@@ -24,7 +24,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="id" className={`${inter.variable} ${plusJakarta.variable}`}>
-      <body>
+      <body className="bg-ambient">
         {children}
         <ActivityTracker />
       </body>

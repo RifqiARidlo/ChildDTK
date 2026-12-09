@@ -21,7 +21,7 @@ export function Card({
   guide?: string;
 }) {
   return (
-    <section id={id} data-guide={guide} className={`rounded-lg ${TONE[tone]} ${className}`}>
+    <section id={id} data-guide={guide} className={`rounded-xl ${TONE[tone]} ${className}`}>
       {children}
     </section>
   );

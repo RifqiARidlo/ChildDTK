@@ -106,7 +106,7 @@ export function FeatureTabs() {
               {tab.items.map(({ Icon, title, body }, i) => (
                 <div
                   key={title}
-                  className="flex flex-col gap-2 rounded-lg border border-border-default bg-bg-surface p-5 shadow-card transition hover:-translate-y-1 hover:border-border-brand hover:shadow-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  className="flex flex-col gap-2 rounded-xl border border-border-default bg-bg-surface p-5 shadow-card transition hover:-translate-y-1 hover:border-border-brand hover:shadow-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
                   <span className={`inline-flex size-11 items-center justify-center rounded-md ${TILE[i % TILE.length]}`}>
                     <Icon aria-hidden className="size-6" />

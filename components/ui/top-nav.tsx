@@ -11,8 +11,8 @@ import { GuideButton } from "@/components/guide/guide-tour";
 export function TopNav() {
   const pathname = usePathname();
   return (
-    <header className="sticky top-0 z-10 hidden border-b border-border-default bg-bg-surface lg:block">
-      <div className="mx-auto flex h-16 max-w-page items-center gap-8 px-8">
+    <header className="sticky top-0 z-20 hidden px-6 pt-3 lg:block">
+      <div className="glass mx-auto flex h-16 max-w-page items-center gap-8 rounded-full px-5 shadow-card">
         <Link href="/ibu/beranda" className="flex min-h-11 items-center gap-3">
           <BrandMark />
           <span className="type-title">{APP_NAME}</span>
