@@ -15,14 +15,15 @@ import { GuideButton, GuideTour } from "@/components/guide/guide-tour";
 const ROLE_LABEL = { ibu: "Ibu", kader: "Kader", bidan: "Bidan", faskes: "Faskes", admin: "Admin" } as const;
 
 /** Baris aksi di kaki sidebar: sejajar dengan item navigasi. */
-const FOOT = "flex min-h-11 items-center gap-3 rounded-sm px-3 hover:bg-bg-subtle";
+const FOOT = "flex min-h-11 items-center gap-3 rounded-xl px-3 hover:bg-bg-subtle";
 
 export default async function KaderLayout({ children }: { children: ReactNode }) {
   const profile = await requireRole(STAFF_ROLES);
   const [posyandu, pending] = await Promise.all([getPosyandu(profile), pendingRequestCount(profile)]);
   return (
-    <div className="min-h-dvh lg:flex">
-      <aside className="flex shrink-0 flex-col gap-2 border-border-default bg-bg-surface px-3 pt-3 max-lg:border-b lg:sticky lg:top-0 lg:h-dvh lg:w-sidebar lg:overflow-y-auto lg:border-r lg:py-5">
+    <div className="min-h-dvh lg:flex lg:gap-2 lg:p-3">
+      {/* D-038: sidebar = panel kaca mengambang (desktop); bilah atas kartu kaca (HP/tablet). */}
+      <aside className="glass z-20 mx-3 mt-3 flex shrink-0 flex-col gap-2 rounded-2xl px-3 pt-3 shadow-card lg:sticky lg:top-3 lg:m-0 lg:h-[calc(100dvh-1.5rem)] lg:w-sidebar lg:overflow-y-auto lg:py-5">
         <div className="flex items-center gap-2.5 px-2">
           <BrandMark />
           <span className="flex min-w-0 flex-1 flex-col">
@@ -35,17 +36,17 @@ export default async function KaderLayout({ children }: { children: ReactNode })
           <Link
             href="/ganti-sandi"
             aria-label="Ganti kata sandi"
-            className="inline-flex size-12 items-center justify-center rounded-sm text-action-primary hover:bg-bg-subtle lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full text-action-primary hover:bg-bg-subtle lg:hidden"
           >
             <KeyRound aria-hidden className="size-5" />
           </Link>
           <form action={signOut} className="lg:hidden">
-            <Button type="submit" variant="ghost" className="-mr-2 px-3">
+            <Button type="submit" variant="ghost" pill className="-mr-1 px-3">
               Keluar
             </Button>
           </form>
         </div>
-        <div className="rounded-md bg-bg-page p-3 max-lg:hidden">
+        <div className="rounded-xl bg-bg-surface/70 p-3 max-lg:hidden">
           <p className="type-label">{posyandu?.name ?? "Semua Posyandu"}</p>
           <p className="type-small text-text-secondary">
             {ROLE_LABEL[profile.role]}: {profile.fullName}
@@ -71,7 +72,7 @@ export default async function KaderLayout({ children }: { children: ReactNode })
           </form>
         </div>
       </aside>
-      <main className="flex min-w-0 flex-1 flex-col gap-6 px-4 py-7 md:px-8">{children}</main>
+      <main className="flex min-w-0 flex-1 flex-col gap-6 px-4 py-7 md:px-8 lg:py-5">{children}</main>
       <GuideTour kind={profile.role === "ibu" ? "kader" : profile.role} userId={profile.id} />
     </div>
   );

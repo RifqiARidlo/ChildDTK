@@ -56,7 +56,7 @@ export function SidebarNav({
     >
       {items.map(({ href, label, Icon, disabledNote, ...rest }) => {
         const badge = "badge" in rest ? rest.badge : 0;
-        const base = "flex min-h-12 shrink-0 items-center gap-3 whitespace-nowrap rounded-sm px-3";
+        const base = "flex min-h-11 shrink-0 items-center gap-3 whitespace-nowrap rounded-xl px-3";
         if (disabledNote) {
           return (
             <span key={href} aria-disabled="true" className={`${base} type-small text-text-secondary max-lg:hidden`}>
@@ -72,7 +72,7 @@ export function SidebarNav({
             href={href}
             aria-current={active ? "page" : undefined}
             data-guide={`nav-${href.split("/").pop()}`}
-            className={`${base} ${active ? "bg-bg-subtle type-label text-action-primary" : "type-small text-text-primary hover:bg-bg-page"}`}
+            className={`${base} ${active ? "bg-bg-subtle type-label text-action-primary" : "type-small text-text-primary hover:bg-bg-surface/80"}`}
           >
             <Icon aria-hidden className="size-5" />
             {label}
