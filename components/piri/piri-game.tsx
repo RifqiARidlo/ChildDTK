@@ -106,6 +106,11 @@ const PART_STYLE: Record<PlatePartKey, string> = {
   buah: "fill-plate-buah",
 };
 const R = 44;
+/** HP: satu kolom selebar layar HP. Desktop (lg): bidang 5xl dengan dua kolom. Latar bagian tetap penuh. */
+const SHELL =
+  "mx-auto flex w-full max-w-phone flex-1 flex-col gap-3 px-5 pt-4 pb-6 lg:max-w-5xl lg:gap-6 lg:px-8 lg:pt-8 lg:pb-10";
+const COLS = "flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-10";
+const COL = "flex flex-col gap-3 lg:gap-4";
 const img = (name: string) => `/piri/${name}.webp`;
 
 /** Ukuran asli gambar (public/piri, dari prototipe Mia) supaya proporsinya tidak berubah. */
@@ -137,10 +142,24 @@ function Pic({ name, alt, ...rest }: PicProps) {
 }
 
 function Bubble({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <p className={`rounded-lg bg-bg-surface px-4 py-2.5 text-center type-body-strong shadow-card ${className}`}>{children}</p>;
+  return (
+    <p className={`rounded-lg bg-bg-surface px-4 py-2.5 text-center type-body-strong shadow-card ${className}`}>
+      {children}
+    </p>
+  );
 }
 
-function Cta({ children, onClick, href, ghost = false }: { children: ReactNode; onClick?: () => void; href?: string; ghost?: boolean }) {
+function Cta({
+  children,
+  onClick,
+  href,
+  ghost = false,
+}: {
+  children: ReactNode;
+  onClick?: () => void;
+  href?: string;
+  ghost?: boolean;
+}) {
   const cls = `flex min-h-14 w-full items-center justify-center rounded-lg px-5 type-title transition active:translate-y-0.5 ${ghost ? "border-thick border-border-brand bg-bg-surface text-action-primary" : "bg-action-primary text-text-on-primary shadow-lift"}`;
   return href ? (
     <Link href={href} className={cls}>
@@ -153,7 +172,7 @@ function Cta({ children, onClick, href, ghost = false }: { children: ReactNode; 
   );
 }
 
-export function PiriGame() {
+export function PiriGame({ exitHref }: { exitHref: string }) {
   const state = useSyncExternalStore(subscribe, readState, () => null);
   const [view, setView] = useState<View>("home");
   const [sound, setSound] = useState(true);
@@ -165,10 +184,19 @@ export function PiriGame() {
   const [veg, setVeg] = useState<VegKey>("wortel");
   const [fact, setFact] = useState<string | null>(null);
   const [dance, setDance] = useState(0);
-  const [drag, setDrag] = useState<{ key: FoodKey; x: number; y: number } | null>(null);
+  const [drag, setDrag] = useState<{
+    key: FoodKey;
+    x: number;
+    y: number;
+  } | null>(null);
   const viewRef = useRef<View>("home");
   const plateRef = useRef<SVGSVGElement>(null);
-  const dragStart = useRef<{ key: FoodKey; x: number; y: number; moved: boolean } | null>(null);
+  const dragStart = useRef<{
+    key: FoodKey;
+    x: number;
+    y: number;
+    moved: boolean;
+  } | null>(null);
 
   useEffect(() => {
     viewRef.current = view;
@@ -298,331 +326,459 @@ export function PiriGame() {
   );
 
   return (
-    <div className="relative mx-auto flex min-h-dvh w-full max-w-phone flex-col overflow-hidden bg-bg-page">
+    <div className="relative flex min-h-dvh w-full flex-col overflow-x-hidden bg-bg-page">
       {shown === "home" && (
-        <section aria-label="Beranda Piri" className="flex flex-1 flex-col gap-4 bg-bg-sea px-5 pt-4 pb-6">
-          <div className="flex items-center justify-between">
-            <SoundToggle sound={sound} setSound={setSound} />
-            <button
-              type="button"
-              onClick={() => gate("panel")}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-bg-surface px-4 type-label shadow-card"
-            >
-              <Lock aria-hidden className="size-4" />
-              Orang Tua
-            </button>
-          </div>
-          <h1 className="sr-only">Main Bareng Piri</h1>
-          <div className="flex justify-center">
-            <Pic name={"piri-melambai"} alt="Piri, piring yang melambai" priority className="animate-bob" />
-          </div>
-          <Bubble className="type-heading">Halo, mari bermain!</Bubble>
-          <div className="grid grid-cols-2 gap-3">
-            {(
-              [
-                ["plate", "Petualangan Isi Piringku", "menu-main", "bg-plate-buah"],
-                ["veg", "Kenalan Sayur & Buah", "menu-sayur", "bg-bg-olive"],
-                ["mission", "Misi Dapur Ibu", "menu-misi", "bg-bg-warm"],
-                ["album", "Album Stiker & Hadiah", "menu-album", "bg-bg-plum"],
-              ] as const
-            ).map(([to, label, icon, tone]) => (
-              <button
-                key={to}
-                type="button"
-                onClick={() => go(to)}
-                className={`flex min-h-32 flex-col items-center justify-center gap-2 rounded-lg border-thick border-bg-surface p-3 text-center type-title shadow-card transition hover:-translate-y-0.5 ${tone}`}
+        <section aria-label="Beranda Piri" className="flex flex-1 flex-col bg-bg-sea">
+          <div className={SHELL}>
+            <div className="flex items-center gap-2">
+              <Link
+                href={exitHref}
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-bg-surface px-4 type-label shadow-card"
               >
-                <Pic name={icon} alt="" className="h-14 w-auto" />
-                {label}
+                <ArrowLeft aria-hidden className="size-4" />
+                Keluar
+              </Link>
+              <span className="flex-1" />
+              <SoundToggle sound={sound} setSound={setSound} />
+              <button
+                type="button"
+                onClick={() => gate("panel")}
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-bg-surface px-4 type-label shadow-card"
+              >
+                <Lock aria-hidden className="size-4" />
+                Orang Tua
               </button>
-            ))}
+            </div>
+            <h1 className="sr-only">Main Bareng Piri</h1>
+            <div className={`${COLS} lg:flex-1 lg:content-center lg:items-center`}>
+              <div className={COL}>
+                <div className="flex justify-center">
+                  <Pic
+                    name={"piri-melambai"}
+                    alt="Piri, piring yang melambai"
+                    priority
+                    className="animate-bob lg:h-80 lg:w-auto"
+                  />
+                </div>
+                <Bubble className="type-heading lg:type-display">Halo, mari bermain!</Bubble>
+              </div>
+              <div className="grid grid-cols-2 gap-3 lg:gap-5">
+                {(
+                  [
+                    ["plate", "Petualangan Isi Piringku", "menu-main", "bg-plate-buah"],
+                    ["veg", "Kenalan Sayur & Buah", "menu-sayur", "bg-bg-olive"],
+                    ["mission", "Misi Dapur Ibu", "menu-misi", "bg-bg-warm"],
+                    ["album", "Album Stiker & Hadiah", "menu-album", "bg-bg-plum"],
+                  ] as const
+                ).map(([to, label, icon, tone]) => (
+                  <button
+                    key={to}
+                    type="button"
+                    onClick={() => go(to)}
+                    className={`flex min-h-32 flex-col items-center justify-center gap-2 rounded-lg border-thick border-bg-surface p-3 text-center type-title shadow-card transition hover:-translate-y-0.5 hover:shadow-lift lg:min-h-48 lg:type-heading ${tone}`}
+                  >
+                    <Pic name={icon} alt="" className="h-14 w-auto lg:h-20" />
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
       )}
 
       {shown === "plate" && (
-        <section aria-label="Game Isi Piringku" className="flex flex-1 flex-col gap-3 bg-plate-buah px-5 pt-4 pb-6">
-          {header("Isi Piringku")}
-          <Bubble className="type-body">{message}</Bubble>
-          <svg
-            ref={plateRef}
-            key={shake}
-            viewBox="0 0 100 100"
-            role="img"
-            aria-label="Piring Isi Piringku: makanan pokok sepertiga, sayur sepertiga, lauk pauk seperenam, buah seperenam"
-            className={`mx-auto w-full max-w-72 touch-none drop-shadow-md ${shake ? "animate-shake" : ""}`}
-          >
-            <circle cx="50" cy="50" r="49" className="fill-plate-rim stroke-border-default" strokeWidth="0.8" />
-            {PLATE_PARTS.map((p, i) => {
-              const mid = PLATE_STARTS[i]! + p.share / 2;
-              const label = platePoint(mid, R * 0.62);
-              const placed = FOODS.filter((f) => f.part === p.key && state.placed.includes(f.key));
-              return (
-                <g key={p.key}>
-                  <path
-                    d={plateSlice(PLATE_STARTS[i]!, PLATE_STARTS[i]! + p.share, R)}
-                    data-part={p.key}
-                    className={`${PART_STYLE[p.key]} stroke-plate-rim ${selected ? "cursor-pointer" : ""}`}
-                    strokeWidth="1.5"
-                    onClick={() => selected && drop(selected, p.key)}
-                  />
-                  {placed.length === 0 && (
-                    <text x={label.x} y={label.y} textAnchor="middle" dominantBaseline="central" fontSize={p.share > 0.2 ? 6 : 4.5} className="pointer-events-none fill-text-primary font-bold">
-                      {p.label}
-                    </text>
-                  )}
-                  {placed.map((f, j) => {
-                    const t = PLATE_STARTS[i]! + p.share * ((j + 1) / (placed.length + 1));
-                    // Bagian 1/6 sempit: makanan berselang-seling dekat tepi dan dekat pusat supaya tidak bertumpuk.
-                    const radius = p.share < 0.2 && placed.length > 2 ? (j % 2 ? 0.42 : 0.74) : 0.62;
-                    const at = platePoint(t, R * radius);
-                    return <image key={f.key} href={img(f.key)} x={at.x - 8} y={at.y - 8} width="16" height="16" className="pointer-events-none animate-pop" />;
+        <section aria-label="Game Isi Piringku" className="flex flex-1 flex-col bg-plate-buah">
+          <div className={SHELL}>
+            {header("Isi Piringku")}
+            <div className={COLS}>
+              <div className={COL}>
+                <Bubble className="type-body">{message}</Bubble>
+                <svg
+                  ref={plateRef}
+                  key={shake}
+                  viewBox="0 0 100 100"
+                  role="img"
+                  aria-label="Piring Isi Piringku: makanan pokok sepertiga, sayur sepertiga, lauk pauk seperenam, buah seperenam"
+                  className={`mx-auto w-full max-w-72 touch-none drop-shadow-md lg:max-w-md ${shake ? "animate-shake" : ""}`}
+                >
+                  <circle cx="50" cy="50" r="49" className="fill-plate-rim stroke-border-default" strokeWidth="0.8" />
+                  {PLATE_PARTS.map((p, i) => {
+                    const mid = PLATE_STARTS[i]! + p.share / 2;
+                    const label = platePoint(mid, R * 0.62);
+                    const placed = FOODS.filter((f) => f.part === p.key && state.placed.includes(f.key));
+                    return (
+                      <g key={p.key}>
+                        <path
+                          d={plateSlice(PLATE_STARTS[i]!, PLATE_STARTS[i]! + p.share, R)}
+                          data-part={p.key}
+                          className={`${PART_STYLE[p.key]} stroke-plate-rim ${selected ? "cursor-pointer" : ""}`}
+                          strokeWidth="1.5"
+                          onClick={() => selected && drop(selected, p.key)}
+                        />
+                        {placed.length === 0 && (
+                          <text
+                            x={label.x}
+                            y={label.y}
+                            textAnchor="middle"
+                            dominantBaseline="central"
+                            fontSize={p.share > 0.2 ? 6 : 4.5}
+                            className="pointer-events-none fill-text-primary font-bold"
+                          >
+                            {p.label}
+                          </text>
+                        )}
+                        {placed.map((f, j) => {
+                          const t = PLATE_STARTS[i]! + p.share * ((j + 1) / (placed.length + 1));
+                          // Bagian 1/6 sempit: makanan berselang-seling dekat tepi dan dekat pusat supaya tidak bertumpuk.
+                          const radius = p.share < 0.2 && placed.length > 2 ? (j % 2 ? 0.42 : 0.74) : 0.62;
+                          const at = platePoint(t, R * radius);
+                          return (
+                            <image
+                              key={f.key}
+                              href={img(f.key)}
+                              x={at.x - 8}
+                              y={at.y - 8}
+                              width="16"
+                              height="16"
+                              className="pointer-events-none animate-pop"
+                            />
+                          );
+                        })}
+                      </g>
+                    );
                   })}
-                </g>
-              );
-            })}
-          </svg>
-          <div className="flex flex-col gap-1.5 rounded-md bg-bg-surface px-3 py-2">
-            <span className="type-label">
-              {state.placed.length}/{FOODS.length} makanan
-            </span>
-            <div className="grid grid-cols-9 gap-1" aria-hidden>
-              {FOODS.map((f, i) => (
-                <span key={f.key} className={`h-2 rounded-full ${i < state.placed.length ? "bg-action-primary" : "bg-border-default"}`} />
-              ))}
+                </svg>
+              </div>
+              <div className={`${COL} lg:pt-16`}>
+                <div className="flex flex-col gap-1.5 rounded-md bg-bg-surface px-3 py-2">
+                  <span className="type-label">
+                    {state.placed.length}/{FOODS.length} makanan
+                  </span>
+                  <div className="grid grid-cols-9 gap-1" aria-hidden>
+                    {FOODS.map((f, i) => (
+                      <span
+                        key={f.key}
+                        className={`h-2 rounded-full ${i < state.placed.length ? "bg-action-primary" : "bg-border-default"}`}
+                      />
+                    ))}
+                  </div>
+                </div>
+                {plateFull(state) ? (
+                  <Cta onClick={() => go("veg")}>Lanjut kenalan sayur</Cta>
+                ) : (
+                  <div className="grid grid-cols-5 gap-1.5 rounded-lg bg-bg-surface p-2 lg:grid-cols-3 lg:gap-3 lg:p-4">
+                    {FOODS.map((f) => {
+                      const gone = state.placed.includes(f.key);
+                      return (
+                        <button
+                          key={f.key}
+                          type="button"
+                          disabled={gone}
+                          aria-pressed={selected === f.key}
+                          aria-label={f.label}
+                          onPointerDown={onFoodDown(f.key)}
+                          onPointerMove={onFoodMove}
+                          onPointerUp={onFoodUp}
+                          className={`flex min-h-16 touch-none flex-col items-center justify-center rounded-md type-caption lg:min-h-24 lg:type-label ${gone ? "invisible" : ""} ${selected === f.key ? "bg-bg-subtle ring-2 ring-action-primary" : ""}`}
+                        >
+                          <Pic name={f.key} alt="" className="pointer-events-none h-10 w-auto lg:h-14" />
+                          {f.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
-          {plateFull(state) ? (
-            <Cta onClick={() => go("veg")}>Lanjut kenalan sayur</Cta>
-          ) : (
-            <div className="grid grid-cols-5 gap-1.5 rounded-lg bg-bg-surface p-2">
-              {FOODS.map((f) => {
-                const gone = state.placed.includes(f.key);
-                return (
-                  <button
-                    key={f.key}
-                    type="button"
-                    disabled={gone}
-                    aria-pressed={selected === f.key}
-                    aria-label={f.label}
-                    onPointerDown={onFoodDown(f.key)}
-                    onPointerMove={onFoodMove}
-                    onPointerUp={onFoodUp}
-                    className={`flex min-h-16 touch-none flex-col items-center justify-center rounded-md type-caption ${gone ? "invisible" : ""} ${selected === f.key ? "bg-bg-subtle ring-2 ring-action-primary" : ""}`}
-                  >
-                    <Pic name={f.key} alt="" className="pointer-events-none h-10 w-auto" />
-                    {f.label}
-                  </button>
-                );
-              })}
-            </div>
-          )}
         </section>
       )}
 
       {shown === "veg" && (
-        <section aria-label="Kenalan sayur dan buah" className="flex flex-1 flex-col gap-3 bg-bg-olive px-5 pt-4 pb-6">
-          {header("Kenalan Sayur")}
-          <div className="flex gap-2" role="group" aria-label="Pilih sayur atau buah">
-            {VEGGIES.map((v) => (
-              <button
-                key={v.key}
-                type="button"
-                aria-pressed={veg === v.key}
-                onClick={() => {
-                  setVeg(v.key);
-                  setFact(null);
-                }}
-                className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 type-label ${veg === v.key ? "bg-action-primary text-text-on-primary" : "bg-bg-surface"}`}
-              >
-                <Pic name={v.key} alt="" className="h-5 w-auto" />
-                {v.label}
-              </button>
-            ))}
-          </div>
-          <div className="grid h-56 place-items-center rounded-lg bg-bg-surface">
-            <Pic key={`${veg}-${dance}`} name={vegInfo.image} alt={vegInfo.label} className={`max-h-48 w-auto ${dance ? "animate-dance" : ""}`} />
-          </div>
-          <div className="grid grid-cols-3 gap-2">
-            {(
-              [
-                ["dengar", "Dengar suara", Volume2],
-                ["cerita", "Cerita", BookOpen],
-                ["manfaat", "Manfaat", Star],
-              ] as const
-            ).map(([a, label, Icon]) => (
-              <button key={a} type="button" onClick={() => act(a)} className="flex min-h-20 flex-col items-center justify-center gap-1 rounded-md bg-bg-surface type-label shadow-card">
-                <Icon aria-hidden className="size-7 text-action-primary" />
-                {label}
-              </button>
-            ))}
-          </div>
-          <p role="status" className="min-h-11 rounded-md bg-bg-surface px-3 py-2 type-body-strong">
-            {fact ?? `Halo, aku ${vegInfo.label}! Ketuk tombol untuk kenalan.`}
-          </p>
-          <div className="flex flex-col gap-1">
-            <div className="flex justify-between type-label">
-              <span>{exposureLevel(state.exposure[veg])}</span>
-              <span>
-                {state.exposure[veg]} dari {EXPOSURE_FRIEND} kali bertemu
-              </span>
+        <section aria-label="Kenalan sayur dan buah" className="flex flex-1 flex-col bg-bg-olive">
+          <div className={SHELL}>
+            {header("Kenalan Sayur")}
+            <div className={COLS}>
+              <div className={COL}>
+                <div className="flex gap-2" role="group" aria-label="Pilih sayur atau buah">
+                  {VEGGIES.map((v) => (
+                    <button
+                      key={v.key}
+                      type="button"
+                      aria-pressed={veg === v.key}
+                      onClick={() => {
+                        setVeg(v.key);
+                        setFact(null);
+                      }}
+                      className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 type-label ${veg === v.key ? "bg-action-primary text-text-on-primary" : "bg-bg-surface"}`}
+                    >
+                      <Pic name={v.key} alt="" className="h-5 w-auto" />
+                      {v.label}
+                    </button>
+                  ))}
+                </div>
+                <div className="grid h-56 place-items-center rounded-lg bg-bg-surface lg:h-96">
+                  <Pic
+                    key={`${veg}-${dance}`}
+                    name={vegInfo.image}
+                    alt={vegInfo.label}
+                    className={`max-h-48 w-auto lg:max-h-80 ${dance ? "animate-dance" : ""}`}
+                  />
+                </div>
+              </div>
+              <div className={`${COL} lg:pt-14`}>
+                <div className="grid grid-cols-3 gap-2">
+                  {(
+                    [
+                      ["dengar", "Dengar suara", Volume2],
+                      ["cerita", "Cerita", BookOpen],
+                      ["manfaat", "Manfaat", Star],
+                    ] as const
+                  ).map(([a, label, Icon]) => (
+                    <button
+                      key={a}
+                      type="button"
+                      onClick={() => act(a)}
+                      className="flex min-h-20 flex-col items-center justify-center gap-1 rounded-md bg-bg-surface type-label shadow-card transition hover:-translate-y-0.5 lg:min-h-28"
+                    >
+                      <Icon aria-hidden className="size-7 text-action-primary" />
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <p role="status" className="min-h-11 rounded-md bg-bg-surface px-3 py-2 type-body-strong">
+                  {fact ?? `Halo, aku ${vegInfo.label}! Ketuk tombol untuk kenalan.`}
+                </p>
+                <div className="flex flex-col gap-1">
+                  <div className="flex justify-between type-label">
+                    <span>{exposureLevel(state.exposure[veg])}</span>
+                    <span>
+                      {state.exposure[veg]} dari {EXPOSURE_FRIEND} kali bertemu
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-15 gap-0.5" aria-hidden>
+                    {Array.from({ length: EXPOSURE_FRIEND }, (_, i) => (
+                      <span
+                        key={i}
+                        className={`h-2.5 rounded-full ${i < state.exposure[veg] ? "bg-accent-plum" : "bg-bg-surface"}`}
+                      />
+                    ))}
+                  </div>
+                </div>
+                <Cta onClick={() => go("mission")}>Lanjut ke Misi</Cta>
+              </div>
             </div>
-            <div className="grid grid-cols-15 gap-0.5" aria-hidden>
-              {Array.from({ length: EXPOSURE_FRIEND }, (_, i) => (
-                <span key={i} className={`h-2.5 rounded-full ${i < state.exposure[veg] ? "bg-accent-plum" : "bg-bg-surface"}`} />
-              ))}
-            </div>
           </div>
-          <Cta onClick={() => go("mission")}>Lanjut ke Misi</Cta>
         </section>
       )}
 
       {shown === "mission" && (
-        <section aria-label="Misi dapur bareng Ibu" className="flex flex-1 flex-col gap-3 bg-bg-warm px-5 pt-4 pb-6">
-          {header("Misi Wortel Hari Ini")}
-          <ul className="flex flex-col gap-2">
-            {MISSION.map((m) => {
-              const done = state.mission.includes(m.key);
-              return (
-                <li key={m.key}>
-                  <button
-                    type="button"
-                    aria-pressed={done}
-                    onClick={() => (parent ? toggle(m.key) : setGateTo("mission"))}
-                    className="flex min-h-14 w-full items-center gap-3 rounded-md bg-bg-surface px-3 py-2 text-left shadow-card"
-                  >
-                    <span aria-hidden className={`inline-flex size-7 shrink-0 items-center justify-center rounded-sm border-thick ${done ? "border-action-primary bg-action-primary text-text-on-primary" : "border-border-strong"}`}>
-                      {done && <Check className="size-4" />}
-                    </span>
-                    <span className="flex-1">
-                      <span className="block type-body-strong">{m.label}</span>
-                      {m.hint && <span className="block type-small text-text-secondary">{m.hint}</span>}
-                    </span>
-                    {m.key === "ambil" && <Pic name={"wortel"} alt="" className="h-8 w-auto" />}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-          {!parent && <p className="type-small text-text-secondary">Misi dicentang oleh Ibu atau Ayah.</p>}
-          <p className="rounded-md bg-bg-surface p-3 type-small">
-            <span className="type-body-strong">Untuk Ibu: </span>jangan dipaksa. Anak sering perlu 8–15 kali bertemu makanan baru sebelum mau mencicip.
-          </p>
-          <Cta onClick={() => go("album")}>Selesai misi, dapat bintang</Cta>
+        <section aria-label="Misi dapur bareng Ibu" className="flex flex-1 flex-col bg-bg-warm">
+          <div className={SHELL}>
+            {header("Misi Wortel Hari Ini")}
+            <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-10">
+              <ul className="flex flex-col gap-2 lg:gap-3">
+                {MISSION.map((m) => {
+                  const done = state.mission.includes(m.key);
+                  return (
+                    <li key={m.key}>
+                      <button
+                        type="button"
+                        aria-pressed={done}
+                        onClick={() => (parent ? toggle(m.key) : setGateTo("mission"))}
+                        className="flex min-h-14 w-full items-center gap-3 rounded-md bg-bg-surface px-3 py-2 text-left shadow-card"
+                      >
+                        <span
+                          aria-hidden
+                          className={`inline-flex size-7 shrink-0 items-center justify-center rounded-sm border-thick ${done ? "border-action-primary bg-action-primary text-text-on-primary" : "border-border-strong"}`}
+                        >
+                          {done && <Check className="size-4" />}
+                        </span>
+                        <span className="flex-1">
+                          <span className="block type-body-strong">{m.label}</span>
+                          {m.hint && <span className="block type-small text-text-secondary">{m.hint}</span>}
+                        </span>
+                        {m.key === "ambil" && <Pic name={"wortel"} alt="" className="h-8 w-auto" />}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+              <div className={COL}>
+                {!parent && <p className="type-small text-text-secondary">Misi dicentang oleh Ibu atau Ayah.</p>}
+                <p className="rounded-md bg-bg-surface p-3 type-small">
+                  <span className="type-body-strong">Untuk Ibu: </span>jangan dipaksa. Anak sering perlu 8–15 kali
+                  bertemu makanan baru sebelum mau mencicip.
+                </p>
+                <Cta onClick={() => go("album")}>Selesai misi, dapat bintang</Cta>
+              </div>
+            </div>
+          </div>
         </section>
       )}
 
       {shown === "album" && (
-        <section aria-label="Album stiker" className="flex flex-1 flex-col gap-3 bg-bg-warm px-5 pt-4 pb-6">
-          {header("Album Stiker")}
-          <p className="text-center type-display text-accent-olive">Hebat sekali!</p>
-          <div className="flex items-end justify-center">
-            <Pic name={"piri-bersorak"} alt="Piri bersorak" className="h-40 w-auto animate-bob" />
-            <Pic name={"stiker-wortel"} alt="" className="-ml-4 mb-12 h-24 w-auto animate-spin-in" />
+        <section aria-label="Album stiker" className="flex flex-1 flex-col bg-bg-warm">
+          <div className={SHELL}>
+            {header("Album Stiker")}
+            <div className={`${COLS} lg:items-center`}>
+              <div className={COL}>
+                <p className="text-center type-display text-accent-olive lg:type-hero">Hebat sekali!</p>
+                <div className="flex items-end justify-center">
+                  <Pic name={"piri-bersorak"} alt="Piri bersorak" className="h-40 w-auto animate-bob lg:h-72" />
+                  <Pic
+                    name={"stiker-wortel"}
+                    alt=""
+                    className="-ml-4 mb-12 h-24 w-auto animate-spin-in lg:mb-24 lg:h-36"
+                  />
+                </div>
+              </div>
+              <div className={COL}>
+                <div className="flex flex-col items-center gap-1 rounded-lg bg-bg-surface p-3 shadow-card lg:p-5">
+                  <p className="type-title">Bintang hari ini</p>
+                  <p className="flex gap-1" aria-label={`${stars} dari ${MAX_STARS} bintang`}>
+                    {Array.from({ length: MAX_STARS }, (_, i) => (
+                      <Star
+                        key={i}
+                        aria-hidden
+                        className={`size-7 ${i < stars ? "fill-accent-highlight text-accent-highlight animate-pop" : "text-border-default"}`}
+                      />
+                    ))}
+                  </p>
+                  <p className="type-small text-text-secondary">
+                    Piring {plateFull(state) ? "penuh ✓" : "belum penuh"} · Kenal wortel {state.exposure.wortel}× · Misi{" "}
+                    {state.mission.length}/{MISSION.length}
+                  </p>
+                </div>
+                <ul className="grid grid-cols-4 gap-2 rounded-lg bg-bg-olive p-2">
+                  {stickerShelf(state).map((s) => (
+                    <li
+                      key={s.key}
+                      className="flex aspect-square flex-col items-center justify-center rounded-md bg-bg-surface p-1 text-center type-caption"
+                    >
+                      {s.unlocked ? (
+                        <Pic name={s.image} alt={s.label} className="max-h-full w-auto" />
+                      ) : (
+                        <>
+                          <Lock aria-hidden className="size-5 text-text-secondary" />
+                          <span>{s.label}</span>
+                        </>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+                <Cta onClick={() => writeState((s) => ({ ...s, secs: DAILY_LIMIT_SEC }))}>Main lagi besok</Cta>
+                <Cta ghost onClick={() => gate("panel")}>
+                  Catat makan anak (untuk Ibu)
+                </Cta>
+              </div>
+            </div>
           </div>
-          <div className="flex flex-col items-center gap-1 rounded-lg bg-bg-surface p-3 shadow-card">
-            <p className="type-title">Bintang hari ini</p>
-            <p className="flex gap-1" aria-label={`${stars} dari ${MAX_STARS} bintang`}>
-              {Array.from({ length: MAX_STARS }, (_, i) => (
-                <Star key={i} aria-hidden className={`size-7 ${i < stars ? "fill-accent-highlight text-accent-highlight animate-pop" : "text-border-default"}`} />
-              ))}
-            </p>
-            <p className="type-small text-text-secondary">
-              Piring {plateFull(state) ? "penuh ✓" : "belum penuh"} · Kenal wortel {state.exposure.wortel}× · Misi {state.mission.length}/{MISSION.length}
-            </p>
-          </div>
-          <ul className="grid grid-cols-4 gap-2 rounded-lg bg-bg-olive p-2">
-            {stickerShelf(state).map((s) => (
-              <li key={s.key} className="flex aspect-square flex-col items-center justify-center rounded-md bg-bg-surface p-1 text-center type-caption">
-                {s.unlocked ? (
-                  <Pic name={s.image} alt={s.label} className="max-h-full w-auto" />
-                ) : (
-                  <>
-                    <Lock aria-hidden className="size-5 text-text-secondary" />
-                    <span>{s.label}</span>
-                  </>
-                )}
-              </li>
-            ))}
-          </ul>
-          <Cta onClick={() => writeState((s) => ({ ...s, secs: DAILY_LIMIT_SEC }))}>Main lagi besok</Cta>
-          <Cta ghost onClick={() => gate("panel")}>
-            Catat makan anak (untuk Ibu)
-          </Cta>
         </section>
       )}
 
       {shown === "panel" && (
-        <section aria-label="Panel orang tua" className="flex flex-1 flex-col gap-3 px-5 pt-4 pb-6">
-          {header("Panel Orang Tua")}
-          <div className="flex flex-col gap-2 rounded-lg border border-border-default bg-bg-surface p-4">
-            <div className="flex justify-between">
-              <span className="type-body-strong">Waktu main hari ini</span>
-              <span className="type-body-strong text-text-brand">
-                {mins}:{secs} dari {DAILY_LIMIT_SEC / 60}:00
-              </span>
-            </div>
-            <div className="h-2.5 overflow-hidden rounded-full bg-bg-subtle">
-              <div className="h-full rounded-full bg-action-primary" style={{ width: `${(state.secs / DAILY_LIMIT_SEC) * 100}%` }} />
-            </div>
-            <span className="type-caption text-text-secondary">Batas 5 menit per hari. WHO: layar anak 2–4 tahun maks. 1 jam/hari.</span>
-          </div>
-          <div className="flex flex-col gap-2 rounded-lg border border-border-default bg-bg-surface p-4">
-            <span className="type-body-strong">
-              Kenalan sayur (target {EXPOSURE_KNOWN}–{EXPOSURE_FRIEND} kali)
-            </span>
-            {VEGGIES.map((v) => (
-              <div key={v.key} className="grid grid-cols-[4.5rem_minmax(0,1fr)_3rem] items-center gap-2 type-small">
-                <span>{v.label}</span>
-                <div className="h-2.5 overflow-hidden rounded-full bg-bg-subtle">
-                  <div className="h-full rounded-full bg-accent-plum" style={{ width: `${(state.exposure[v.key] / EXPOSURE_FRIEND) * 100}%` }} />
+        <section aria-label="Panel orang tua" className="flex flex-1 flex-col">
+          <div className={SHELL}>
+            {header("Panel Orang Tua")}
+            <div className="grid gap-3 lg:grid-cols-2 lg:gap-6">
+              <div className="flex flex-col gap-2 rounded-lg border border-border-default bg-bg-surface p-4">
+                <div className="flex justify-between">
+                  <span className="type-body-strong">Waktu main hari ini</span>
+                  <span className="type-body-strong text-text-brand">
+                    {mins}:{secs} dari {DAILY_LIMIT_SEC / 60}:00
+                  </span>
                 </div>
-                <span className="text-right">
-                  {state.exposure[v.key]}/{EXPOSURE_FRIEND}
+                <div className="h-2.5 overflow-hidden rounded-full bg-bg-subtle">
+                  <div
+                    className="h-full rounded-full bg-action-primary"
+                    style={{
+                      width: `${(state.secs / DAILY_LIMIT_SEC) * 100}%`,
+                    }}
+                  />
+                </div>
+                <span className="type-caption text-text-secondary">
+                  Batas 5 menit per hari. WHO: layar anak 2–4 tahun maks. 1 jam/hari.
                 </span>
               </div>
-            ))}
-            <span className="type-caption text-text-secondary">Hitungan ini = berapa kali anak bertemu sayur di game dan misi, bukan jumlah yang dimakan.</span>
-          </div>
-          <div className="flex flex-col gap-1.5 rounded-lg border border-border-default bg-bg-surface p-4">
-            <span className="type-body-strong">Jurnal hari ini</span>
-            {(
-              [
-                ["Piring penuh", plateFull(state)],
-                [`Kenal wortel ≥ ${EXPOSURE_KNOWN} kali`, state.exposure.wortel >= EXPOSURE_KNOWN],
-                ["Misi dapur dicentang Ibu", state.mission.length > 0],
-              ] as const
-            ).map(([label, ok]) => (
-              <span key={label} className="flex items-center gap-2 type-small">
-                <span aria-hidden className={`inline-flex size-5 items-center justify-center rounded-sm ${ok ? "bg-status-normal-fg text-text-on-primary" : "bg-border-default"}`}>
-                  {ok && <Check className="size-3.5" />}
+              <div className="flex flex-col gap-2 rounded-lg border border-border-default bg-bg-surface p-4">
+                <span className="type-body-strong">
+                  Kenalan sayur (target {EXPOSURE_KNOWN}–{EXPOSURE_FRIEND} kali)
                 </span>
-                {label}
-                <span className="sr-only">{ok ? "(sudah)" : "(belum)"}</span>
-              </span>
-            ))}
+                {VEGGIES.map((v) => (
+                  <div key={v.key} className="grid grid-cols-[4.5rem_minmax(0,1fr)_3rem] items-center gap-2 type-small">
+                    <span>{v.label}</span>
+                    <div className="h-2.5 overflow-hidden rounded-full bg-bg-subtle">
+                      <div
+                        className="h-full rounded-full bg-accent-plum"
+                        style={{
+                          width: `${(state.exposure[v.key] / EXPOSURE_FRIEND) * 100}%`,
+                        }}
+                      />
+                    </div>
+                    <span className="text-right">
+                      {state.exposure[v.key]}/{EXPOSURE_FRIEND}
+                    </span>
+                  </div>
+                ))}
+                <span className="type-caption text-text-secondary">
+                  Hitungan ini = berapa kali anak bertemu sayur di game dan misi, bukan jumlah yang dimakan.
+                </span>
+              </div>
+              <div className="flex flex-col gap-1.5 rounded-lg border border-border-default bg-bg-surface p-4">
+                <span className="type-body-strong">Jurnal hari ini</span>
+                {(
+                  [
+                    ["Piring penuh", plateFull(state)],
+                    [`Kenal wortel ≥ ${EXPOSURE_KNOWN} kali`, state.exposure.wortel >= EXPOSURE_KNOWN],
+                    ["Misi dapur dicentang Ibu", state.mission.length > 0],
+                  ] as const
+                ).map(([label, ok]) => (
+                  <span key={label} className="flex items-center gap-2 type-small">
+                    <span
+                      aria-hidden
+                      className={`inline-flex size-5 items-center justify-center rounded-sm ${ok ? "bg-status-normal-fg text-text-on-primary" : "bg-border-default"}`}
+                    >
+                      {ok && <Check className="size-3.5" />}
+                    </span>
+                    {label}
+                    <span className="sr-only">{ok ? "(sudah)" : "(belum)"}</span>
+                  </span>
+                ))}
+              </div>
+              <p className="rounded-lg bg-bg-subtle p-4 type-small">
+                <span className="type-body-strong text-text-brand">Tips: </span>
+                Kalau anak menolak, jangan dipaksa. Tawarkan lagi di hari lain dengan bentuk berbeda.{" "}
+                <span className="text-text-secondary">Permenkes 41/2014 hlm. 61–62</span>
+              </p>
+            </div>
+            <div className="flex flex-col gap-3 lg:mx-auto lg:w-full lg:max-w-md">
+              <Cta href="/ibu/catat">Lanjut ke Catat Makan</Cta>
+              <Link
+                href={exitHref}
+                className="inline-flex min-h-11 items-center justify-center type-body-strong text-text-brand"
+              >
+                Keluar ke SapaTumbuh
+              </Link>
+              <p className="text-center type-caption text-text-secondary">
+                Edukasi umum, bukan diagnosis. Konten draf: belum ditinjau tim dan ahli gizi. Data hanya tersimpan di
+                perangkat ini.
+              </p>
+            </div>
           </div>
-          <p className="rounded-lg bg-bg-subtle p-4 type-small">
-            <span className="type-body-strong text-text-brand">Tips: </span>
-            Kalau anak menolak, jangan dipaksa. Tawarkan lagi di hari lain dengan bentuk berbeda.{" "}
-            <span className="text-text-secondary">Permenkes 41/2014 hlm. 61–62</span>
-          </p>
-          <Cta href="/ibu/catat">Lanjut ke Catat Makan</Cta>
-          <Link href="/" className="inline-flex min-h-11 items-center justify-center type-body-strong text-text-brand">
-            Keluar ke SapaTumbuh
-          </Link>
-          <p className="text-center type-caption text-text-secondary">
-            Edukasi umum, bukan diagnosis. Konten draf: belum ditinjau tim dan ahli gizi. Data hanya tersimpan di perangkat ini.
-          </p>
         </section>
       )}
 
       {shown === "lock" && (
-        <section aria-label="Sampai besok" className="flex flex-1 flex-col items-center justify-center gap-4 bg-hero px-6 text-center text-text-on-primary">
+        <section
+          aria-label="Sampai besok"
+          className="flex flex-1 flex-col items-center justify-center gap-4 bg-hero px-6 text-center text-text-on-primary"
+        >
           <p aria-hidden className="type-display text-accent-highlight animate-bob">
             z z z
           </p>
-          <Pic name={"piri-melambai"} alt="Piri tidur" className="-rotate-12 opacity-90" />
+          <Pic name={"piri-melambai"} alt="Piri tidur" className="-rotate-12 opacity-90 lg:h-72 lg:w-auto" />
           <h1 className="type-display">Piri tidur dulu, ya</h1>
           <p className="max-w-64 type-body text-text-on-hero">Waktu main hari ini sudah habis. Main lagi besok!</p>
           <button
@@ -636,7 +792,9 @@ export function PiriGame() {
       )}
 
       {drag && (
-        <Pic name={drag.key} alt=""
+        <Pic
+          name={drag.key}
+          alt=""
           aria-hidden
           className="pointer-events-none fixed z-50 h-14 w-auto -translate-x-1/2 -translate-y-1/2 scale-110 drop-shadow-lg"
           style={{ left: drag.x, top: drag.y }}
@@ -714,8 +872,13 @@ function ParentGate({ onPass, onCancel }: { onPass: () => void; onCancel: () => 
     [],
   );
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby="gerbang-judul" className="absolute inset-0 z-40 grid place-items-center bg-text-primary/55 p-6">
-      <div className="flex w-full flex-col gap-3 rounded-lg bg-bg-surface p-5 text-center">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="gerbang-judul"
+      className="fixed inset-0 z-40 grid place-items-center bg-text-primary/55 p-6"
+    >
+      <div className="flex w-full max-w-sm flex-col gap-3 rounded-lg bg-bg-surface p-5 text-center">
         <h2 id="gerbang-judul" className="type-heading">
           Khusus Ibu atau Ayah
         </h2>
@@ -735,7 +898,11 @@ function ParentGate({ onPass, onCancel }: { onPass: () => void; onCancel: () => 
           onKeyUp={stop}
           className="relative min-h-14 overflow-hidden rounded-lg bg-bg-subtle type-title text-action-primary"
         >
-          <span aria-hidden className="absolute inset-y-0 left-0 bg-accent-highlight/40" style={{ width: `${progress}%` }} />
+          <span
+            aria-hidden
+            className="absolute inset-y-0 left-0 bg-accent-highlight/40"
+            style={{ width: `${progress}%` }}
+          />
           <span className="relative">Tahan di sini</span>
         </button>
         <button type="button" onClick={onCancel} className="min-h-11 type-body-strong text-text-brand">
