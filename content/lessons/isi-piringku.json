@@ -2,8 +2,7 @@
   "slug": "isi-piringku",
   "draft": true,
   "tracks": [
-    "balita",
-    "hamil"
+    "balita"
   ],
   "stage": "pahami",
   "order": 2,
@@ -32,7 +31,7 @@
     },
     {
       "title": "Pelengkap piring",
-      "body": "Selain isi piring, biasakan cuci tangan pakai sabun sebelum makan, minum air putih, dan batasi gula, garam, serta lemak (Materi 7 dan 8).",
+      "body": "Selain isi piring, biasakan cuci tangan pakai sabun sebelum makan, minum air putih, dan batasi gula, garam, serta lemak (lihat materi Air putih dan kebersihan serta Gula, garam, lemak).",
       "source": "Permenkes No. 41/2014 hlm. 84"
     }
   ],

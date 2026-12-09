@@ -63,7 +63,7 @@ export const STAGES: readonly { id: Stage; label: string; hint: string }[] = [
 
 export function lessonFits(lesson: Lesson, { track, months, trimester }: LessonContext): boolean {
   if (!lesson.tracks.includes(track)) return false;
-  // Usia anak hanya berlaku di jalur balita (Materi 3 juga untuk ibu hamil).
+  // Usia anak hanya berlaku di jalur balita (materi sayur-buah juga untuk ibu hamil).
   if (track === "balita" && lesson.ageMonths && months !== null)
     return months >= lesson.ageMonths[0] && months <= lesson.ageMonths[1];
   if (track === "hamil" && lesson.trimesters && trimester !== null)
@@ -71,11 +71,14 @@ export function lessonFits(lesson: Lesson, { track, months, trimester }: LessonC
   return true;
 }
 
-/** Urutan disarankan dokumen Nayla: 6–11 bulan Materi 6 lalu 4; ≥ 12 bulan Materi 2, 3, 9. */
+/**
+ * Urutan disarankan dokumen Nayla: 6–11 bulan MP-ASI per usia, Isi Piringku sesuai usia, lalu pangan hewani;
+ * ≥ 12 bulan Isi Piringku sesuai usia, sayur-buah, makan responsif. `lessonFits` menyaring yang tidak sesuai usia.
+ */
 function prioritySlugs({ track, months }: LessonContext): readonly string[] {
   if (track !== "balita" || months === null) return [];
-  if (months >= 6 && months <= 11) return ["mpasi-per-usia", "pangan-hewani"];
-  if (months >= 12) return ["isi-piringku", "sayur-buah", "makan-responsif"];
+  if (months >= 6 && months <= 11) return ["mpasi-per-usia", "isi-piringku-6-9", "isi-piringku-9-12", "pangan-hewani"];
+  if (months >= 12) return ["isi-piringku-12-24", "isi-piringku", "sayur-buah", "makan-responsif"];
   return [];
 }
 

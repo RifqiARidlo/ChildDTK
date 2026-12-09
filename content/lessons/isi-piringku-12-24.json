@@ -1,0 +1,94 @@
+{
+  "slug": "isi-piringku-12-24",
+  "draft": true,
+  "tracks": [
+    "balita"
+  ],
+  "stage": "praktikkan",
+  "order": 15,
+  "title": "Isi Piringku anak 12–24 bulan",
+  "shortTitle": "Isi Piringku 12–24 bln",
+  "ageMonths": [
+    12,
+    23
+  ],
+  "minutes": 2,
+  "cards": [
+    {
+      "title": "Mulai makan makanan keluarga",
+      "body": "Di usia ini anak makan makanan keluarga, seperti nasi dengan lauk pauk, sayur, dan buah. Frekuensinya 3–4 kali makan ditambah 1–2 kali selingan, dan ASI tetap diberikan.",
+      "source": "Permenkes No. 41/2014 hlm. 60–61"
+    },
+    {
+      "title": "Takaran naik jadi 3/4 mangkuk",
+      "body": "Setiap kali makan, anak mendapat 3/4 mangkuk ukuran 250 ml. Pada usia 12 bulan, anak sudah bisa menghabiskan 1 mangkuk kecil penuh makanan yang bervariasi.",
+      "source": "Permenkes No. 41/2014 hlm. 60–61"
+    },
+    {
+      "title": "Contoh satu kali makan kira-kira 300 kkal",
+      "body": "Misalnya 5 sendok makan nasi putih (50 g), 1 potong hati ayam (55 g), dan 2 sendok makan bayam dan wortel (20 g), dengan 7,5 g minyak dan sedikit garam (1/8 sendok teh). Kebutuhan energi anak 1–3 tahun 1350 kkal per hari. Menu ini contoh dari RSMH Palembang.",
+      "source": "RSMH Palembang, \"Isi Piringku\" Menu Sehari Baduta (2024) · AKG Permenkes No. 28/2019 Lampiran I Tabel 1"
+    },
+    {
+      "title": "Jadwalkan makan dan selingan",
+      "body": "Beri anak makan 3 kali sehari dan 2 kali selingan di antaranya secara terjadwal. Pilih selingan yang bergizi dan hindari yang banyak gulanya, seperti minuman bersoda, jus buah manis, permen, es lilin, dan kue yang terlalu manis.",
+      "source": "Permenkes No. 41/2014 hlm. 60–61"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Berapa takaran sekali makan anak usia 12–24 bulan?",
+      "options": [
+        {
+          "text": "2–3 sendok makan penuh",
+          "why": "Belum tepat: ini takaran awal untuk usia 6–9 bulan."
+        },
+        {
+          "text": "1/2 mangkuk ukuran 250 ml",
+          "why": "Belum tepat: ini takaran untuk usia 9–12 bulan."
+        },
+        {
+          "text": "3/4 mangkuk ukuran 250 ml",
+          "why": "Benar."
+        }
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Makanan apa yang diberikan pada anak usia 12–24 bulan?",
+      "options": [
+        {
+          "text": "Makanan keluarga: nasi dengan lauk pauk, sayur, dan buah",
+          "why": "Benar."
+        },
+        {
+          "text": "Hanya makanan lumat",
+          "why": "Belum tepat: makanan lumat untuk usia yang lebih kecil."
+        },
+        {
+          "text": "Hanya ASI",
+          "why": "Belum tepat: ASI tetap diberikan, tetapi anak juga makan makanan keluarga."
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Mana selingan yang baik untuk anak?",
+      "options": [
+        {
+          "text": "Es lilin",
+          "why": "Belum tepat: banyak gula, kurang zat gizi lain."
+        },
+        {
+          "text": "Buah",
+          "why": "Benar."
+        },
+        {
+          "text": "Minuman bersoda",
+          "why": "Belum tepat: banyak gula, kurang zat gizi lain."
+        }
+      ],
+      "answer": 1
+    }
+  ]
+}

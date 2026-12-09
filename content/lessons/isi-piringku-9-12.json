@@ -1,0 +1,94 @@
+{
+  "slug": "isi-piringku-9-12",
+  "draft": true,
+  "tracks": [
+    "balita"
+  ],
+  "stage": "praktikkan",
+  "order": 14,
+  "title": "Isi Piringku bayi 9–12 bulan",
+  "shortTitle": "Isi Piringku 9–12 bln",
+  "ageMonths": [
+    9,
+    11
+  ],
+  "minutes": 2,
+  "cards": [
+    {
+      "title": "Makanan lembik atau dicincang",
+      "body": "Di usia ini bayi makan makanan lembik atau dicincang yang mudah ditelan, seperti bubur nasi campur, nasi tim halus, dan bubur kacang hijau. Frekuensinya 3–4 kali makan ditambah 1–2 kali selingan, dan ASI tetap diberikan.",
+      "source": "Permenkes No. 41/2014 hlm. 60–61"
+    },
+    {
+      "title": "Takaran naik jadi 1/2 mangkuk",
+      "body": "Setiap kali makan, bayi mendapat 1/2 mangkuk ukuran 250 ml.",
+      "source": "Permenkes No. 41/2014 hlm. 60–61"
+    },
+    {
+      "title": "Contoh satu kali makan kira-kira 300 kkal",
+      "body": "Misalnya 4 sendok makan nasi putih (40 g), 1 potong ikan kembung (50 g), dan 2 sendok makan buncis (20 g), dengan 30 ml santan, 1 sendok teh minyak (5 g), dan sedikit garam (1/8 sendok teh). Kebutuhan energi bayi 6–11 bulan 800 kkal per hari. Menu ini contoh dari RSMH Palembang.",
+      "source": "RSMH Palembang, \"Isi Piringku\" Menu Sehari Baduta (2024) · AKG Permenkes No. 28/2019 Lampiran I Tabel 1"
+    },
+    {
+      "title": "Pilih selingan yang bergizi",
+      "body": "Berikan selingan terjadwal dalam porsi kecil, seperti roti atau biskuit yang dioles mentega atau selai kacang, buah, dan kue kering. Hindari selingan yang banyak gulanya tetapi kurang zat gizi lain, misalnya minuman bersoda, jus buah manis, permen, es lilin, dan kue yang terlalu manis.",
+      "source": "Permenkes No. 41/2014 hlm. 60–61"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Seperti apa makanan bayi usia 9–12 bulan?",
+      "options": [
+        {
+          "text": "Disaring halus",
+          "why": "Belum tepat: makanan lumat untuk usia yang lebih kecil."
+        },
+        {
+          "text": "Lembik atau dicincang, seperti bubur nasi campur atau nasi tim halus",
+          "why": "Benar."
+        },
+        {
+          "text": "Makanan keluarga utuh tanpa diolah",
+          "why": "Belum tepat: makanan keluarga untuk usia 12 bulan ke atas."
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Berapa takaran sekali makan bayi usia 9–12 bulan?",
+      "options": [
+        {
+          "text": "2–3 sendok makan penuh",
+          "why": "Belum tepat: ini takaran awal untuk usia 6–9 bulan."
+        },
+        {
+          "text": "1/2 mangkuk ukuran 250 ml",
+          "why": "Benar."
+        },
+        {
+          "text": "3/4 mangkuk ukuran 250 ml",
+          "why": "Belum tepat: ini takaran untuk usia 12–24 bulan."
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Mana selingan yang baik untuk bayi?",
+      "options": [
+        {
+          "text": "Roti dioles selai kacang",
+          "why": "Benar."
+        },
+        {
+          "text": "Permen",
+          "why": "Belum tepat: banyak gula, kurang zat gizi lain."
+        },
+        {
+          "text": "Minuman bersoda",
+          "why": "Belum tepat: banyak gula, kurang zat gizi lain."
+        }
+      ],
+      "answer": 0
+    }
+  ]
+}

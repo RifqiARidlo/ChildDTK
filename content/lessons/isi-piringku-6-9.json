@@ -1,0 +1,94 @@
+{
+  "slug": "isi-piringku-6-9",
+  "draft": true,
+  "tracks": [
+    "balita"
+  ],
+  "stage": "praktikkan",
+  "order": 13,
+  "title": "Isi Piringku bayi 6–9 bulan",
+  "shortTitle": "Isi Piringku 6–9 bln",
+  "ageMonths": [
+    6,
+    8
+  ],
+  "minutes": 2,
+  "cards": [
+    {
+      "title": "Makanan lumat, ASI jalan terus",
+      "body": "Di usia ini bayi makan makanan lumat, yaitu sayuran, daging, ikan, telur, tahu, tempe, dan buah yang dilumatkan atau disaring. Frekuensinya 2–3 kali makan lumat ditambah 1–2 kali selingan, dan ASI tetap diberikan.",
+      "source": "Permenkes No. 41/2014 hlm. 60–61 · Kemenkes, Pentingnya dan Tahap Pemberian MPASI pada Bayi (2022)"
+    },
+    {
+      "title": "Mulai dari sedikit",
+      "body": "Setiap kali makan, mulai dari 2–3 sendok makan penuh. Lalu naikkan perlahan sampai 1/2 mangkuk ukuran 250 ml.",
+      "source": "Permenkes No. 41/2014 hlm. 60–61"
+    },
+    {
+      "title": "Contoh satu kali makan kira-kira 200 kkal",
+      "body": "Misalnya 3 sendok makan nasi putih (30 g), 1 butir telur ayam (50 g), dan 1 sendok makan wortel (10 g), dengan 30 ml santan dan sedikit garam (1/8 sendok teh). Kebutuhan energi bayi 6–11 bulan 800 kkal per hari. Menu ini contoh dari RSMH Palembang.",
+      "source": "RSMH Palembang, \"Isi Piringku\" Menu Sehari Baduta (2024) · AKG Permenkes No. 28/2019 Lampiran I Tabel 1"
+    },
+    {
+      "title": "Kenalkan bahan baru pelan-pelan",
+      "body": "Perkenalkan aneka buah, sayur, dan lauk sumber protein secara bertahap. Perhatikan reaksi bayi terhadap makanan yang baru dicoba.",
+      "source": "Permenkes No. 41/2014 hlm. 60–61"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Seperti apa makanan bayi di awal MP-ASI?",
+      "options": [
+        {
+          "text": "Cair seperti air",
+          "why": "Belum tepat: makanan bayi berupa makanan lumat yang dilumatkan atau disaring."
+        },
+        {
+          "text": "Lumat, yaitu dilumatkan atau disaring",
+          "why": "Benar."
+        },
+        {
+          "text": "Makanan keluarga yang dicincang",
+          "why": "Belum tepat: bentuk ini untuk usia yang lebih besar."
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Berapa takaran makan bayi di awal MP-ASI?",
+      "options": [
+        {
+          "text": "Mulai 2–3 sendok makan penuh, naik perlahan sampai 1/2 mangkuk 250 ml",
+          "why": "Benar."
+        },
+        {
+          "text": "3/4 mangkuk 250 ml sejak hari pertama",
+          "why": "Belum tepat: ini takaran untuk usia 12–24 bulan."
+        },
+        {
+          "text": "1 mangkuk penuh",
+          "why": "Belum tepat: ini baru bisa dihabiskan anak sekitar usia 12 bulan."
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Berapa kali bayi makan dalam sehari pada usia ini?",
+      "options": [
+        {
+          "text": "2–3 kali makan lumat dan 1–2 kali selingan, ditambah ASI",
+          "why": "Benar."
+        },
+        {
+          "text": "3–4 kali makan dan 1–2 kali selingan",
+          "why": "Belum tepat: jumlah ini untuk usia 9 bulan ke atas."
+        },
+        {
+          "text": "Hanya ASI",
+          "why": "Belum tepat: ASI tetap diberikan, tetapi bayi juga sudah makan makanan lumat."
+        }
+      ],
+      "answer": 0
+    }
+  ]
+}
