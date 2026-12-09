@@ -252,3 +252,150 @@
     scroll-behavior: smooth;
   }
 }
+
+/* ---------- D-039: animasi intro beranda (±1,85 dtk, hanya transform + opacity) ----------
+   Mengikuti logo: lingkaran "pelukan" hijau, 3 daun sage di kiri bawah, ibu-bayi muncul seperti daun membuka. */
+.intro-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1.25rem;
+  pointer-events: none;
+  animation: intro-out 0.45s cubic-bezier(0.4, 0, 0.2, 1) 1.4s forwards;
+}
+.intro-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(9rem, 34vw, 12rem);
+  aspect-ratio: 1;
+  animation: intro-stage-out 0.45s cubic-bezier(0.4, 0, 0.2, 1) 1.4s forwards;
+}
+.intro-halo {
+  position: absolute;
+  inset: -22%;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgb(103 185 138 / 0.35), transparent 65%);
+  opacity: 0;
+  animation: intro-halo 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s forwards;
+}
+/* Garis pelukan: busur bawah-kanan seperti lengkung di logo. */
+.intro-arc {
+  position: absolute;
+  inset: -4%;
+  border-radius: 999px;
+  border: 0.28rem solid transparent;
+  border-bottom-color: var(--color-accent-highlight);
+  border-right-color: var(--color-accent-highlight);
+  opacity: 0;
+  transform: rotate(-150deg) scale(0.8);
+  animation: intro-arc 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+}
+/* Tiga daun melayang masuk bergantian lalu "menyatu" ke daun logo di kiri bawah. */
+.intro-leaf {
+  position: absolute;
+  left: 12%;
+  top: 70%;
+  width: 18%;
+  aspect-ratio: 1;
+  border-radius: 0 100% 0 100%;
+  background: var(--color-accent-highlight);
+  opacity: 0;
+  transform: translate(var(--from-x), var(--from-y)) rotate(calc(var(--turn) - 70deg)) scale(0.5);
+  animation: intro-leaf 0.95s cubic-bezier(0.34, 1.4, 0.64, 1) var(--delay) forwards;
+}
+.intro-leaf:nth-child(3) {
+  --from-x: -180%;
+  --from-y: -120%;
+  --turn: -40deg;
+  --delay: 0.12s;
+}
+.intro-leaf:nth-child(4) {
+  --from-x: -220%;
+  --from-y: 60%;
+  --turn: 10deg;
+  --delay: 0.22s;
+  background: var(--color-border-brand);
+}
+.intro-leaf:nth-child(5) {
+  --from-x: -60%;
+  --from-y: 200%;
+  --turn: 55deg;
+  --delay: 0.32s;
+}
+.intro-logo {
+  position: relative;
+  width: 82%;
+  height: auto;
+  opacity: 0;
+  transform: translateY(10%) scale(0.82) rotate(-6deg);
+  animation: intro-logo 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
+}
+.intro-title,
+.intro-tagline {
+  opacity: 0;
+  transform: translateY(0.5rem);
+  animation: intro-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+}
+.intro-tagline {
+  animation-delay: 0.95s;
+}
+@keyframes intro-halo {
+  40% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+}
+@keyframes intro-arc {
+  to {
+    opacity: 0.9;
+    transform: rotate(0deg) scale(1);
+  }
+}
+@keyframes intro-leaf {
+  45% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(0, 0) rotate(var(--turn)) scale(0.7);
+  }
+}
+@keyframes intro-logo {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-stage-out {
+  to {
+    transform: scale(1.06);
+  }
+}
+@keyframes intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+/* Sudah pernah tampil di sesi ini, atau pengguna meminta gerak dikurangi: tidak ada intro. */
+[data-intro="skip"] .intro-splash {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-splash {
+    display: none;
+  }
+}

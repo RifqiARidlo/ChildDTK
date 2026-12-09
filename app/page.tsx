@@ -2,6 +2,7 @@ import { ArrowRight, BookOpen, ChartLine, NotebookPen, ShieldCheck, Sprout, Uten
 import Link from "next/link";
 import { IsiPiringku } from "@/components/ibu/isi-piringku";
 import { FeatureTabs } from "@/components/landing/feature-tabs";
+import { IntroSplash } from "@/components/landing/intro-splash";
 import { RecoveryRedirect } from "@/components/landing/recovery-redirect";
 import { SiteNav } from "@/components/landing/site-nav";
 import { PiriCard } from "@/components/piri/piri-card";
@@ -44,6 +45,7 @@ export default async function LandingPage() {
   return (
     // D-038: satu latar lembut; tiap bagian kartu bulat yang melayang (tanpa pita warna selebar layar).
     <div className="flex min-h-dvh flex-col bg-ambient">
+      <IntroSplash />
       <RecoveryRedirect />
       <SiteNav appHref={appHref} />
       <main className="mx-auto flex w-full max-w-page flex-col gap-10 px-3 pt-4 pb-10 lg:gap-16 lg:px-6 lg:pt-6">
