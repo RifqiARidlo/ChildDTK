@@ -41,14 +41,14 @@ export function DualFocus({ situation, focus }: { situation: Situation; focus: "
   ];
 
   return (
-    <Card guide="beranda-ganda" className="flex flex-col gap-3 p-4 lg:col-span-2 lg:p-5">
+    <Card guide="beranda-ganda" className="@container flex flex-col gap-3 p-4 lg:col-span-2 lg:p-5">
       <div className="flex flex-col gap-0.5">
         <h2 className="type-title">Ibu sedang hamil sambil mengasuh si kecil</h2>
         <p className="type-small text-text-secondary">
           Keduanya tetap tercatat. Ketuk untuk memilih yang ditampilkan di Beranda dan Belajar.
         </p>
       </div>
-      <div className="grid gap-2 sm:grid-cols-2" role="group" aria-label="Fokus tampilan">
+      <div className="grid gap-2 @xl:grid-cols-2" role="group" aria-label="Fokus tampilan">
         {tiles.map((t) => {
           const active = focus === t.key;
           return (
@@ -63,11 +63,11 @@ export function DualFocus({ situation, focus }: { situation: Situation; focus: "
                   <t.Icon aria-hidden className="size-6" />
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="flex items-center gap-2 type-label text-text-secondary">
+                  <span className="flex flex-wrap items-center gap-x-2 gap-y-1 type-label text-text-secondary">
                     {t.label}
-                    {active && <span className="rounded-full bg-bg-subtle px-2 text-text-brand">Sedang dilihat</span>}
+                    {active && <span className="rounded-full bg-bg-subtle px-2 whitespace-nowrap text-text-brand">Sedang dilihat</span>}
                   </span>
-                  <span className="truncate type-body-strong">{t.value}</span>
+                  <span className="type-body-strong">{t.value}</span>
                   <span className="type-caption text-text-secondary">{t.hint}</span>
                 </span>
               </button>
