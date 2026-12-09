@@ -4,7 +4,7 @@ File ini dibaca otomatis setiap sesi. Ikuti tanpa pengecualian kecuali pengguna 
 
 ## Konteks proyek
 
-Web app klaster Ibu & Anak (Klaster 2, Teknologi Kedokteran ITS). Satu aplikasi, dua peran:
+Web app Klaster 2 Stunting & Gizi Anak (Teknologi Kedokteran ITS). Satu aplikasi, dua peran:
 
 - **Ibu** (P1, HP): edukasi gizi seimbang, resep MP-ASI pangan lokal, catat makan + skor keragaman pangan, jalur ibu hamil.
 - **Kader/Bidan** (P2, tablet/desktop): pengukuran antropometri, z-score WHO, early warning, skrining risiko prenatal.

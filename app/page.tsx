@@ -51,7 +51,7 @@ export default async function LandingPage() {
           <div className="relative mx-auto grid max-w-page items-center gap-10 px-4 py-12 lg:grid-cols-[minmax(0,1fr)_420px] lg:px-8 lg:py-20">
             <div className="flex flex-col items-start gap-5">
               <p className="rounded-full bg-text-on-hero/15 px-3 py-1 type-label text-text-on-hero">
-                Klaster Ibu &amp; Anak · Teknologi Kedokteran ITS
+                Klaster Stunting &amp; Gizi Anak · Teknologi Kedokteran ITS
               </p>
               <h1 className="type-display lg:type-hero">Gizi seimbang untuk si kecil, dari dapur sampai Posyandu</h1>
               <p className="max-w-xl type-body text-text-on-hero">
