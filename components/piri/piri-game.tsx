@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   useEffect,
+  useId,
   useRef,
   useState,
   useSyncExternalStore,
@@ -191,6 +192,7 @@ export function PiriGame({ exitHref }: { exitHref: string }) {
   } | null>(null);
   const viewRef = useRef<View>("home");
   const plateRef = useRef<SVGSVGElement>(null);
+  const uid = useId();
   const dragStart = useRef<{
     key: FoodKey;
     x: number;
@@ -402,10 +404,21 @@ export function PiriGame({ exitHref }: { exitHref: string }) {
                   aria-label="Piring Isi Piringku: makanan pokok sepertiga, sayur sepertiga, lauk pauk seperenam, buah seperenam"
                   className={`mx-auto w-full max-w-72 touch-none drop-shadow-md lg:max-w-md ${shake ? "animate-shake" : ""}`}
                 >
+                  <defs>
+                    {PLATE_PARTS.map((p, i) => (
+                      <clipPath key={p.key} id={`${uid}-${p.key}`}>
+                        <path d={plateSlice(PLATE_STARTS[i]!, PLATE_STARTS[i]! + p.share, R)} />
+                      </clipPath>
+                    ))}
+                  </defs>
                   <circle cx="50" cy="50" r="49" className="fill-plate-rim stroke-border-default" strokeWidth="0.8" />
                   {PLATE_PARTS.map((p, i) => {
                     const mid = PLATE_STARTS[i]! + p.share / 2;
-                    const label = platePoint(mid, R * 0.62);
+                    const narrow = p.share < 0.2;
+                    const label = platePoint(mid, R * (narrow ? 0.62 : 0.55));
+                    // Label dua baris (mis. "Makanan / pokok") supaya tidak keluar dari bagian piringnya.
+                    const words = p.label.split(" ");
+                    const fontSize = narrow ? 4.2 : 5.5;
                     const placed = FOODS.filter((f) => f.part === p.key && state.placed.includes(f.key));
                     return (
                       <g key={p.key}>
@@ -422,25 +435,36 @@ export function PiriGame({ exitHref }: { exitHref: string }) {
                             y={label.y}
                             textAnchor="middle"
                             dominantBaseline="central"
-                            fontSize={p.share > 0.2 ? 6 : 4.5}
+                            fontSize={fontSize}
+                            clipPath={`url(#${uid}-${p.key})`}
                             className="pointer-events-none fill-text-primary font-bold"
                           >
-                            {p.label}
+                            {words.map((w, k) => (
+                              <tspan
+                                key={w}
+                                x={label.x}
+                                dy={k === 0 ? -((words.length - 1) * fontSize * 0.55) : fontSize * 1.1}
+                              >
+                                {w}
+                              </tspan>
+                            ))}
                           </text>
                         )}
                         {placed.map((f, j) => {
                           const t = PLATE_STARTS[i]! + p.share * ((j + 1) / (placed.length + 1));
-                          // Bagian 1/6 sempit: makanan berselang-seling dekat tepi dan dekat pusat supaya tidak bertumpuk.
-                          const radius = p.share < 0.2 && placed.length > 2 ? (j % 2 ? 0.42 : 0.74) : 0.62;
+                          // Bagian 1/6 sempit: mulai 2 makanan, berselang-seling dekat tepi dan dekat pusat
+                          // supaya tidak bertumpuk; gambarnya sedikit lebih kecil.
+                          const radius = narrow && placed.length > 1 ? (j % 2 ? 0.38 : 0.72) : 0.62;
+                          const size = narrow ? 14 : 16;
                           const at = platePoint(t, R * radius);
                           return (
                             <image
                               key={f.key}
                               href={img(f.key)}
-                              x={at.x - 8}
-                              y={at.y - 8}
-                              width="16"
-                              height="16"
+                              x={at.x - size / 2}
+                              y={at.y - size / 2}
+                              width={size}
+                              height={size}
                               className="pointer-events-none animate-pop"
                             />
                           );
