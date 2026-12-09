@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState, type ReactNode } from "react";
+import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import {
   PLATE_AGES,
@@ -11,112 +11,21 @@ import {
   type PlateLinks,
   type PlatePartKey,
 } from "@/lib/isi-piringku-parts";
-import { PLATE_STARTS, plateSlice, platePoint } from "@/lib/plate-geometry";
+import { PiriPlate } from "@/components/piri/piri-plate";
+import { FOODS } from "@/lib/domain/piri";
 
-/** Warna bagian piring (token ilustrasi D-032) + titik legenda. */
-const STYLE: Record<PlatePartKey, { fill: string; dot: string }> = {
-  pokok: { fill: "fill-plate-pokok", dot: "bg-plate-grain" },
-  sayur: { fill: "fill-plate-sayur", dot: "bg-plate-leaf" },
-  lauk: { fill: "fill-plate-lauk", dot: "bg-plate-fish" },
-  buah: { fill: "fill-plate-buah", dot: "bg-plate-banana" },
+/** Titik legenda per bagian (token ilustrasi D-032). */
+const DOT: Record<PlatePartKey, string> = {
+  pokok: "bg-plate-grain",
+  sayur: "bg-plate-leaf",
+  lauk: "bg-plate-fish",
+  buah: "bg-plate-banana",
 };
 
-const R = 41;
-const point = platePoint;
-const slice = (from: number, to: number) => plateSlice(from, to, R);
-const starts = PLATE_STARTS;
-
-/* ---------- Gambar makanan (koordinat lokal, ±14 satuan) ---------- */
-
-function Leaf({ x, y, rotate, dark = false }: { x: number; y: number; rotate: number; dark?: boolean }) {
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${rotate})`}>
-      <path d="M0 0 C4 -5 11 -5 14 0 C11 5 4 5 0 0 Z" className={dark ? "fill-plate-leaf-dark" : "fill-plate-leaf"} />
-      <path d="M1 0 L12 0" strokeWidth="0.6" className="stroke-plate-sayur" />
-    </g>
-  );
-}
-
-function Carrot({ x, y }: { x: number; y: number }) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <circle r="3.2" className="fill-plate-carrot" />
-      <circle r="1.6" fill="none" strokeWidth="0.5" className="stroke-plate-buah" />
-    </g>
-  );
-}
-
-const FOOD: Record<PlatePartKey, ReactNode> = {
-  pokok: (
-    <g>
-      <ellipse cx="0" cy="1" rx="14" ry="10" className="fill-plate-rice" />
-      {[
-        [-8, -2, 20],
-        [-3, -5, -30],
-        [3, -3, 50],
-        [8, 0, -10],
-        [-6, 4, 70],
-        [0, 2, 10],
-        [5, 5, -45],
-        [-1, 7, 30],
-        [10, 5, 80],
-        [-10, 3, -60],
-      ].map(([x, y, r]) => (
-        <ellipse key={`${x},${y}`} cx={x} cy={y} rx="1.8" ry="0.8" transform={`rotate(${r} ${x} ${y})`} className="fill-plate-grain" />
-      ))}
-    </g>
-  ),
-  sayur: (
-    <g>
-      <Leaf x={-12} y={-4} rotate={-25} dark />
-      <Leaf x={-12} y={2} rotate={10} />
-      <Leaf x={-10} y={8} rotate={35} dark />
-      <Carrot x={7} y={-6} />
-      <Carrot x={10} y={1} />
-      <Carrot x={6} y={7} />
-    </g>
-  ),
-  lauk: (
-    <g>
-      <g transform="translate(-1 -5)">
-        <path d="M6 0 L11 -4 L11 4 Z" className="fill-plate-fish" />
-        <ellipse rx="7.5" ry="3.8" className="fill-plate-fish" />
-        <circle cx="-4.5" cy="-0.8" r="0.8" className="fill-text-primary" />
-      </g>
-      <g transform="translate(-3 5)">
-        <ellipse rx="4.6" ry="3.8" className="fill-plate-egg stroke-plate-grain" strokeWidth="0.4" />
-        <circle cx="0.4" cy="0.2" r="1.9" className="fill-plate-yolk" />
-      </g>
-      <g transform="translate(5 4)">
-        <rect x="-1" y="-2.5" width="7" height="5" rx="1" className="fill-plate-tempe" />
-        <circle cx="1" cy="-0.8" r="0.45" className="fill-plate-rice" />
-        <circle cx="3.5" cy="0.6" r="0.45" className="fill-plate-rice" />
-        <circle cx="1.6" cy="1.4" r="0.45" className="fill-plate-rice" />
-      </g>
-    </g>
-  ),
-  buah: (
-    <g>
-      <path d="M-9 -2 C-6 6 4 7 9 1 C4 4 -4 3 -7 -3 Z" className="fill-plate-banana" />
-      <g transform="translate(2 -7)">
-        {[
-          [0, 0],
-          [3.2, 0],
-          [-3.2, 0],
-          [1.6, 2.8],
-          [-1.6, 2.8],
-          [0, 5.6],
-        ].map(([x, y]) => (
-          <circle key={`${x},${y}`} cx={x} cy={y} r="1.7" className="fill-plate-grape" />
-        ))}
-        <path d="M0 -1.5 C0 -3.5 1.5 -4.5 3 -4.8" fill="none" strokeWidth="0.6" className="stroke-plate-leaf" />
-      </g>
-    </g>
-  ),
-};
-
-/** Skala gambar makanan per bagian (bagian 1/6 lebih sempit). */
-const FOOD_SCALE: Record<PlatePartKey, number> = { pokok: 1.3, sayur: 1.2, lauk: 1.05, buah: 1.1 };
+/** Semua contoh makanan di piring (gambar yang sama dengan game Main Bareng Piri). */
+const PLATE_FOODS = Object.fromEntries(
+  PLATE_PARTS.map((p) => [p.key, FOODS.filter((f) => f.part === p.key).map((f) => f.key)]),
+) as Record<PlatePartKey, string[]>;
 
 /**
  * Piring Isi Piringku bergambar. DECISION O-05: di aplikasi ibu tampil untuk anak ≥ 24 bulan dan ibu hamil;
@@ -148,7 +57,6 @@ export function IsiPiringku({
   /** Tautan materi di bawah piring (ibu hamil: Isi Piringku ibu hamil). */
   lessonLink?: { href: string; label: string };
 }) {
-  const uid = useId();
   const [selected, setSelected] = useState<PlatePartKey | null>(null);
   const [hover, setHover] = useState<PlatePartKey | null>(null);
   const [age, setAge] = useState<PlateAgeKey>(defaultAge);
@@ -184,45 +92,17 @@ export function IsiPiringku({
         </div>
       )}
       <div className="flex flex-col items-center gap-4 @2xl:flex-row @2xl:items-start @2xl:gap-6">
-        <svg viewBox="0 0 100 100" aria-hidden className="size-64 shrink-0 select-none drop-shadow-sm @2xl:size-72">
-          <defs>
-            {PLATE_PARTS.map((p, i) => (
-              <clipPath key={p.key} id={`${uid}-${p.key}`}>
-                <path d={slice(starts[i]!, starts[i]! + p.share)} />
-              </clipPath>
-            ))}
-          </defs>
-          <circle cx="50" cy="50" r="49" className="fill-plate-rim stroke-border-default" strokeWidth="0.8" />
-          <circle cx="50" cy="50" r="44.5" fill="none" className="stroke-border-default" strokeWidth="0.5" />
-          {PLATE_PARTS.map((p, i) => {
-            const mid = starts[i]! + p.share / 2;
-            const lift = selected === p.key ? 3.5 : hover === p.key ? 1.8 : 0;
-            const shift = point(mid, lift);
-            const food = point(mid, p.share > 0.2 ? R * 0.55 : R * 0.6);
-            const dim = selected !== null && selected !== p.key;
-            return (
-              <g
-                key={p.key}
-                onClick={() => toggle(p.key)}
-                onPointerEnter={() => setHover(p.key)}
-                onPointerLeave={() => setHover(null)}
-                style={{ transform: `translate(${(shift.x - 50).toFixed(2)}px, ${(shift.y - 50).toFixed(2)}px)` }}
-                className={`cursor-pointer transition-[transform,opacity] duration-300 motion-reduce:transition-none ${dim ? "opacity-60" : "opacity-100"}`}
-              >
-                <path
-                  d={slice(starts[i]!, starts[i]! + p.share)}
-                  strokeWidth={selected === p.key ? 1.4 : 1.2}
-                  className={`${STYLE[p.key].fill} ${selected === p.key ? "stroke-action-primary" : "stroke-plate-rim"}`}
-                />
-                <g clipPath={`url(#${uid}-${p.key})`}>
-                  <g transform={`translate(${food.x.toFixed(2)} ${food.y.toFixed(2)}) scale(${FOOD_SCALE[p.key]})`}>
-                    {FOOD[p.key]}
-                  </g>
-                </g>
-              </g>
-            );
-          })}
-        </svg>
+        <PiriPlate
+          decorative
+          foods={PLATE_FOODS}
+          selected={selected}
+          hover={hover}
+          dimOthers
+          onPartClick={toggle}
+          onPartEnter={setHover}
+          onPartLeave={() => setHover(null)}
+          className="w-72 shrink-0 @2xl:w-80"
+        />
         <div className="flex w-full flex-col gap-3">
           <div className="grid grid-cols-2 gap-2" role="group" aria-label="Bagian piring">
             {PLATE_PARTS.map((p) => (
@@ -235,7 +115,7 @@ export function IsiPiringku({
                 onPointerLeave={() => setHover(null)}
                 className={`flex min-h-12 items-center gap-2 rounded-md border px-3 text-left transition-colors ${selected === p.key ? "border-border-brand bg-bg-subtle type-body-strong text-action-primary" : "border-border-default bg-bg-surface type-body hover:bg-bg-warm"}`}
               >
-                <span aria-hidden className={`size-3 shrink-0 rounded-full ${STYLE[p.key].dot}`} />
+                <span aria-hidden className={`size-3 shrink-0 rounded-full ${DOT[p.key]}`} />
                 <span className="flex-1">{p.label}</span>
                 <span className="type-label">{p.fraction}</span>
               </button>
@@ -245,7 +125,7 @@ export function IsiPiringku({
             {part ? (
               <>
                 <p className="flex items-center gap-2 type-body-strong">
-                  <span aria-hidden className={`size-3 rounded-full ${STYLE[part.key].dot}`} />
+                  <span aria-hidden className={`size-3 rounded-full ${DOT[part.key]}`} />
                   {part.label} · {part.fraction} piring
                 </p>
                 <p className="type-small">{part.note}</p>
