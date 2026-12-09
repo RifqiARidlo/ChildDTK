@@ -38,7 +38,7 @@ export function NavLinks() {
         key={l.href}
         href={l.href}
         aria-current={active ? (l.section ? "location" : "page") : undefined}
-        className={`relative inline-flex min-h-11 items-center rounded-sm px-3 type-small transition-colors hover:bg-bg-subtle ${active ? "text-action-primary" : ""}`}
+        className={`relative inline-flex min-h-11 items-center rounded-full px-3 type-small transition-colors hover:bg-bg-subtle ${active ? "text-action-primary" : ""}`}
       >
         {l.label}
         <span
