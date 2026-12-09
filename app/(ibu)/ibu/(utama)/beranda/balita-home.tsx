@@ -89,7 +89,7 @@ export async function BalitaHome({ profile, dual }: { profile: Profile; dual?: R
                 <>
                   <p className="type-caption text-action-primary">LANJUTKAN BELAJAR</p>
                   <h2 className="type-title lg:type-heading">
-                    Materi {lesson.order} · {lesson.title}
+                    {lesson.title}
                   </h2>
                   <p className="type-small text-text-secondary">
                     {lesson.cards.length} kartu · sekitar {lesson.minutes} menit, lalu kuis {lesson.quiz.length} soal

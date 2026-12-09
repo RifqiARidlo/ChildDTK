@@ -140,6 +140,7 @@ export function IsiPiringku({
   examples,
   title = "Isi Piringku",
   bare = false,
+  lessonLink = { href: "/ibu/belajar/isi-piringku", label: "Pelajari materi Isi Piringku" },
 }: {
   links?: PlateLinks;
   linksByAge?: Record<PlateAgeKey, PlateLinks>;
@@ -152,6 +153,8 @@ export function IsiPiringku({
   title?: string;
   /** Tanpa kartu pembungkus (dipakai di beranda publik). */
   bare?: boolean;
+  /** Tautan materi di bawah piring (ibu hamil: Isi Piringku ibu hamil). */
+  lessonLink?: { href: string; label: string };
 }) {
   const uid = useId();
   const [selected, setSelected] = useState<PlatePartKey | null>(null);
@@ -297,8 +300,8 @@ export function IsiPiringku({
       </div>
       <p className="type-caption text-text-secondary">Sumber: Permenkes No. 41/2014 hlm. 84 · Kemenkes, Isi Piringku</p>
       {activeLinks && (
-        <Link href="/ibu/belajar/isi-piringku" className="inline-flex min-h-12 items-center type-body-strong text-action-primary">
-          Pelajari Materi 2
+        <Link href={lessonLink.href} className="inline-flex min-h-12 items-center type-body-strong text-action-primary">
+          {lessonLink.label}
         </Link>
       )}
     </div>

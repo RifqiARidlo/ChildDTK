@@ -61,7 +61,7 @@ export default async function LessonsPage() {
             </p>
             {next && (
               <ButtonLink href={`/ibu/belajar/${next.slug}`} className="self-start">
-                {doneCount ? "Lanjut" : "Mulai"}: Materi {next.order}
+                {doneCount ? "Lanjut" : "Mulai"}: {next.shortTitle}
               </ButtonLink>
             )}
           </div>
@@ -90,6 +90,7 @@ export default async function LessonsPage() {
                   done={completed.has(l.slug)}
                   perfect={perfect.has(l.slug)}
                   suggested={l.slug === next?.slug}
+                  showStage={false}
                 />
               ))}
             </div>

@@ -24,12 +24,12 @@ export default async function QuizPage({ params }: { params: Promise<{ slug: str
 
   return (
     <>
-      <BackBar title={`Kuis · Materi ${lesson.order}`} href={`/ibu/belajar/${lesson.slug}`} />
+      <BackBar title={`Kuis · ${lesson.shortTitle}`} href={`/ibu/belajar/${lesson.slug}`} />
       <main className="flex flex-col gap-4 px-4 py-4 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-8 lg:px-8">
         <div className="flex min-w-0 flex-col gap-4">
           <Quiz
             slug={lesson.slug}
-            lessonLabel={`Materi ${lesson.order}`}
+            lessonLabel={`Materi ${lesson.shortTitle}`}
             questions={lesson.quiz}
             next={next ? { slug: next.slug, title: next.title } : null}
             showRecipes={track === "balita"}
@@ -41,7 +41,7 @@ export default async function QuizPage({ params }: { params: Promise<{ slug: str
             <div>
               <h2 className="type-title">Sumber jawaban ini</h2>
               <p className="type-small text-text-secondary">
-                Materi {lesson.order} · {lesson.title}
+                {lesson.title}
               </p>
             </div>
             <ul className="flex flex-col divide-y divide-border-default border-t border-border-default">

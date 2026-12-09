@@ -32,7 +32,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
 
   return (
     <>
-      <BackBar title={`Materi ${lesson.order} · ${lesson.shortTitle}`} href="/ibu/belajar" />
+      <BackBar title={lesson.shortTitle} href="/ibu/belajar" />
       <main className="flex flex-col gap-4 px-4 py-4 lg:grid lg:grid-cols-[230px_minmax(0,1fr)_300px] lg:items-start lg:gap-8 lg:px-8 lg:py-4">
         <div className="hidden lg:block">
           <LearningPathList lessons={path} done={done} current={lesson.slug} />
@@ -40,7 +40,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
         <div className="relative flex min-w-0 flex-col gap-4">
           <div className="flex flex-col gap-1">
             <p className="hidden type-small text-text-secondary lg:block">
-              Belajar › {stage?.label} › <span className="type-label text-action-primary">Materi {lesson.order}</span>
+              Belajar › {stage?.label} › <span className="type-label text-action-primary">{lesson.shortTitle}</span>
             </p>
             <h1 className="sr-only lg:not-sr-only lg:type-hero">{lesson.title}</h1>
           </div>

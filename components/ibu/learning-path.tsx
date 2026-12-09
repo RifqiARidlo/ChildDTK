@@ -59,7 +59,7 @@ export function LearningPathPills({ lessons, done, current }: Props) {
                         className={`size-2 rounded-full ${isCurrent ? "bg-text-primary" : "border border-border-strong"}`}
                       />
                     )}
-                    {l.order} {l.shortTitle}
+                    {l.shortTitle}
                     <StatusText done={isDone} current={isCurrent} />
                   </Link>
                 </li>
@@ -96,7 +96,7 @@ export function LearningPathList({ lessons, done, current }: Props) {
                       aria-hidden
                       className={`inline-flex size-6 shrink-0 items-center justify-center rounded-full type-caption ${isDone ? "bg-border-brand text-text-on-primary" : isCurrent ? "bg-action-primary text-text-on-primary" : "border border-border-strong bg-bg-surface text-text-secondary"}`}
                     >
-                      {isDone ? <Check className="size-3.5" /> : l.order}
+                      {isDone ? <Check className="size-3.5" /> : <span className="size-1.5 rounded-full bg-current" />}
                     </span>
                     {l.shortTitle}
                     <StatusText done={isDone} current={false} />

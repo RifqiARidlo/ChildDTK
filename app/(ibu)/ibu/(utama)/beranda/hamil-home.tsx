@@ -139,7 +139,11 @@ export async function HamilHome({ profile, dual }: { profile: Profile; dual?: Re
           )}
         </section>
         <div className={`lg:col-start-2 ${rows.plate}`}>
-          <IsiPiringku links={plateLinks({ withRecipes: false })} examples={plateExamples()} />
+          <IsiPiringku
+            links={plateLinks({ withRecipes: false })}
+            examples={plateExamples()}
+            lessonLink={{ href: "/ibu/belajar/gizi-ibu-hamil", label: "Pelajari materi Isi Piringku ibu hamil" }}
+          />
         </div>
         <div className="lg:col-span-2">
           <Disclaimer pregnant />
