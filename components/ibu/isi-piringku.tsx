@@ -11,6 +11,7 @@ import {
   type PlateLinks,
   type PlatePartKey,
 } from "@/lib/isi-piringku-parts";
+import { PLATE_STARTS, plateSlice, platePoint } from "@/lib/plate-geometry";
 
 /** Warna bagian piring (token ilustrasi D-032) + titik legenda. */
 const STYLE: Record<PlatePartKey, { fill: string; dot: string }> = {
@@ -21,18 +22,9 @@ const STYLE: Record<PlatePartKey, { fill: string; dot: string }> = {
 };
 
 const R = 41;
-const point = (t: number, r: number) => ({
-  x: 50 + r * Math.sin(2 * Math.PI * t),
-  y: 50 - r * Math.cos(2 * Math.PI * t),
-});
-function slice(from: number, to: number): string {
-  const a = point(from, R);
-  const b = point(to, R);
-  const large = to - from > 0.5 ? 1 : 0;
-  return `M50 50 L${a.x.toFixed(2)} ${a.y.toFixed(2)} A${R} ${R} 0 ${large} 1 ${b.x.toFixed(2)} ${b.y.toFixed(2)} Z`;
-}
-
-const starts = PLATE_PARTS.map((_, i) => PLATE_PARTS.slice(0, i).reduce((sum, p) => sum + p.share, 0));
+const point = platePoint;
+const slice = (from: number, to: number) => plateSlice(from, to, R);
+const starts = PLATE_STARTS;
 
 /* ---------- Gambar makanan (koordinat lokal, ±14 satuan) ---------- */
 
