@@ -4,6 +4,7 @@ import { IsiPiringku } from "@/components/ibu/isi-piringku";
 import { FeatureTabs } from "@/components/landing/feature-tabs";
 import { RecoveryRedirect } from "@/components/landing/recovery-redirect";
 import { SiteNav } from "@/components/landing/site-nav";
+import { PiriCard } from "@/components/piri/piri-card";
 import { SITE_LINKS } from "@/components/landing/site-links";
 import { BrandMark } from "@/components/ui/brand-mark";
 import { ButtonLink } from "@/components/ui/button";
@@ -112,6 +113,7 @@ export default async function LandingPage() {
             <div className="rounded-lg bg-bg-surface p-4 shadow-card lg:p-8">
               <IsiPiringku bare title="" examples={plateExamples()} />
             </div>
+            <PiriCard />
           </div>
         </section>
 

@@ -4,6 +4,7 @@ import { BrandBar, Disclaimer, DraftNote } from "@/components/ibu/app-bar";
 import { ChildPicker } from "@/components/ibu/child-picker";
 import { GrowthSummary } from "@/components/ibu/growth-summary";
 import { IsiPiringku } from "@/components/ibu/isi-piringku";
+import { PiriCard } from "@/components/piri/piri-card";
 import { LearningPathPills } from "@/components/ibu/learning-path";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -227,6 +228,7 @@ export async function BalitaHome({ profile, dual }: { profile: Profile; dual?: R
               examples={plateExamples()}
             />
           )}
+          {months >= features.isiPiringkuMinMonths && <PiriCard />}
         </div>
 
         {tip && (

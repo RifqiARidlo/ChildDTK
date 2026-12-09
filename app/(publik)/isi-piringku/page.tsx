@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Disclaimer, DraftNote } from "@/components/ibu/app-bar";
 import { IsiPiringku } from "@/components/ibu/isi-piringku";
+import { PiriCard } from "@/components/piri/piri-card";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getLesson } from "@/lib/content";
@@ -17,6 +18,7 @@ export default function PublicPlatePage() {
     <>
       <h1 className="type-heading-lg">{lesson.title}</h1>
       <IsiPiringku title="Satu piring sekali makan" examples={plateExamples()} />
+      <PiriCard />
       {lesson.cards.map((card) => (
         <Card key={card.title} className="flex flex-col gap-2 p-4">
           <h2 className="type-title">{card.title}</h2>

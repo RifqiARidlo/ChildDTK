@@ -151,6 +151,57 @@
 @utility animate-rise-in {
   animation: rise-in 220ms ease-out both;
 }
+
+/* Animasi game Main Bareng Piri (D-037). */
+@keyframes piri-bob {
+  50% {
+    transform: translateY(-8px) rotate(-2deg);
+  }
+}
+@keyframes piri-pop {
+  from {
+    transform: scale(0.6);
+  }
+}
+@keyframes piri-shake {
+  20%,
+  60% {
+    transform: translateX(-8px);
+  }
+  40%,
+  80% {
+    transform: translateX(8px);
+  }
+}
+@keyframes piri-dance {
+  25% {
+    transform: rotate(-8deg) translateY(-6px);
+  }
+  75% {
+    transform: rotate(8deg) translateY(-6px);
+  }
+}
+@keyframes piri-spin {
+  from {
+    transform: rotate(-200deg) scale(0.2);
+    opacity: 0;
+  }
+}
+@utility animate-bob {
+  animation: piri-bob 2.6s ease-in-out infinite;
+}
+@utility animate-pop {
+  animation: piri-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@utility animate-shake {
+  animation: piri-shake 0.4s;
+}
+@utility animate-dance {
+  animation: piri-dance 0.7s ease-in-out 2;
+}
+@utility animate-spin-in {
+  animation: piri-spin 1s ease-out;
+}
 @utility spotlight {
   box-shadow:
     0 0 0 3px var(--color-accent-highlight),
@@ -162,7 +213,12 @@
     height 250ms ease;
 }
 @media (prefers-reduced-motion: reduce) {
-  .animate-rise-in {
+  .animate-rise-in,
+  .animate-bob,
+  .animate-pop,
+  .animate-shake,
+  .animate-dance,
+  .animate-spin-in {
     animation: none;
   }
   .spotlight {
