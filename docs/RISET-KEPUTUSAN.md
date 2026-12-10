@@ -289,3 +289,80 @@ Untuk O-11 (anak sakit), lembar fakta WHO *Infant and young child feeding*
 cairan termasuk ASI dan beri makanan lunak kesukaan anak. Ini dibaca dari ringkasan hasil pencarian, belum dari
 halamannya, jadi aturan `RECENT_ILLNESS` tetap sementara.
 
+
+## Riset 10 Des 2026
+
+Diminta pengguna: cari sumber lengkap untuk ambang yang masih sementara dan fiksasi bila sumbernya ada. Hasilnya
+tercatat sebagai D-040.
+
+### Sumber yang dibuka
+
+| Kode | Dokumen | Salinan | sha256 |
+|---|---|---|---|
+| KIA24 | Kemenkes RI (2024), *Buku KIA Kesehatan Ibu dan Anak*, ISBN 978-623-301-149-5, "KIA 2024 Book 2.18.3 Print Version" (80 halaman PDF berisi 2 halaman cetak) | <https://ayosehat.kemkes.go.id/download/grkr/c3d170485afd539b8bec96e901491630.pdf> (tautan unduh di <https://ayosehat.kemkes.go.id/buku-kia-kesehatan-ibu-dan-anak>) | `7afb91c0a55ba4a2a31b220b2c7a85915e4567fca354b50291ca9f1bd60ea814` |
+| KIA24p | Potongan Buku KIA 2024 (hlm. 1–37 saja) | <https://kesprimkom.kemkes.go.id/assets/uploads/contents/others/Buku_KIA_2024.pdf> | `6aa9c2c82c81ee67d2a76c0972cbb21af16dd40dde76bfc4c9dace9e96ab3121` |
+| PIR25 | Kemenkes RI, poster A2 "Setiap Makan Isi Piringku Kaya Protein Hewani, Usia 2–5 Tahun" (Promkes, 7 Feb 2023) | <https://ayosehat.kemkes.go.id/poster-a2-isi-piringku-untuk-balita-2-5-tahun> | `de9d002a4d448b59280c317e469e4260e783796bea1ff2ddca9ec29bae3e63b2` |
+| AAP26 | Kersten HB dkk., AAP & NASPGHAN, *Clinical Practice Guideline for Diagnosis and Management of Faltering Weight*, Pediatrics 2026, doi:10.1542/peds.2025-075764, PMID 41833317 | Abstrak PubMed (E-utilities); teks lengkap tidak dibuka | — |
+| ACOG700 | ACOG Committee Opinion No. 700, *Methods for Estimating the Due Date* (Mei 2017; ditegaskan ulang 2025), PMID 28426621 | <https://pubmed.ncbi.nlm.nih.gov/28426621/> (ringkasan lewat hasil pencarian) | — |
+
+Nomor halaman KIA24 di bawah adalah nomor tercetak.
+
+### O-02 Penurunan z → diputuskan: ≥ 1 SD, hanya berat
+
+AAP26, abstrak: "A diagnosis of faltering weight includes any of the following: (1) weight-for-length or body mass
+index (BMI)-for-age less than -1.65 z score (5th percentile); (2) in children younger than 2 years, weight gain
+velocity less than -2 z score for age (2.3rd percentile); or (3) decline in weight, weight-for-length, or BMI greater
+than or equal to 1 z score."
+
+- `zDrop.value` 0,5 → 1, `provisional: false`, hanya indikator `wfa` dan `wflh`. Kriteria AAP tidak mencakup
+  panjang/tinggi; penurunan PB/U–TB/U tetap tertangkap lewat `Z_CROSS` (PMK2 hlm. 76).
+- Angka 1,0 SD sama dengan definisi *growth faltering* yang dikaitkan ke WHO di tinjauan PMC10259217 (riset 6 Des).
+- Kriteria (1) dan (2) AAP tidak dipasang: −1,65 SD tidak ada di Permenkes 2/2020, dan kecepatan BB memakai tabel
+  increment yang belum disalin (lihat O-02 lama, rekomendasi 3).
+- `Z_CROSS` (garis −1/−2/−3) tetap tafsiran tim; PMK2 tidak membatasi garis mana.
+
+### O-04 Tinggi badan ibu → masih terbuka, ambang diganti 145 cm
+
+KIA24 hlm. 97, daftar pelayanan pemeriksaan kehamilan: "Penimbangan berat badan dan pengukuran tinggi badan. Ukur
+tinggi badan Ibu untuk menentukan status gizi dan risiko proses melahirkan." Tidak ada angka. Lembar hlm. 96–109
+(pencatatan, evaluasi dokter, skrining preeklampsia, grafik) juga tanpa angka tinggi badan.
+
+Semua sumber lain memakai < 145 cm: Buku KIA edisi lama (dikutip KTI Poltekkes Malang dan Denpasar), Kartu Skor Poedji
+Rochjati (dikutip Undip), risiko CPD/panggul sempit. Tidak ada sumber yang memakai 150 cm. Karena itu
+`prenatal.height.minCm` diubah ke 145, tetapi tetap `provisional: true` sampai bidan memotret halaman Buku KIA lama atau
+KSPR.
+
+### O-11 Anak sakit → diputuskan; kehabisan pangan → masih terbuka
+
+KIA24 hlm. 87 "Perawatan Anak Sakit": saat anak sakit beri "asupan gizi lebih banyak" (menambah porsi ASI atau makanan
+minuman, atau menambah variasi makanan) dan "asupan gizi lebih sering" ("jika anak biasa makan 3-4 kali dalam sehari,
+tambahkan 1-2 kali lagi, namun dengan porsi yang tidak membuat anak terlalu kenyang"). Hlm. 88 memuat tanda "Segera ke
+fasilitas pelayanan kesehatan jika" untuk demam, batuk, diare, dan luka. Tindakan `RECENT_ILLNESS` ditulis ulang dari
+dua halaman ini, `provisional: false`.
+
+`FOOD_INSECURE`: KIA24, IYCF 2021, dan pedoman pemberian MP-ASI WHO 2023 (yang mengecualikan anak sakit, malnutrisi
+akut, dan situasi darurat dari cakupannya) tidak memuat tindakan untuk keluarga kehabisan pangan. Tetap sementara.
+
+### O-16 Lama kehamilan → diputuskan: 280 hari
+
+ACOG700: perkiraan lahir ditetapkan 280 hari setelah hari pertama haid terakhir (konvensi); USG trimester 1 lebih
+akurat. KIA24 hlm. 99 (Pemeriksaan Dokter Trimester 1) memuat "HPL Berdasarkan HPHT (pada siklus haid teratur)" dan
+"HPL berdasarkan USG", tanpa rumus. `pregnancy.provisional` menjadi `false`; label "Perhitungan sementara" di beranda
+ibu hamil hilang.
+
+Temuan baru (O-26): KIA24 hlm. 96 membagi trimester menjadi "12 Minggu Pertama", "13 - 28 Minggu", dan "Di Atas 28
+Minggu", berbeda dengan Pedoman ANC 2020 hlm. 7 yang dipakai app (> 12–24, > 24). Belum diubah; bidan memilih acuan.
+
+### O-21 Piring 2–5 tahun → diputuskan: tetap Permenkes 41/2014
+
+PIR25 adalah poster resmi untuk usia 2–5 tahun. Isinya **tidak** memuat persentase atau pecahan piring. Yang ada:
+
+- Contoh satu porsi makan: nasi putih 7 sdm = 125 g, paha ayam 50 g, tahu 1 potong sedang = 30 g, labu siam + wortel
+  ½ mangkok kecil = 50 g, pepaya 2 potong kecil = 75 g, santan 5 sdm = 50 g, minyak 5 g, garam ⅛ sdt = 0,1 g.
+- Kelompok: makanan pokok, lauk hewani (diutamakan), lauk nabati, lemak (minyak/santan), sayur & buah.
+- Prinsip: cukup kandungan gizi, memperhatikan kebersihan, cukup cairan (5–7 gelas belimbing per hari).
+- Pemberian makan: 3–4 kali makan utama, 1–2 kali makan selingan.
+
+Angka 35/35/30 hanya ditemukan di media sekunder (mis. Kompas, 17 Okt 2022) dan tidak ada di poster. Kartu Isi
+Piringku tetap memakai proporsi Permenkes 41/2014 hlm. 84. Contoh porsi PIR25 boleh dipakai Nayla/Mia di materi atau
+P3.

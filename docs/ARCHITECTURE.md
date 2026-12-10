@@ -184,7 +184,7 @@ Indikator pemicu: PB/U–TB/U, BB/U, dan BB/PB–BB/TB (O-14).
 | `WT_NOT_GAIN_2X` | Kenaikan BB < KBM pada 2 penimbangan bulanan berturut-turut | risiko | O-03 diputuskan; KBM > 24 bulan sementara |
 | `WT_NOT_GAIN_1X` | Kenaikan BB sejak penimbangan bulan lalu < KBM | waspada | O-03 diputuskan; KBM > 24 bulan sementara |
 | `Z_CROSS` | Garis pertumbuhan memotong garis −1, −2, atau −3 SD ke bawah sejak kunjungan lalu (Permenkes 2/2020 Lampiran hlm. 76) | waspada | O-02: pilihan garis tafsiran tim (provisional) |
-| `Z_DROP` | z turun ≥ 0,5 SD sejak kunjungan lalu tanpa memotong garis (D-014, Indyra) | waspada | O-02: 0,5 SD belum bersumber (provisional); Z_CROSS didahulukan |
+| `Z_DROP` | BB/U atau BB/PB–BB/TB turun ≥ 1 SD sejak kunjungan lalu tanpa memotong garis (AAP & NASPGHAN 2026) | waspada | D-040; tidak untuk PB/U–TB/U; Z_CROSS didahulukan |
 | `Z_NEAR_MINUS2` | −2 ≤ z < −1,5 | waspada | O-02 diputuskan |
 
 KBM (Kenaikan BB Minimal) disimpan per jenis kelamin dan rentang bulan di `clinicalRules.ews.weightGain`. BB hanya dinilai
@@ -193,7 +193,7 @@ bila penimbangan sebelumnya jatuh di bulan kalender tepat sebelumnya, seperti di
 Setiap alert menyimpan `reason` berisi angka nyata (mis. "BB 9,0 → 9,0 → 9,0 kg") dan `recommendation` dari tabel di config.
 
 ### 7.7 Skor prenatal — `prenatal.ts`
-Faktor (ambang di config, sumber Pedoman Pelayanan Antenatal Terpadu Kemenkes 2020): LILA < 23,5 cm (KEK, hlm. 61) · Hb < 11 g/dL (anemia, hlm. 24) · usia ibu < 20 atau > 35 tahun (hlm. 50) · jarak kehamilan ≤ 24 bulan (hlm. 8) · tinggi ibu < X cm (sementara, O-04). Output: daftar faktor terpicu (nilai, ambang, sumber, provisional), jumlah faktor, faktor yang belum bisa dinilai karena data kosong. Tidak ada label "risiko tinggi/rendah" sebelum O-04 diputuskan.
+Faktor (ambang di config, sumber Pedoman Pelayanan Antenatal Terpadu Kemenkes 2020): LILA < 23,5 cm (KEK, hlm. 61) · Hb < 11 g/dL (anemia, hlm. 24) · usia ibu < 20 atau > 35 tahun (hlm. 50) · jarak kehamilan ≤ 24 bulan (hlm. 8) · tinggi ibu < 145 cm (sementara, O-04). Output: daftar faktor terpicu (nilai, ambang, sumber, provisional), jumlah faktor, faktor yang belum bisa dinilai karena data kosong. Tidak ada label "risiko tinggi/rendah" sebelum O-04 diputuskan.
 
 ## 8. Desain (Figma)
 
