@@ -100,13 +100,19 @@ describe("early warning", () => {
     expect(codes([visit(-1.2), visit(-0.8)])).toEqual([]);
     expect(codes([visit(null), visit(-1.4)])).toEqual([]);
   });
-  it("Z_DROP ≥ 0,5 SD (D-014) bila tidak memotong garis, tetap sementara", () => {
-    expect(codes([visit(0.4), visit(-0.1)])).toEqual(["Z_DROP"]);
-    expect(codes([visit(-1.1), visit(-1.49)])).toEqual([]);
-    expect(codes([visit(-0.6), visit(-1.2)])).toEqual(["Z_CROSS"]);
-    const [alert] = run([visit(0.4), visit(-0.2)]);
-    expect(alert?.reason).toContain("+0,40 SD ke −0,20 SD");
-    expect(alert?.provisional).toBe(true);
+  it("Z_DROP ≥ 1 SD (AAP 2026, D-040) pada BB/U dan BB/TB bila tidak memotong garis, bersumber", () => {
+    const both = (z: number): Point => ({ weightKg: null, z: { lhfa: null, wfa: z, wflh: z } });
+    expect(codes([both(1.2), both(0.2)])).toEqual(["Z_DROP", "Z_DROP"]);
+    expect(codes([both(1.2), both(0.21)])).toEqual([]);
+    expect(codes([both(0.4), both(-0.1)])).toEqual([]);
+    expect(codes([both(-0.6), both(-1.7)])).toEqual(["Z_NEAR_MINUS2", "Z_CROSS", "Z_NEAR_MINUS2", "Z_CROSS"]);
+    const [alert] = run([both(1.2), both(0)]);
+    expect(alert?.reason).toContain("+1,20 SD ke 0,00 SD");
+    expect(alert?.reason).toContain("AAP");
+    expect(alert?.provisional).toBe(false);
+  });
+  it("Z_DROP tidak berlaku untuk PB/U–TB/U (kriteria AAP hanya berat)", () => {
+    expect(codes([visit(1.2), visit(0)])).toEqual([]);
   });
   it("Z_CROSS memakai garis terendah yang dipotong dan tetap sementara", () => {
     const alerts = run([visit(-0.9), visit(-2.2)]);
@@ -169,7 +175,7 @@ describe("skor prenatal", () => {
   it.each<[Partial<PrenatalInput>, string[]]>([
     [{ muacCm: 23.4 }, ["MUAC"]], [{ muacCm: 23.5 }, []],
     [{ hbGdl: 10.9 }, ["HB"]], [{ hbGdl: 11 }, []],
-    [{ heightCm: 149.9 }, ["HEIGHT"]], [{ heightCm: 150 }, []],
+    [{ heightCm: 144.9 }, ["HEIGHT"]], [{ heightCm: 145 }, []],
     [{ ageYears: 19 }, ["AGE"]], [{ ageYears: 20 }, []], [{ ageYears: 35 }, []], [{ ageYears: 36 }, ["AGE"]],
     [{ intervalMonths: 24 }, ["INTERVAL"]], [{ intervalMonths: 25 }, []],
   ])("%j → %j", (patch, expected) => expect(factors(patch)).toEqual(expected));
@@ -239,7 +245,7 @@ describe("rekomendasi praktik makan (IYCF 2021)", () => {
     expect(all.map((r) => [r.ruleCode, r.provisional])).toEqual([
       ["SWEET_DRINK", false],
       ["FOOD_INSECURE", true],
-      ["RECENT_ILLNESS", true],
+      ["RECENT_ILLNESS", false],
     ]);
     expect(all.every((r) => r.source)).toBe(true);
   });

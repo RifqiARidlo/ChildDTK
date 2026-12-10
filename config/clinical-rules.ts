@@ -64,9 +64,18 @@ export const clinicalRules = {
      * O-02 (6 Des 2026): Permenkes 2/2020 Lampiran hlm. 76 meminta perhatian bila "garis pertumbuhan anak memotong
      * salah satu garis Z-score". Menggantikan ambang turun 0,5 SD yang tidak bersumber.
      */
-    // DECISION O-02 (D-014, ditegaskan Indyra 6 Des 2026): turun ≥ 0,5 SD dipakai tim; belum ada sumber resmi.
-    // Literatur yang ditemukan memakai turun BB/U ≥ 1,0 SD (lihat docs/RISET-KEPUTUSAN.md O-02).
-    zDrop: { value: 0.5, provisional: true },
+    /**
+     * O-02 diputuskan 10 Des 2026 (D-040): turun ≥ 1 z-score pada berat, BB/PB–BB/TB (atau IMT) = faltering weight.
+     * Kersten HB et al., AAP & NASPGHAN, "Clinical Practice Guideline for Diagnosis and Management of Faltering
+     * Weight", Pediatrics 2026, doi:10.1542/peds.2025-075764. Panjang/tinggi tidak termasuk kriteria ini; penurunan
+     * PB/U–TB/U tetap tertangkap lewat Z_CROSS. Menggantikan 0,5 SD (D-014) yang tidak bersumber.
+     */
+    zDrop: {
+      value: 1,
+      indicators: ["wfa", "wflh"] as const,
+      provisional: false,
+      source: "AAP & NASPGHAN 2026: turun ≥ 1 z-score",
+    },
     // DECISION O-02: pilihan garis −1, −2, −3 (bukan 0 atau garis atas) adalah tafsiran tim.
     zCross: {
       lines: [-1, -2, -3],
@@ -117,8 +126,10 @@ export const clinicalRules = {
   prenatal: {
     muac: { minCm: 23.5, provisional: false, source: "Pedoman Pelayanan Antenatal Terpadu (Kemenkes 2020) hlm. 61: LiLA < 23,5 cm = KEK" },
     hb: { minGdl: 11, provisional: false, source: "Pedoman Pelayanan Antenatal Terpadu (Kemenkes 2020) hlm. 24, Bagan 1: anemia Hb < 11 g/dL" },
-    // DECISION O-04: batas tinggi badan belum ditemukan di dokumen resmi yang bisa diunduh.
-    height: { minCm: 150, provisional: true, source: "Ambang sementara O-04" },
+    // DECISION O-04: < 145 cm adalah angka di semua sumber yang ditemukan (Buku KIA edisi lama dan KSPR Poedji Rochjati,
+    // dikutip sumber sekunder). Buku KIA 2024 hlm. 97 hanya meminta tinggi badan diukur, tanpa angka. Tetap sementara
+    // sampai halaman Buku KIA lama / KSPR difoto bidan.
+    height: { minCm: 145, provisional: true, source: "Ambang sementara O-04 (Buku KIA lama/KSPR, dikutip sekunder)" },
     age: { minYears: 20, maxYears: 35, provisional: false, source: "Pedoman Pelayanan Antenatal Terpadu (Kemenkes 2020) hlm. 50, Tabel 2: usia < 20 atau > 35 tahun" },
     // Faktor risiko "anak terkecil ≤ 2 tahun" dibaca sebagai jarak kehamilan ≤ 24 bulan.
     interval: { maxRiskMonths: 24, provisional: false, source: "Pedoman Pelayanan Antenatal Terpadu (Kemenkes 2020) hlm. 8: anak terkecil ≤ 2 tahun" },
@@ -179,19 +190,22 @@ export const clinicalRules = {
         source: "Aturan sementara tim (O-11)",
         provisional: true,
       },
-      // DECISION O-11: belum ada sumber (menunggu SLR Ria).
+      // O-11 sebagian diputuskan 10 Des 2026 (D-040): Buku KIA 2024 hlm. 87–88 "Perawatan Anak Sakit".
       RECENT_ILLNESS: {
-        action: "Anjurkan periksa ke tenaga kesehatan dan pantau berat badan di kunjungan berikutnya.",
-        source: "Aturan sementara tim (O-11)",
-        provisional: true,
+        action:
+          "Saat dan setelah sakit: beri ASI dan makan lebih sering (tambah 1–2 kali dari biasanya, porsi tidak sampai terlalu kenyang) dan lebih beragam. Segera ke fasilitas kesehatan bila ada tanda bahaya, lalu pantau berat badan di kunjungan berikutnya.",
+        source: "Buku KIA 2024 hlm. 87–88 (Perawatan Anak Sakit)",
+        provisional: false,
       },
     },
   },
 
 
   // Trimester (O-16 sebagian, 6 Des 2026): I 0–12 minggu, II > 12–24 minggu, III > 24 minggu (Pedoman Pelayanan Antenatal Terpadu (Kemenkes 2020) hlm. 7).
-  // DECISION O-16: lama kehamilan 280 hari untuk perkiraan lahir belum ditemukan di dokumen resmi.
-  pregnancy: { termDays: 280, trimester1ToWeek: 12, trimester2ToWeek: 24, provisional: true },
+  // O-16 diputuskan 10 Des 2026 (D-040): perkiraan lahir = HPHT + 280 hari, konvensi ACOG Committee Opinion No. 700
+  // (2017, ditegaskan ulang 2025). Buku KIA 2024 hlm. 99 menghitung HPL dari HPHT bila siklus haid teratur; USG trimester 1
+  // lebih akurat. Batas trimester: lihat O-26 (Buku KIA 2024 hlm. 96 memakai 13–28 minggu untuk trimester II).
+  pregnancy: { termDays: 280, trimester1ToWeek: 12, trimester2ToWeek: 24, provisional: false },
 } as const;
 
 /**
