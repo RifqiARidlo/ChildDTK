@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { features } from "@/config/features";
 
 export function SidebarNav({
   canSeeAnc,
@@ -32,12 +33,16 @@ export function SidebarNav({
     { href: "/kader/hari-ini", label: "Hari ini", Icon: Calendar, disabledNote: null },
     { href: "/kader/anak", label: "Daftar anak", Icon: Users, disabledNote: null },
     { href: "/kader/peringatan", label: "Peringatan", Icon: TriangleAlert, disabledNote: null },
-    {
-      href: "/kader/anc",
-      label: "ANC / prenatal",
-      Icon: ClipboardList,
-      disabledNote: canSeeAnc ? null : "khusus bidan",
-    },
+    ...(features.anc
+      ? [
+          {
+            href: "/kader/anc",
+            label: "ANC / prenatal",
+            Icon: ClipboardList,
+            disabledNote: canSeeAnc ? null : "khusus bidan",
+          },
+        ]
+      : []),
     { href: "/kader/laporan", label: "Laporan", Icon: ChartLine, disabledNote: null },
     { href: "/kader/permintaan", label: "Permintaan", Icon: Handshake, disabledNote: null, badge: pendingRequests },
     ...(isAdmin ? [{ href: "/kader/faskes", label: "Faskes & Posyandu", Icon: Building2, disabledNote: null }] : []),

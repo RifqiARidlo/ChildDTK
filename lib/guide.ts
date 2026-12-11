@@ -3,6 +3,7 @@
  * (`target` = nilai atribut `data-guide`) di halaman `page`; panduan berpindah halaman sendiri.
  * Langkah tanpa `target` tampil di tengah layar.
  */
+import { features } from "@/config/features";
 export type GuideIcon =
   | "sprout"
   | "book"
@@ -199,7 +200,7 @@ export const GUIDES: Record<GuideKind, GuideStep[]> = {
   "ibu-balita": IBU_BALITA,
   "ibu-hamil": IBU_HAMIL,
   kader: STAFF([REQUESTS]),
-  bidan: STAFF([ANC, REQUESTS]),
+  bidan: STAFF(features.anc ? [ANC, REQUESTS] : [REQUESTS]),
   faskes: STAFF([
     REQUESTS,
     ACCOUNTS(
@@ -214,7 +215,7 @@ export const GUIDES: Record<GuideKind, GuideStep[]> = {
     },
   ]),
   admin: STAFF([
-    ANC,
+    ...(features.anc ? [ANC] : []),
     REQUESTS,
     {
       icon: "clipboard",

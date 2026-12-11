@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { clinicalRules } from "@/config/clinical-rules";
+import { features } from "@/config/features";
 import { ANC_ROLES, requireRole, STAFF_ROLES } from "@/lib/auth/require-role";
 import { today } from "@/lib/date";
 import { db } from "@/lib/db/client";
@@ -41,6 +42,8 @@ async function resolvePosyandu(own: string | null, role: string, chosen: string 
   const all = await listPosyandu();
   return all.find((p) => p.id === chosen)?.id ?? null;
 }
+
+const ANC_HIDDEN = "Modul ANC sedang disembunyikan sampai konsultasi dengan dokter Obgyn.";
 
 /* ---------- K-06 ---------- */
 
@@ -254,6 +257,7 @@ const pregnancySchema = z.object({
 
 export async function addPregnancy(_prev: FormState, data: FormData): Promise<FormState> {
   const profile = await requireRole(ANC_ROLES);
+  if (!features.anc) return { error: ANC_HIDDEN };
   const values = formValues(data);
   const parsed = pregnancySchema.safeParse(values);
   if (!parsed.success) return invalid(parsed.error, values);
@@ -279,6 +283,7 @@ const ancSchema = z.object({
 
 export async function saveAncVisit(_prev: FormState, data: FormData): Promise<FormState> {
   const profile = await requireRole(ANC_ROLES);
+  if (!features.anc) return { error: ANC_HIDDEN };
   const values = formValues(data);
   const parsed = ancSchema.safeParse(values);
   if (!parsed.success) return invalid(parsed.error, values);
@@ -376,6 +381,7 @@ const linkSchema = z.object({ pregnancyId: zId, childId: zId });
 
 export async function linkPregnancyToChild(_prev: FormState, data: FormData): Promise<FormState> {
   const profile = await requireRole(ANC_ROLES);
+  if (!features.anc) return { error: ANC_HIDDEN };
   const values = formValues(data);
   const parsed = linkSchema.safeParse(values);
   if (!parsed.success) return { error: "Pilih anak lebih dulu.", values };

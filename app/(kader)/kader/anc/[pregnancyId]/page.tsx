@@ -10,6 +10,7 @@ import { formatNumber } from "@/lib/domain/format";
 import { PRENATAL_FACTOR_COUNT } from "@/lib/domain/prenatal";
 import { zId } from "@/lib/form";
 import { AncForm, LinkChildForm } from "./anc-form";
+import { features } from "@/config/features";
 
 export const metadata = { title: "Kunjungan ANC" };
 
@@ -17,6 +18,7 @@ const num = (value: number | null | undefined, decimals = 1) =>
   value == null ? "" : formatNumber(value, Number.isInteger(value) ? 0 : decimals);
 
 export default async function AncVisitPage({ params }: { params: Promise<{ pregnancyId: string }> }) {
+  if (!features.anc) notFound();
   const profile = await requireRole(ANC_ROLES);
   const { pregnancyId } = await params;
   if (!zId.safeParse(pregnancyId).success) notFound();

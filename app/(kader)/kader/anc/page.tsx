@@ -7,10 +7,13 @@ import { formatDate, today } from "@/lib/date";
 import { listPosyandu, listPregnancies } from "@/lib/db/queries/kader";
 import { gestationalAge } from "@/lib/domain/age";
 import { PregnancyForm } from "./pregnancy-form";
+import { features } from "@/config/features";
+import { notFound } from "next/navigation";
 
 export const metadata = { title: "ANC / prenatal" };
 
 export default async function AncPage() {
+  if (!features.anc) notFound();
   const profile = await requireRole(ANC_ROLES);
   const [rows, posyandu] = await Promise.all([listPregnancies(profile), listPosyandu()]);
   const options = posyandu.filter((p) => profile.role === "admin" || p.id === profile.posyanduId);

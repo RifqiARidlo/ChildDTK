@@ -1,3 +1,4 @@
+import { features } from "@/config/features";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -40,10 +41,11 @@ describe("panduan pengguna", () => {
       if (s.target) expect(targetExists(s.target), s.target).toBe(true);
     }
   });
-  it("ANC hanya untuk bidan dan admin; Kelola akun untuk faskes dan admin", () => {
+  it("ANC hanya untuk bidan dan admin, dan hilang saat modul disembunyikan (D-042); Kelola akun untuk faskes dan admin", () => {
     const pages = (kind: keyof typeof GUIDES) => GUIDES[kind].map((s) => s.page);
     expect(pages("kader")).not.toContain("/kader/anc");
-    expect(pages("bidan")).toContain("/kader/anc");
+    if (features.anc) expect(pages("bidan")).toContain("/kader/anc");
+    else for (const kind of ["bidan", "admin"] as const) expect(pages(kind)).not.toContain("/kader/anc");
     expect(pages("bidan")).not.toContain("/kader/akun");
     expect(pages("admin")).toContain("/kader/akun");
     expect(pages("faskes")).toContain("/kader/akun");
