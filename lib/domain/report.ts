@@ -1,5 +1,5 @@
 import { clinicalRules, type Indicator, type StatusLevel } from "@/config/clinical-rules";
-import { alertTier, type AlertTier } from "./ews";
+import { alertDisplay, alertTier, type AlertTier } from "./ews";
 import { ageMonths } from "./age";
 
 /** Satu baris laporan: anak di wilayah petugas + pengukuran terakhirnya di bulan laporan (bila ada). */
@@ -130,7 +130,7 @@ export function reportCsv(rows: readonly ReportRow[]): string {
           ...REPORT_INDICATORS.flatMap(({ key }) => [csvNumber(m.z[key], 2), csvCell(m.categories[key]?.label ?? "")]),
         ]
       : ["", "", "", "", "", ...REPORT_INDICATORS.flatMap(() => ["", ""])];
-    return [...text, ...measured, csvCell(r.openAlerts.map((a) => a.title).join("; "))].join(";");
+    return [...text, ...measured, csvCell(r.openAlerts.map((a) => alertDisplay({ ...a, recommendation: "" }).title).join("; "))].join(";");
   });
   // BOM agar Excel membaca UTF-8; pemisah titik koma sesuai pengaturan regional Indonesia.
   return `﻿${[header.map(csvCell).join(";"), ...lines].join("\r\n")}\r\n`;

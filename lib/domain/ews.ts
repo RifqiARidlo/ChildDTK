@@ -41,6 +41,17 @@ export const TIER_LABEL: Record<AlertTier, string> = {
   peringatan: "Peringatan",
 };
 
+/**
+ * Judul dan saran yang ditampilkan untuk baris peringatan yang tersimpan. Baris dari sebelum D-042 masih berawalan
+ * "Risiko · " / "Waspada · " dan memuat saran lama; tampilan mengikuti tingkat dan saran terbaru tanpa mengubah data.
+ */
+export function alertDisplay(alert: { ruleCode: string; title: string; recommendation: string }) {
+  const recommendations: Record<string, string> = clinicalRules.ews.recommendations;
+  const title =
+    alertTier(alert.ruleCode) === "peringatan" ? alert.title.replace(/^(Risiko|Waspada) · /, "Peringatan · ") : alert.title;
+  return { title, recommendation: recommendations[alert.ruleCode] ?? alert.recommendation };
+}
+
 /** KBM (gram) untuk usia bulan saat ditimbang; null bila tabel tidak punya nilai. */
 export function minimumGain(sex: Sex, months: number): { grams: number; provisional: boolean } | null {
   const { kbm, after24 } = clinicalRules.ews.weightGain;

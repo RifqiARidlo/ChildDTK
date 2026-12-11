@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { clinicalRules } from "@/config/clinical-rules";
 import { classify, indicatorLabel, indicatorLongLabel } from "@/lib/domain/classify";
-import { alertTier, evaluateEws, type EwsVisit } from "@/lib/domain/ews";
+import { alertDisplay, alertTier, evaluateEws, type EwsVisit } from "@/lib/domain/ews";
 import { evaluateFeeding, type FeedingAnswers } from "@/lib/domain/feeding-rules";
 import { formatNumber, formatWeight, formatZ, parseDecimal } from "@/lib/domain/format";
 import { computeMdd, mddApplies, type FoodGroupId } from "@/lib/domain/mdd";
@@ -165,6 +166,14 @@ describe("early warning", () => {
     const alerts = evaluateEws(monthly([visit(-1, 0, 9), visit(-1.2, 0, 9), visit(-2.4, -3.2, 9)]), true, "L");
     expect(alerts.map((a) => a.level)).toEqual(["bahaya", "risiko", "waspada", "waspada", "waspada"]);
     expect(alerts.map((a) => alertTier(a.ruleCode))).toEqual(["rujukan", "rujukan", "peringatan", "peringatan", "peringatan"]);
+  });
+  it("baris lama tampil dengan judul tingkat dan saran terbaru (D-042)", () => {
+    const old = alertDisplay({ ruleCode: "WT_NOT_GAIN_2X", title: "Risiko · BB tidak naik 2× berturut-turut", recommendation: "lama" });
+    expect(old.title).toBe("Peringatan · BB tidak naik 2× berturut-turut");
+    expect(old.recommendation).toBe(clinicalRules.ews.recommendations.WT_NOT_GAIN_2X);
+    expect(alertDisplay({ ruleCode: "CLS_RISIKO", title: "Pendek · PB/U −2,19 SD", recommendation: "lama" }).title).toBe(
+      "Pendek · PB/U −2,19 SD",
+    );
   });
   it("kategori tidak normal (z < −2) = rujukan, sisanya peringatan", () => {
     expect(alertTier("CLS_BAHAYA")).toBe("rujukan");

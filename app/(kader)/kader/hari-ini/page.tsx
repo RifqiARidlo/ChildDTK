@@ -18,8 +18,8 @@ import { ageMonths, daysBetween } from "@/lib/domain/age";
 export const metadata = { title: "Hari ini" };
 
 const ALERT_LABEL: Record<string, string> = {
-  CLS_BAHAYA: "Rujuk",
-  CLS_RISIKO: "Konseling",
+  CLS_BAHAYA: "Rujuk segera",
+  CLS_RISIKO: "Rujuk ke Puskesmas",
   WT_NOT_GAIN_2X: "BB tidak naik 2×",
   WT_NOT_GAIN_1X: "BB tidak naik",
   Z_CROSS: "Memotong garis SD",
@@ -86,7 +86,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
         subtitle="Data contoh (fiktif)"
         action={<ButtonLink href="/kader/anak/tambah">+ Tambah anak</ButtonLink>}
       />
-      <div data-guide="kader-ringkasan" className="grid grid-cols-2 gap-4 lg:grid-cols-3 2xl:grid-cols-5">
+      <div data-guide="kader-ringkasan" className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-5">
         {stats.map(({ Icon, ...s }) => (
           <Link
             key={s.label}

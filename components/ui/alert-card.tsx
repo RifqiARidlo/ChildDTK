@@ -1,5 +1,5 @@
 import { Siren, TriangleAlert } from "lucide-react";
-import { alertTier, TIER_LABEL, type AlertTier } from "@/lib/domain/ews";
+import { alertDisplay, alertTier, TIER_LABEL, type AlertTier } from "@/lib/domain/ews";
 import { ProvisionalBadge } from "./status-badge";
 
 /** D-042: merah = perlu tata laksana/rujukan, kuning = peringatan (pemantauan/edukasi). Warna selalu disertai teks. */
@@ -30,6 +30,7 @@ export function AlertCard({
   provisional?: boolean;
 }) {
   const tier = alertTier(ruleCode);
+  const shown = alertDisplay({ ruleCode, title, recommendation: action });
   const style = TIER[tier];
   const Icon = tier === "rujukan" ? Siren : TriangleAlert;
   return (
@@ -37,10 +38,10 @@ export function AlertCard({
       <span className={`rounded-full px-2.5 py-0.5 type-caption ${style.chip}`}>{TIER_LABEL[tier]}</span>
       <p className={`flex items-center gap-2 type-body-strong ${style.title}`}>
         <Icon aria-hidden className="size-5 shrink-0" />
-        {title}
+        {shown.title}
       </p>
       <p className="type-small">{reason}</p>
-      <p className="type-label">{action}</p>
+      <p className="type-label">{shown.recommendation}</p>
       {provisional && <ProvisionalBadge>Ambang sementara · belum tervalidasi</ProvisionalBadge>}
     </div>
   );
