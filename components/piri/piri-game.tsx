@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, BookOpen, Check, Lock, Star, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeft, BookOpen, Check, Clock, Lock, Star, Utensils, Volume2, VolumeX } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -18,6 +18,7 @@ import {
   EXPOSURE_FRIEND,
   EXPOSURE_KNOWN,
   exposureLevel,
+  finishPilih,
   FOODS,
   isLocked,
   loadState,
@@ -25,8 +26,10 @@ import {
   meetVeg,
   MISSION,
   partAt,
+  pilihDeck,
   placeFood,
   plateFull,
+  roundFor,
   starsToday,
   stickerShelf,
   tick,
@@ -35,6 +38,7 @@ import {
   type FoodKey,
   type MissionKey,
   type PiriState,
+  type PilihGroup,
   type VegAction,
   type VegKey,
 } from "@/lib/domain/piri";
@@ -97,7 +101,7 @@ function speak(text: string) {
 
 /* ---------- Tampilan ---------- */
 
-type View = "home" | "plate" | "veg" | "mission" | "album" | "panel";
+type View = "home" | "plate" | "pilih" | "veg" | "mission" | "album" | "panel";
 
 /** HP: satu kolom selebar layar HP. Desktop (lg): bidang 5xl dengan dua kolom. Latar bagian tetap penuh. */
 const SHELL =
@@ -106,25 +110,33 @@ const COLS = "flex flex-col gap-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-1
 const COL = "flex flex-col gap-3 lg:gap-4";
 const img = (name: string) => `/piri/${name}.webp`;
 
-/** Ukuran asli gambar (public/piri, dari prototipe Mia) supaya proporsinya tidak berubah. */
+/** Ukuran asli gambar (public/piri; ilustrasi tim Mia, sebagian versi HD 10 Des 2026) supaya proporsinya tidak berubah. */
 const SIZE: Record<string, [number, number]> = {
-  bayam: [114, 122],
-  ikan: [148, 98],
-  jagung: [84, 122],
+  ayam: [237, 384],
+  bayam: [322, 384],
+  bintang: [384, 374],
+  ikan: [384, 246],
+  jagung: [279, 384],
   jeruk: [108, 116],
+  kangkung: [294, 384],
+  mangga: [331, 384],
   "menu-album": [108, 102],
-  "menu-main": [128, 92],
+  "menu-main": [384, 252],
   "menu-misi": [112, 96],
   "menu-sayur": [110, 112],
-  nasi: [126, 112],
+  nasi: [301, 384],
   "piri-bersorak": [175, 182],
-  "piri-melambai": [221, 179],
+  "piri-melambai": [384, 330],
   pisang: [114, 120],
+  singkong: [323, 384],
   "stiker-wortel": [212, 246],
-  telur: [86, 112],
-  tempe: [122, 100],
-  "tokoh-wortel": [155, 220],
-  wortel: [108, 118],
+  tahu: [384, 316],
+  telur: [369, 384],
+  tempe: [384, 307],
+  "tokoh-wortel": [240, 384],
+  ubi: [384, 352],
+  udang: [294, 384],
+  wortel: [240, 384],
 };
 
 type PicProps = { name: string; alt: string } & Omit<ComponentProps<typeof Image>, "src" | "alt" | "width" | "height">;
@@ -177,6 +189,9 @@ export function PiriGame({ exitHref }: { exitHref: string }) {
   const [veg, setVeg] = useState<VegKey>("wortel");
   const [fact, setFact] = useState<string | null>(null);
   const [dance, setDance] = useState(0);
+  const [pilihRound, setPilihRound] = useState(0);
+  const [pilihAt, setPilihAt] = useState(0);
+  const [pilihAnswer, setPilihAnswer] = useState<PilihGroup | null>(null);
   const [drag, setDrag] = useState<{
     key: FoodKey;
     x: number;
@@ -223,6 +238,12 @@ export function PiriGame({ exitHref }: { exitHref: string }) {
     setView(next);
     if (next === "home") say("Halo! Aku Piri. Yuk main!");
     if (next === "plate") say("Ayo bantu Piri isi piring sehatnya!");
+    if (next === "pilih") {
+      setPilihAt(0);
+      setPilihAnswer(null);
+      setPilihRound((n) => n + 1);
+      say("Makanan ini untuk setiap hari, atau sesekali saja?");
+    }
     if (next === "album") yay();
   };
   const gate = (next: View) => (parent ? go(next) : setGateTo(next));
@@ -298,9 +319,38 @@ export function PiriGame({ exitHref }: { exitHref: string }) {
     setDance((n) => n + 1);
   };
 
+  const round = roundFor(state.day);
+  const roundFoods = FOODS.filter((f) => round.includes(f.key));
   const plateFoods = Object.fromEntries(
-    PLATE_PARTS.map((p) => [p.key, FOODS.filter((f) => f.part === p.key && state.placed.includes(f.key)).map((f) => f.key)]),
+    PLATE_PARTS.map((p) => [p.key, roundFoods.filter((f) => f.part === p.key && state.placed.includes(f.key)).map((f) => f.key)]),
   ) as Record<PlatePartKey, FoodKey[]>;
+  const placedToday = roundFoods.filter((f) => state.placed.includes(f.key)).length;
+
+  /* Pilih makanan */
+  const deck = pilihDeck(`${state.day}:${pilihRound}`);
+  const card = deck[pilihAt];
+  const pilihDone = pilihAt >= deck.length;
+  const answer = (choice: PilihGroup) => {
+    if (!card || pilihAnswer) return;
+    setPilihAnswer(choice);
+    if (choice === card.group) {
+      yay();
+      say(`Betul! ${card.why}`);
+    } else {
+      beep(330, 0.15);
+      say(card.why);
+    }
+  };
+  const nextCard = () => {
+    const next = pilihAt + 1;
+    setPilihAnswer(null);
+    setPilihAt(next);
+    if (next >= deck.length) {
+      writeState(finishPilih);
+      yay();
+      say("Hebat! Kamu jago memilih makanan.");
+    }
+  };
 
   const mins = Math.floor(state.secs / 60);
   const secs = String(state.secs % 60).padStart(2, "0");
@@ -365,13 +415,14 @@ export function PiriGame({ exitHref }: { exitHref: string }) {
                     ["veg", "Kenalan Sayur & Buah", "menu-sayur", "bg-bg-olive"],
                     ["mission", "Misi Dapur Ibu", "menu-misi", "bg-bg-warm"],
                     ["album", "Album Stiker & Hadiah", "menu-album", "bg-bg-plum"],
+                    ["pilih", "Pilih Makanan", "mangga", "bg-bg-subtle"],
                   ] as const
                 ).map(([to, label, icon, tone]) => (
                   <button
                     key={to}
                     type="button"
                     onClick={() => go(to)}
-                    className={`flex min-h-32 flex-col items-center justify-center gap-2 rounded-lg border-thick border-bg-surface p-3 text-center type-title shadow-card transition hover:-translate-y-0.5 hover:shadow-lift lg:min-h-48 lg:type-heading ${tone}`}
+                    className={`${to === "pilih" ? "col-span-2 flex-row! min-h-24! lg:min-h-32!" : ""} flex min-h-32 flex-col items-center justify-center gap-2 rounded-lg border-thick border-bg-surface p-3 text-center type-title shadow-card transition hover:-translate-y-0.5 hover:shadow-lift lg:min-h-48 lg:type-heading ${tone}`}
                   >
                     <Pic name={icon} alt="" className="h-14 w-auto lg:h-20" />
                     {label}
@@ -402,13 +453,13 @@ export function PiriGame({ exitHref }: { exitHref: string }) {
               <div className={`${COL} lg:pt-16`}>
                 <div className="flex flex-col gap-1.5 rounded-md bg-bg-surface px-3 py-2">
                   <span className="type-label">
-                    {state.placed.length}/{FOODS.length} makanan
+                    {placedToday}/{roundFoods.length} makanan
                   </span>
                   <div className="grid grid-cols-9 gap-1" aria-hidden>
-                    {FOODS.map((f, i) => (
+                    {roundFoods.map((f, i) => (
                       <span
                         key={f.key}
-                        className={`h-2 rounded-full ${i < state.placed.length ? "bg-action-primary" : "bg-border-default"}`}
+                        className={`h-2 rounded-full ${i < placedToday ? "bg-action-primary" : "bg-border-default"}`}
                       />
                     ))}
                   </div>
@@ -417,7 +468,7 @@ export function PiriGame({ exitHref }: { exitHref: string }) {
                   <Cta onClick={() => go("veg")}>Lanjut kenalan sayur</Cta>
                 ) : (
                   <div className="grid grid-cols-5 gap-1.5 rounded-lg bg-bg-surface p-2 lg:grid-cols-3 lg:gap-3 lg:p-4">
-                    {FOODS.map((f) => {
+                    {roundFoods.map((f) => {
                       const gone = state.placed.includes(f.key);
                       return (
                         <button
@@ -440,6 +491,105 @@ export function PiriGame({ exitHref }: { exitHref: string }) {
                 )}
               </div>
             </div>
+          </div>
+        </section>
+      )}
+
+      {shown === "pilih" && (
+        <section aria-label="Game pilih makanan" className="flex flex-1 flex-col bg-bg-subtle">
+          <div className={SHELL}>
+            {header("Pilih Makanan")}
+            {pilihDone || !card ? (
+              <div className={`${COLS} lg:items-center`}>
+                <div className={COL}>
+                  <p className="text-center type-display text-accent-olive lg:type-hero">Kamu jago memilih!</p>
+                  <div className="flex items-end justify-center">
+                    <Pic name={"piri-bersorak"} alt="Piri bersorak" className="h-40 w-auto animate-bob lg:h-72" />
+                    <Pic name={"bintang"} alt="" className="-ml-4 mb-12 h-20 w-auto animate-spin-in lg:mb-24 lg:h-32" />
+                  </div>
+                </div>
+                <div className={COL}>
+                  <Bubble className="type-body">Stiker &ldquo;Jago Memilih&rdquo; masuk album.</Bubble>
+                  <Cta onClick={() => go("pilih")}>Main lagi</Cta>
+                  <Cta ghost onClick={() => go("album")}>
+                    Lihat album stiker
+                  </Cta>
+                </div>
+              </div>
+            ) : (
+              <div className={COLS}>
+                <div className={COL}>
+                  <Bubble className="type-body">
+                    {pilihAnswer
+                      ? `${pilihAnswer === card.group ? "Betul! " : ""}${card.why}`
+                      : "Makanan ini untuk setiap hari, atau sesekali saja?"}
+                  </Bubble>
+                  <figure
+                    key={card.key}
+                    className="mx-auto flex w-full max-w-72 animate-pop flex-col items-center gap-2 rounded-xl bg-bg-surface p-4 shadow-lift lg:max-w-sm"
+                  >
+                    <Image
+                      src={`/piri/pilih/${card.key}.webp`}
+                      alt={card.label}
+                      width={320}
+                      height={320}
+                      className="aspect-square w-full rounded-lg object-contain"
+                    />
+                    <figcaption className="type-heading">{card.label}</figcaption>
+                  </figure>
+                </div>
+                <div className={`${COL} lg:pt-16`}>
+                  <div className="grid grid-cols-9 gap-1" aria-label={`Kartu ${pilihAt + 1} dari ${deck.length}`}>
+                    {deck.map((c, i) => (
+                      <span
+                        key={c.key}
+                        aria-hidden
+                        className={`h-2 rounded-full ${i < pilihAt ? "bg-action-primary" : i === pilihAt ? "bg-accent-highlight" : "bg-border-default"}`}
+                      />
+                    ))}
+                  </div>
+                  {pilihAnswer ? (
+                    <>
+                      <p
+                        className={`flex items-center justify-center gap-2 rounded-lg p-3 type-title ${card.group === "harian" ? "bg-status-normal-bg text-status-normal-fg" : "bg-bg-warm text-text-primary"}`}
+                      >
+                        {card.group === "harian" ? (
+                          <Utensils aria-hidden className="size-6" />
+                        ) : (
+                          <Clock aria-hidden className="size-6" />
+                        )}
+                        {card.label}: {card.group === "harian" ? "boleh setiap hari" : "sesekali saja"}
+                      </p>
+                      <Cta onClick={nextCard}>{pilihAt + 1 < deck.length ? "Lanjut" : "Selesai"}</Cta>
+                    </>
+                  ) : (
+                    <div className="grid grid-cols-2 gap-3">
+                      <button
+                        type="button"
+                        onClick={() => answer("harian")}
+                        className="flex min-h-32 flex-col items-center justify-center gap-2 rounded-xl border-thick border-bg-surface bg-plate-sayur p-3 text-center type-title shadow-card transition active:translate-y-0.5 lg:min-h-40"
+                      >
+                        <Utensils aria-hidden className="size-9" />
+                        Setiap hari
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => answer("sesekali")}
+                        className="flex min-h-32 flex-col items-center justify-center gap-2 rounded-xl border-thick border-bg-surface bg-bg-warm p-3 text-center type-title shadow-card transition active:translate-y-0.5 lg:min-h-40"
+                      >
+                        <Clock aria-hidden className="size-9" />
+                        Sesekali saja
+                      </button>
+                    </div>
+                  )}
+                  <p className="rounded-lg bg-bg-surface p-3 type-small text-text-secondary">
+                    <span className="type-body-strong text-text-primary">Untuk Ibu: </span>
+                    &ldquo;Sesekali saja&rdquo; bukan berarti makanan jahat. Pangan manis, asin, berlemak, olahan, dan
+                    minuman manis sebaiknya dibatasi; kopi bukan minuman anak.
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
         </section>
       )}

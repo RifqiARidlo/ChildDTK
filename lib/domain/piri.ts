@@ -12,19 +12,68 @@ export const DAILY_LIMIT_SEC = 5 * 60;
 export const EXPOSURE_KNOWN = 8;
 export const EXPOSURE_FRIEND = 15;
 
+/** Semua makanan lokal yang bisa muncul di piring (gambar di public/piri/<key>.webp). */
 export const FOODS = [
   { key: "nasi", label: "Nasi", part: "pokok" },
   { key: "jagung", label: "Jagung", part: "pokok" },
+  { key: "singkong", label: "Singkong", part: "pokok" },
+  { key: "ubi", label: "Ubi", part: "pokok" },
   { key: "ikan", label: "Ikan", part: "lauk" },
   { key: "telur", label: "Telur", part: "lauk" },
   { key: "tempe", label: "Tempe", part: "lauk" },
+  { key: "tahu", label: "Tahu", part: "lauk" },
+  { key: "ayam", label: "Ayam", part: "lauk" },
+  { key: "udang", label: "Udang", part: "lauk" },
   { key: "bayam", label: "Bayam", part: "sayur" },
   { key: "wortel", label: "Wortel", part: "sayur" },
+  { key: "kangkung", label: "Kangkung", part: "sayur" },
   { key: "pisang", label: "Pisang", part: "buah" },
   { key: "jeruk", label: "Jeruk", part: "buah" },
+  { key: "mangga", label: "Mangga", part: "buah" },
 ] as const satisfies readonly { key: string; label: string; part: PlatePartKey }[];
 
 export type FoodKey = (typeof FOODS)[number]["key"];
+export type Food = (typeof FOODS)[number];
+
+/** Jumlah makanan per bagian dalam satu piring; sama dengan tata letak gambar di piring (9 makanan). */
+export const ROUND_SHAPE: Record<PlatePartKey, number> = { pokok: 2, sayur: 2, lauk: 3, buah: 2 };
+
+/** Piring baku (prototipe Mia), dipakai ilustrasi Isi Piringku di aplikasi. */
+export const CLASSIC_ROUND: readonly FoodKey[] = ["nasi", "jagung", "bayam", "wortel", "ikan", "telur", "tempe", "pisang", "jeruk"];
+
+/** Angka acak tetap dari teks (FNV-1a + xorshift): hari yang sama selalu memberi urutan yang sama. */
+function seeded(seed: string): () => number {
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619);
+  return () => {
+    h ^= h << 13;
+    h ^= h >>> 17;
+    h ^= h << 5;
+    return (h >>> 0) / 4294967296;
+  };
+}
+
+function shuffle<T>(items: readonly T[], rand: () => number): T[] {
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [out[i], out[j]] = [out[j]!, out[i]!];
+  }
+  return out;
+}
+
+/** Makanan piring hari ini: tiap bagian diambil acak (tetap untuk satu hari) sesuai `ROUND_SHAPE`. */
+export function roundFor(day: string): FoodKey[] {
+  const rand = seeded(`piring:${day}`);
+  return (Object.keys(ROUND_SHAPE) as PlatePartKey[]).flatMap((part) =>
+    shuffle(
+      FOODS.filter((f) => f.part === part),
+      rand,
+    )
+      .slice(0, ROUND_SHAPE[part])
+      .map((f) => f.key),
+  );
+}
 
 export const VEGGIES = [
   {
@@ -117,16 +166,15 @@ export function tick(state: PiriState, seconds = 1): PiriState {
   return { ...state, secs: Math.min(DAILY_LIMIT_SEC, state.secs + seconds) };
 }
 
-export const plateFull = (state: PiriState) => state.placed.length === FOODS.length;
+export const plateFull = (state: PiriState) => roundFor(state.day).every((k) => state.placed.includes(k));
 
 /** Taruh makanan di bagian piring. Salah bagian = tidak ada nilai gagal, cukup "coba bagian lain". */
 export function placeFood(state: PiriState, key: FoodKey, part: PlatePartKey): { state: PiriState; ok: boolean } {
   const food = FOODS.find((f) => f.key === key);
-  if (!food || food.part !== part) return { state, ok: false };
+  if (!food || food.part !== part || !roundFor(state.day).includes(key)) return { state, ok: false };
   if (state.placed.includes(key)) return { state, ok: true };
-  const placed = [...state.placed, key];
-  const plates = placed.length === FOODS.length ? state.plates + 1 : state.plates;
-  return { state: { ...state, placed, plates }, ok: true };
+  const next = { ...state, placed: [...state.placed, key] };
+  return { state: plateFull(next) ? { ...next, plates: state.plates + 1 } : next, ok: true };
 }
 
 /** Satu ketukan di Kenalan Sayur = satu kali bertemu (maks. 15). Di 15, stiker "Sahabat <sayur>" terbuka. */
@@ -166,7 +214,65 @@ export function stickerShelf(state: PiriState) {
     { key: "piring-penuh", label: "Piring Penuh", image: "nasi", unlocked: state.plates > 0 },
     { key: "jago-misi", label: "Jago Misi", image: "jeruk", unlocked: state.mission.length >= 3 },
     { key: "sahabat-bayam", label: "Sahabat Bayam", image: "bayam", unlocked: state.exposure.bayam >= EXPOSURE_FRIEND },
+    { key: PILIH_STICKER, label: "Jago Memilih", image: "bintang", unlocked: state.stickers.includes(PILIH_STICKER) },
   ] as const;
+}
+
+/* ---------- Pilih Makanan (D-041) ---------- */
+
+export type PilihGroup = "harian" | "sesekali";
+
+/**
+ * Kartu foto (public/piri/pilih). "harian" = kelompok Isi Piringku dan air putih. "sesekali" hanya pangan yang
+ * jelas bersumber: tinggi gula/garam/lemak atau olahan (Permenkes 41/2014, pesan "batasi pangan manis, asin, dan
+ * berlemak"), minuman manis termasuk jus (WHO & UNICEF 2021, indikator SwB), dan kopi/minuman berkafein (Healthy
+ * Eating Research 2019, konsensus AAP/AND/AAPD/AHA: tidak dianjurkan untuk anak 0–5 tahun).
+ */
+export const PILIH_CARDS = [
+  { key: "beras", label: "Beras", group: "harian", why: "Beras jadi nasi, makanan pokok." },
+  { key: "kentang", label: "Kentang", group: "harian", why: "Kentang termasuk makanan pokok." },
+  { key: "roti", label: "Roti", group: "harian", why: "Roti termasuk makanan pokok." },
+  { key: "oat", label: "Oat", group: "harian", why: "Oat termasuk makanan pokok." },
+  { key: "makaroni", label: "Makaroni", group: "harian", why: "Makaroni termasuk makanan pokok." },
+  { key: "telur", label: "Telur", group: "harian", why: "Telur lauk hewani, bantu kamu tumbuh." },
+  { key: "ayam", label: "Daging ayam", group: "harian", why: "Ayam lauk hewani, bantu kamu tumbuh." },
+  { key: "daging", label: "Daging sapi", group: "harian", why: "Daging lauk hewani, kaya zat besi." },
+  { key: "susu", label: "Susu", group: "harian", why: "Susu tawar baik untuk tulang." },
+  { key: "kol", label: "Kol", group: "harian", why: "Kol sayur, isi setengah piringmu dengan sayur dan buah." },
+  { key: "paprika", label: "Paprika", group: "harian", why: "Paprika sayur yang warna-warni." },
+  { key: "timun", label: "Timun", group: "harian", why: "Timun sayur yang segar." },
+  { key: "pisang", label: "Pisang", group: "harian", why: "Pisang buah yang manis alami." },
+  { key: "apel", label: "Apel", group: "harian", why: "Apel buah, enak dimakan utuh." },
+  { key: "anggur", label: "Anggur", group: "harian", why: "Anggur buah. Minta Ibu memotongnya kecil-kecil." },
+  { key: "stroberi", label: "Stroberi", group: "harian", why: "Stroberi buah yang segar." },
+  { key: "alpukat", label: "Alpukat", group: "harian", why: "Alpukat buah yang lembut." },
+  { key: "air-putih", label: "Air putih", group: "harian", why: "Air putih minuman terbaik setiap hari." },
+  { key: "saus-tomat", label: "Saus tomat", group: "sesekali", why: "Saus botol banyak gula dan garam. Sedikit saja, sesekali." },
+  { key: "mayones", label: "Mayones", group: "sesekali", why: "Mayones banyak lemak. Sesekali saja, ya." },
+  { key: "ham", label: "Ham", group: "sesekali", why: "Daging olahan banyak garam. Pilih daging atau ikan segar." },
+  { key: "bacon", label: "Bacon", group: "sesekali", why: "Bacon daging olahan, asin dan berlemak. Sesekali saja." },
+  { key: "jus-botol", label: "Jus botol", group: "sesekali", why: "Jus botol termasuk minuman manis. Lebih baik makan buahnya." },
+  { key: "kopi", label: "Kopi", group: "sesekali", why: "Kopi minuman orang dewasa, bukan untuk anak." },
+] as const satisfies readonly { key: string; label: string; group: PilihGroup; why: string }[];
+
+export type PilihCard = (typeof PILIH_CARDS)[number];
+export const PILIH_STICKER = "jago-memilih";
+/** Satu babak: 5 kartu harian + 3 kartu sesekali, diacak. */
+export const PILIH_DECK = { harian: 5, sesekali: 3 } as const;
+
+export function pilihDeck(seed: string): PilihCard[] {
+  const rand = seeded(`pilih:${seed}`);
+  const pick = (group: PilihGroup) =>
+    shuffle(
+      PILIH_CARDS.filter((c) => c.group === group),
+      rand,
+    ).slice(0, PILIH_DECK[group]);
+  return shuffle([...pick("harian"), ...pick("sesekali")], rand);
+}
+
+/** Babak selesai: stiker "Jago Memilih" (sekali). Tidak ada nilai salah; anak cukup menyelesaikan babak. */
+export function finishPilih(state: PiriState): PiriState {
+  return state.stickers.includes(PILIH_STICKER) ? state : { ...state, stickers: [...state.stickers, PILIH_STICKER] };
 }
 
 /** Bagian piring di titik (x, y) relatif ke pusat, dalam pecahan putaran searah jarum jam dari atas. */

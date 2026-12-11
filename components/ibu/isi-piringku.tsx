@@ -12,7 +12,7 @@ import {
   type PlatePartKey,
 } from "@/lib/isi-piringku-parts";
 import { PiriPlate } from "@/components/piri/piri-plate";
-import { FOODS } from "@/lib/domain/piri";
+import { CLASSIC_ROUND, FOODS } from "@/lib/domain/piri";
 
 /** Titik legenda per bagian (token ilustrasi D-032). */
 const DOT: Record<PlatePartKey, string> = {
@@ -24,7 +24,7 @@ const DOT: Record<PlatePartKey, string> = {
 
 /** Semua contoh makanan di piring (gambar yang sama dengan game Main Bareng Piri). */
 const PLATE_FOODS = Object.fromEntries(
-  PLATE_PARTS.map((p) => [p.key, FOODS.filter((f) => f.part === p.key).map((f) => f.key)]),
+  PLATE_PARTS.map((p) => [p.key, FOODS.filter((f) => f.part === p.key && CLASSIC_ROUND.includes(f.key)).map((f) => f.key)]),
 ) as Record<PlatePartKey, string[]>;
 
 /**
