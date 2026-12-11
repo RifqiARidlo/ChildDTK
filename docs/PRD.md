@@ -94,6 +94,7 @@ Benda fisik, bukan kode: puzzle piring, piring silikon, kartu panduan, dan QR. P
 - Ibu hamil sambil mengasuh balita: kartu sorotan di Beranda dan Belajar untuk memindah fokus anak/kehamilan; Profil memuat keduanya (D-035). Diminta pengguna 8 Des 2026.
 - Materi Isi Piringku untuk 6–9, 9–12, 12–24 bulan (D-036), tampil sesuai usia anak; label nomor materi dihapus (tiap ibu hanya melihat materi sesuai usia/trimester). Diminta tim 9 Des 2026.
 - Game P3 "Main Bareng Piri" di `/piri` (publik, data di perangkat, 5 menit/hari, gerbang orang tua) dengan pintu masuk dari `/isi-piringku`, beranda publik, dan beranda ibu (D-037). Diminta pengguna 10 Des 2026.
+- Piri: ilustrasi HD, 16 makanan lokal dengan 9 makanan piring yang berganti tiap hari, dan mini-game "Pilih Makanan" (setiap hari / sesekali saja) dari foto tim (D-041). Diminta pengguna 11 Des 2026.
 - State kosong, loading, dan error di setiap halaman data.
 - Disclaimer "edukasi umum, bukan diagnosis" di halaman ibu; "bukan keputusan klinis" di skor prenatal.
 
