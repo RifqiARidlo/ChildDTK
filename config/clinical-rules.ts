@@ -112,14 +112,18 @@ export const clinicalRules = {
     },
     // O-14 diputuskan tim: BB/U ikut memicu (KMS memakai posisi BB di kurva).
     indicators: ["lhfa", "wfa", "wflh"] as const,
+    // D-042 (masukan dr. Rahmah, 11 Des 2026): merah = tata laksana/rujukan, kuning = edukasi + protein hewani.
     recommendations: {
-      CLS_BAHAYA: "Saran: rujuk ke Puskesmas minggu ini.",
-      CLS_RISIKO: "Saran: konseling pemberian makan + PMT lokal, ukur ulang bulan depan.",
-      WT_NOT_GAIN_2X: "Saran: tanyakan pola makan & sakit 2 bulan terakhir.",
-      WT_NOT_GAIN_1X: "Saran: tanyakan pola makan & sakit bulan ini, timbang lagi bulan depan.",
-      Z_CROSS: "Saran: ukur ulang untuk memastikan, lalu konseling pemberian makan.",
-      Z_DROP: "Saran: ukur ulang untuk memastikan, lalu konseling.",
-      Z_NEAR_MINUS2: "Saran: konseling pemberian makan, ukur ulang bulan depan.",
+      CLS_BAHAYA:
+        "Perlu tata laksana: rujuk segera ke Puskesmas. Dokter Puskesmas menilai tata laksana medis (mis. makanan/susu tinggi kalori) atau rujukan ke rumah sakit.",
+      CLS_RISIKO:
+        "Perlu tata laksana: rujuk ke Puskesmas untuk pemeriksaan dokter dan tata laksana, bukan sekadar konseling.",
+      WT_NOT_GAIN_2X:
+        "Saran: edukasi pemberian makan dan tambah protein hewani; tanyakan pola makan & sakit 2 bulan terakhir; timbang lagi bulan depan.",
+      WT_NOT_GAIN_1X: "Saran: tanyakan pola makan & sakit bulan ini, edukasi pemberian makan, timbang lagi bulan depan.",
+      Z_CROSS: "Saran: ukur ulang untuk memastikan, lalu edukasi pemberian makan dan tambah protein hewani.",
+      Z_DROP: "Saran: ukur ulang untuk memastikan, lalu edukasi pemberian makan dan tambah protein hewani.",
+      Z_NEAR_MINUS2: "Saran: edukasi pemberian makan dan tambah protein hewani, ukur ulang bulan depan.",
     },
   },
 

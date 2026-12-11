@@ -8,6 +8,7 @@ import { requireRole, STAFF_ROLES } from "@/lib/auth/require-role";
 import { formatDate, formatDayMonth, localDate } from "@/lib/date";
 import { listAlerts } from "@/lib/db/queries/kader";
 import { ageMonths } from "@/lib/domain/age";
+import { alertTier, TIER_LABEL, type AlertTier } from "@/lib/domain/ews";
 import { ResolveForm } from "./resolve-form";
 
 export const metadata = { title: "Peringatan dini" };
@@ -17,12 +18,11 @@ export default async function AlertsPage({ searchParams }: { searchParams: Promi
   const [rows, { filter = "semua" }] = await Promise.all([listAlerts(profile), searchParams]);
   const open = rows.filter((r) => r.alert.status === "open");
   const done = rows.filter((r) => r.alert.status === "done");
-  const byLevel = (level: string) => open.filter((r) => r.alert.level === level);
+  const byTier = (tier: AlertTier) => open.filter((r) => alertTier(r.alert.ruleCode) === tier);
   const filters = [
     { key: "semua", label: `Semua · ${open.length}`, rows: open },
-    { key: "bahaya", label: `Bahaya · ${byLevel("bahaya").length}`, rows: byLevel("bahaya") },
-    { key: "risiko", label: `Risiko · ${byLevel("risiko").length}`, rows: byLevel("risiko") },
-    { key: "waspada", label: `Waspada · ${byLevel("waspada").length}`, rows: byLevel("waspada") },
+    { key: "rujukan", label: `${TIER_LABEL.rujukan} · ${byTier("rujukan").length}`, rows: byTier("rujukan") },
+    { key: "peringatan", label: `${TIER_LABEL.peringatan} · ${byTier("peringatan").length}`, rows: byTier("peringatan") },
     { key: "selesai", label: "Sudah ditindaklanjuti", rows: done },
   ];
   const active = filters.find((f) => f.key === filter) ?? filters[0]!;
@@ -31,7 +31,7 @@ export default async function AlertsPage({ searchParams }: { searchParams: Promi
     <>
       <PageHeader
         title="Peringatan dini"
-        subtitle="Dihitung otomatis setelah setiap pengukuran · aturan masih sementara (belum tervalidasi)"
+        subtitle="Dihitung otomatis setelah setiap pengukuran · merah = perlu tata laksana/rujukan, kuning = pemantauan dan edukasi"
       />
       <div className="flex flex-wrap gap-2">
         {filters.map((f) => (
@@ -53,7 +53,7 @@ export default async function AlertsPage({ searchParams }: { searchParams: Promi
           </div>
           <div className="lg:col-span-2">
             <AlertCard
-              level={alert.level}
+              ruleCode={alert.ruleCode}
               title={alert.title}
               reason={alert.reason}
               action={alert.recommendation}

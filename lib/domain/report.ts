@@ -1,4 +1,5 @@
 import { clinicalRules, type Indicator, type StatusLevel } from "@/config/clinical-rules";
+import { alertTier, type AlertTier } from "./ews";
 import { ageMonths } from "./age";
 
 /** Satu baris laporan: anak di wilayah petugas + pengukuran terakhirnya di bulan laporan (bila ada). */
@@ -16,7 +17,7 @@ export type ReportRow = {
     z: Record<Indicator, number | null>;
     categories: Record<Indicator, { label: string; status: string } | null>;
   } | null;
-  openAlerts: { level: "waspada" | "risiko" | "bahaya"; title: string }[];
+  openAlerts: { ruleCode: string; level: "waspada" | "risiko" | "bahaya"; title: string }[];
 };
 
 export const REPORT_INDICATORS: readonly { key: Indicator; label: string }[] = [
@@ -30,7 +31,8 @@ export type ReportSummary = {
   measured: number;
   /** Jumlah anak per kategori, urut seperti tabel kategori Permenkes 2/2020. */
   categories: Record<Indicator, { label: string; status: StatusLevel; count: number }[]>;
-  alerts: Record<"bahaya" | "risiko" | "waspada", number>;
+  /** Jumlah peringatan terbuka per tingkat urgensi (D-042). */
+  alerts: Record<AlertTier, number>;
 };
 
 export function summarizeReport(rows: readonly ReportRow[]): ReportSummary {
@@ -45,8 +47,8 @@ export function summarizeReport(rows: readonly ReportRow[]): ReportSummary {
       })),
     ]),
   ) as ReportSummary["categories"];
-  const alerts = { bahaya: 0, risiko: 0, waspada: 0 };
-  for (const row of rows) for (const a of row.openAlerts) alerts[a.level] += 1;
+  const alerts: Record<AlertTier, number> = { rujukan: 0, peringatan: 0 };
+  for (const row of rows) for (const a of row.openAlerts) alerts[alertTier(a.ruleCode)] += 1;
   return { total: rows.length, measured: measured.length, categories, alerts };
 }
 

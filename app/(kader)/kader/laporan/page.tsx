@@ -62,9 +62,8 @@ export default async function ReportPage({ searchParams }: { searchParams: Promi
           <Card className="flex flex-col gap-2 p-4">
             <h2 className="type-title">Peringatan terbuka</h2>
             <p className="flex flex-wrap gap-2">
-              <StatusBadge status="bahaya">Bahaya: {summary.alerts.bahaya}</StatusBadge>
-              <StatusBadge status="risiko">Risiko: {summary.alerts.risiko}</StatusBadge>
-              <StatusBadge status="waspada">Waspada: {summary.alerts.waspada}</StatusBadge>
+              <StatusBadge status="bahaya">Perlu tata laksana / rujukan: {summary.alerts.rujukan}</StatusBadge>
+              <StatusBadge status="waspada">Peringatan: {summary.alerts.peringatan}</StatusBadge>
             </p>
           </Card>
           <Card className="flex flex-col gap-5 p-4 lg:p-5">

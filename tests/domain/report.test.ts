@@ -20,7 +20,7 @@ const measured: ReportRow = {
       wflh: { label: "Gizi baik", status: "normal" },
     },
   },
-  openAlerts: [{ level: "risiko", title: "Pendek · PB/U −2,31 SD" }],
+  openAlerts: [{ ruleCode: "CLS_RISIKO", level: "risiko", title: "Pendek · PB/U −2,31 SD" }],
 };
 const notMeasured: ReportRow = { ...measured, name: "=SUM(A1)", measurement: null, openAlerts: [] };
 
@@ -32,7 +32,7 @@ describe("laporan Posyandu", () => {
     expect(s.categories.lhfa.find((c) => c.label === "Pendek")?.count).toBe(1);
     expect(s.categories.lhfa.find((c) => c.label === "Normal")?.count).toBe(0);
     expect(s.categories.wfa.reduce((n, c) => n + c.count, 0)).toBe(1);
-    expect(s.alerts).toEqual({ bahaya: 0, risiko: 1, waspada: 0 });
+    expect(s.alerts).toEqual({ rujukan: 1, peringatan: 0 });
   });
 
   it("CSV: BOM, titik koma, koma desimal, kategori teks + z", () => {

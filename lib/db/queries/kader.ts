@@ -266,7 +266,7 @@ export async function reportRows(profile: Profile, month: string): Promise<Repor
             categories: m.categories,
           }
         : null,
-      openAlerts: open.filter((a) => a.measurementId === m?.id).map((a) => ({ level: a.level, title: a.title })),
+      openAlerts: open.filter((a) => a.measurementId === m?.id).map((a) => ({ ruleCode: a.ruleCode, level: a.level, title: a.title })),
     };
   });
 }

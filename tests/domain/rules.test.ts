@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { classify, indicatorLabel, indicatorLongLabel } from "@/lib/domain/classify";
-import { evaluateEws, type EwsVisit } from "@/lib/domain/ews";
+import { alertTier, evaluateEws, type EwsVisit } from "@/lib/domain/ews";
 import { evaluateFeeding, type FeedingAnswers } from "@/lib/domain/feeding-rules";
 import { formatNumber, formatWeight, formatZ, parseDecimal } from "@/lib/domain/format";
 import { computeMdd, mddApplies, type FoodGroupId } from "@/lib/domain/mdd";
@@ -134,9 +134,9 @@ describe("early warning", () => {
     expect(codes(kg(9, null, 9))).toEqual([]);
     expect(codes(kg(8, 9, 9, 9))).toEqual(["WT_NOT_GAIN_2X"]);
   });
-  it("level: tidak naik 1× waspada, 2× risiko", () => {
-    expect(run(kg(9, 9)).map((a) => a.level)).toEqual(["waspada"]);
-    expect(run(kg(9, 9, 9)).map((a) => a.level)).toEqual(["risiko"]);
+  it("BB tidak naik 1× maupun 2× = peringatan kuning, bukan rujukan (D-042)", () => {
+    expect(run(kg(9, 9)).map((a) => [a.level, alertTier(a.ruleCode)])).toEqual([["waspada", "peringatan"]]);
+    expect(run(kg(9, 9, 9)).map((a) => [a.level, alertTier(a.ruleCode)])).toEqual([["waspada", "peringatan"]]);
   });
   it("KBM per jenis kelamin dan usia", () => {
     // Bulan ke-3: laki-laki 600 g, perempuan 900 g (KMS Buku KIA, dibaca tim).
@@ -161,9 +161,17 @@ describe("early warning", () => {
     expect(alert?.reason).toContain("BB 9,0 → 9,0 → 9,0 kg");
     expect(alert?.reason).toContain("KBM 200 g");
   });
-  it("urut bahaya, risiko, waspada", () => {
+  it("urut rujukan dulu (bahaya, risiko), lalu peringatan", () => {
     const alerts = evaluateEws(monthly([visit(-1, 0, 9), visit(-1.2, 0, 9), visit(-2.4, -3.2, 9)]), true, "L");
-    expect(alerts.map((a) => a.level)).toEqual(["bahaya", "risiko", "risiko", "waspada", "waspada"]);
+    expect(alerts.map((a) => a.level)).toEqual(["bahaya", "risiko", "waspada", "waspada", "waspada"]);
+    expect(alerts.map((a) => alertTier(a.ruleCode))).toEqual(["rujukan", "rujukan", "peringatan", "peringatan", "peringatan"]);
+  });
+  it("kategori tidak normal (z < −2) = rujukan, sisanya peringatan", () => {
+    expect(alertTier("CLS_BAHAYA")).toBe("rujukan");
+    expect(alertTier("CLS_RISIKO")).toBe("rujukan");
+    for (const code of ["Z_NEAR_MINUS2", "Z_CROSS", "Z_DROP", "WT_NOT_GAIN_1X", "WT_NOT_GAIN_2X"]) {
+      expect(alertTier(code)).toBe("peringatan");
+    }
   });
 });
 

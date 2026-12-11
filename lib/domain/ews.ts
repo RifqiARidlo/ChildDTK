@@ -25,6 +25,22 @@ export type EwsAlert = {
 
 const ORDER: Record<AlertLevel, number> = { bahaya: 0, risiko: 1, waspada: 2 };
 
+/**
+ * D-042 (masukan dr. Rahmah, 11 Des 2026): dua tingkat urgensi.
+ * - "rujukan" (merah): kategori sudah tidak normal (z < −2: pendek, sangat pendek, gizi kurang/buruk, BB kurang/
+ *   sangat kurang); perlu tata laksana medis atau rujukan, bukan sekadar konseling.
+ * - "peringatan" (kuning): masih normal tetapi mendekati batas, garis turun, atau BB tidak naik (termasuk 2× berturut-
+ *   turut); ditangani di Posyandu/Puskesmas lewat edukasi dan tambahan protein hewani.
+ * Ditentukan dari kode aturan supaya peringatan lama di database ikut terbagi benar.
+ */
+export type AlertTier = "rujukan" | "peringatan";
+const REFERRAL_RULES: readonly string[] = ["CLS_BAHAYA", "CLS_RISIKO"];
+export const alertTier = (ruleCode: string): AlertTier => (REFERRAL_RULES.includes(ruleCode) ? "rujukan" : "peringatan");
+export const TIER_LABEL: Record<AlertTier, string> = {
+  rujukan: "Perlu tata laksana / rujukan",
+  peringatan: "Peringatan",
+};
+
 /** KBM (gram) untuk usia bulan saat ditimbang; null bila tabel tidak punya nilai. */
 export function minimumGain(sex: Sex, months: number): { grams: number; provisional: boolean } | null {
   const { kbm, after24 } = clinicalRules.ews.weightGain;
@@ -80,7 +96,7 @@ export function evaluateEws(visits: readonly EwsVisit[], usesHeight: boolean, se
       add(
         "Z_NEAR_MINUS2",
         "waspada",
-        `Waspada · ${label} mendekati −2 SD`,
+        `Peringatan · ${label} mendekati −2 SD`,
         `${label} ${formatZ(z)}, di bawah ${formatNumber(ews.nearMinus2.value)} SD${ews.nearMinus2.provisional ? " (ambang sementara)" : ""}.`,
         ews.nearMinus2.provisional,
       );
@@ -94,7 +110,7 @@ export function evaluateEws(visits: readonly EwsVisit[], usesHeight: boolean, se
       add(
         "Z_CROSS",
         "waspada",
-        `Waspada · ${label} memotong garis ${line} SD`,
+        `Peringatan · ${label} memotong garis ${line} SD`,
         `Turun dari ${formatZ(prevZ)} ke ${formatZ(z)} sejak kunjungan lalu, memotong garis ${line} SD (${ews.zCross.source}${ews.zCross.provisional ? "; pilihan garis sementara" : ""}).`,
         ews.zCross.provisional,
       );
@@ -107,7 +123,7 @@ export function evaluateEws(visits: readonly EwsVisit[], usesHeight: boolean, se
       add(
         "Z_DROP",
         "waspada",
-        `Waspada · ${label} turun ${formatNumber(prevZ - z, 2)} SD`,
+        `Peringatan · ${label} turun ${formatNumber(prevZ - z, 2)} SD`,
         `Turun dari ${formatZ(prevZ)} ke ${formatZ(z)} sejak kunjungan lalu (≥ ${formatNumber(ews.zDrop.value, 0)} SD; ${ews.zDrop.source}).`,
         ews.zDrop.provisional,
       );
@@ -122,8 +138,8 @@ export function evaluateEws(visits: readonly EwsVisit[], usesHeight: boolean, se
     const change = last.grams >= 0 ? `naik ${last.grams} g` : `turun ${-last.grams} g`;
     add(
       twice ? "WT_NOT_GAIN_2X" : "WT_NOT_GAIN_1X",
-      twice ? "risiko" : "waspada",
-      twice ? "Risiko · BB tidak naik 2× berturut-turut" : "Waspada · BB tidak naik",
+      "waspada",
+      twice ? "Peringatan · BB tidak naik 2× berturut-turut" : "Peringatan · BB tidak naik",
       `BB ${series.join(" → ")} kg; bulan ini ${change}, di bawah KBM ${last.kbm} g (${ews.weightGain.source}).`,
       last.provisional || (twice && before.provisional),
     );

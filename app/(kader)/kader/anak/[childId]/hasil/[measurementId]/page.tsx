@@ -93,7 +93,7 @@ export default async function ResultPage({
           {alerts.map((a) => (
             <AlertCard
               key={a.id}
-              level={a.level}
+              ruleCode={a.ruleCode}
               title={a.title}
               reason={a.reason}
               action={a.recommendation}

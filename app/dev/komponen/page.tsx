@@ -11,7 +11,7 @@ import { SidebarNav } from "@/components/ui/sidebar-nav";
 import { ProvisionalBadge, StatusBadge } from "@/components/ui/status-badge";
 
 const CHIPS: ChipState[] = ["default", "selected", "done"];
-const LEVELS = ["waspada", "risiko", "bahaya"] as const;
+const RULES = ["Z_NEAR_MINUS2", "CLS_RISIKO"] as const;
 
 export default function ComponentsPage() {
   if (process.env.NODE_ENV !== "development") notFound();
@@ -57,14 +57,14 @@ export default function ComponentsPage() {
         </SelectField>
       </div>
       <div className="flex max-w-md flex-col gap-6">
-        {LEVELS.map((l) => (
+        {RULES.map((l) => (
           <AlertCard
             key={l}
-            level={l}
-            title="Waspada · BB tidak naik"
+            ruleCode={l}
+            title="Peringatan · BB tidak naik"
             reason="BB tidak naik 2 kunjungan berturut-turut (8,1 → 8,1 → 8,0 kg)."
             action="Saran: konseling pemberian makan, ukur ulang bulan depan."
-            provisional={l === "waspada"}
+            provisional={l === "Z_NEAR_MINUS2"}
           />
         ))}
         <ProgressBar value={0.54} label="Contoh" />

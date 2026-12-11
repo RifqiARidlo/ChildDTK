@@ -1,4 +1,4 @@
-import { CircleCheck, Ruler, TriangleAlert, Users } from "lucide-react";
+import { CircleCheck, Ruler, Siren, TriangleAlert, Users } from "lucide-react";
 import Link from "next/link";
 import { PageHeader } from "@/components/kader/page-header";
 import { ZBadge } from "@/components/kader/z-badge";
@@ -12,6 +12,7 @@ import { StatusBadge } from "@/components/ui/status-badge";
 import { requireRole, STAFF_ROLES } from "@/lib/auth/require-role";
 import { formatLongDate, today } from "@/lib/date";
 import { todayBoard, type Alert } from "@/lib/db/queries/kader";
+import { alertTier, type AlertTier } from "@/lib/domain/ews";
 import { ageMonths, daysBetween } from "@/lib/domain/age";
 
 export const metadata = { title: "Hari ini" };
@@ -29,8 +30,15 @@ const ALERT_LABEL: Record<string, string> = {
 const FILTERS = [
   { key: "semua", label: "Semua" },
   { key: "belum", label: "Belum diukur" },
-  { key: "perhatian", label: "Perlu perhatian" },
+  { key: "rujukan", label: "Perlu rujukan" },
+  { key: "peringatan", label: "Peringatan" },
 ] as const;
+
+/** Tingkat tertinggi peringatan seorang anak (D-042); null bila tidak ada. */
+function topTier(alerts: Alert[]): AlertTier | null {
+  if (alerts.some((a) => alertTier(a.ruleCode) === "rujukan")) return "rujukan";
+  return alerts.length ? "peringatan" : null;
+}
 
 function AlertBadges({ alerts }: { alerts: Alert[] }) {
   const unique = [...new Map(alerts.map((a) => [a.ruleCode, a])).values()];
@@ -38,7 +46,7 @@ function AlertBadges({ alerts }: { alerts: Alert[] }) {
   return (
     <span className="flex flex-wrap gap-1">
       {unique.map((a) => (
-        <StatusBadge key={a.id} status={a.level}>
+        <StatusBadge key={a.id} status={alertTier(a.ruleCode) === "rujukan" ? "bahaya" : "waspada"}>
           {ALERT_LABEL[a.ruleCode] ?? a.title}
         </StatusBadge>
       ))}
@@ -51,13 +59,22 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
   const date = today();
   const [rows, { filter = "semua" }] = await Promise.all([todayBoard(profile, date), searchParams]);
   const measured = rows.filter((r) => r.measurement);
-  const attention = rows.filter((r) => r.alerts.length > 0);
-  const visible = filter === "belum" ? rows.filter((r) => !r.measurement) : filter === "perhatian" ? attention : rows;
+  const referral = rows.filter((r) => topTier(r.alerts) === "rujukan");
+  const warning = rows.filter((r) => topTier(r.alerts) === "peringatan");
+  const visible =
+    filter === "belum"
+      ? rows.filter((r) => !r.measurement)
+      : filter === "rujukan"
+        ? referral
+        : filter === "peringatan"
+          ? warning
+          : rows;
 
   const stats = [
     { value: rows.length, label: "Anak terdaftar", tone: "text-action-primary", bg: "bg-bg-subtle", Icon: Users, filter: "semua" },
     { value: measured.length, label: "Sudah diukur", tone: "text-status-normal-fg", bg: "bg-status-normal-bg", Icon: CircleCheck, filter: "semua" },
-    { value: attention.length, label: "Perlu perhatian", tone: "text-status-bahaya-fg", bg: "bg-status-bahaya-bg", Icon: TriangleAlert, filter: "perhatian" },
+    { value: referral.length, label: "Perlu tata laksana / rujukan", tone: "text-status-bahaya-fg", bg: "bg-status-bahaya-bg", Icon: Siren, filter: "rujukan" },
+    { value: warning.length, label: "Peringatan", tone: "text-status-waspada-fg", bg: "bg-status-waspada-bg", Icon: TriangleAlert, filter: "peringatan" },
     { value: rows.length - measured.length, label: "Belum diukur", tone: "text-text-secondary", bg: "bg-bg-warm", Icon: Ruler, filter: "belum" },
   ];
   const progress = rows.length ? Math.round((measured.length / rows.length) * 100) : 0;
@@ -69,7 +86,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
         subtitle="Data contoh (fiktif)"
         action={<ButtonLink href="/kader/anak/tambah">+ Tambah anak</ButtonLink>}
       />
-      <div data-guide="kader-ringkasan" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div data-guide="kader-ringkasan" className="grid grid-cols-2 gap-4 lg:grid-cols-3 2xl:grid-cols-5">
         {stats.map(({ Icon, ...s }) => (
           <Link
             key={s.label}

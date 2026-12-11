@@ -1,31 +1,42 @@
-import { TriangleAlert } from "lucide-react";
-import type { AlertLevel } from "@/lib/domain/ews";
+import { Siren, TriangleAlert } from "lucide-react";
+import { alertTier, TIER_LABEL, type AlertTier } from "@/lib/domain/ews";
 import { ProvisionalBadge } from "./status-badge";
 
-const LEVEL: Record<AlertLevel, { box: string; title: string }> = {
-  waspada: { box: "border-status-waspada-fg bg-status-waspada-bg", title: "text-status-waspada-fg" },
-  risiko: { box: "border-status-risiko-fg bg-status-risiko-bg", title: "text-status-risiko-fg" },
-  bahaya: { box: "border-status-bahaya-fg bg-status-bahaya-bg", title: "text-status-bahaya-fg" },
+/** D-042: merah = perlu tata laksana/rujukan, kuning = peringatan (pemantauan/edukasi). Warna selalu disertai teks. */
+const TIER: Record<AlertTier, { box: string; title: string; chip: string }> = {
+  rujukan: {
+    box: "border-status-bahaya-fg bg-status-bahaya-bg",
+    title: "text-status-bahaya-fg",
+    chip: "bg-status-bahaya-fg text-text-on-primary",
+  },
+  peringatan: {
+    box: "border-status-waspada-fg bg-status-waspada-bg",
+    title: "text-status-waspada-fg",
+    chip: "bg-status-waspada-fg text-text-on-primary",
+  },
 };
 
 export function AlertCard({
-  level,
+  ruleCode,
   title,
   reason,
   action,
   provisional = false,
 }: {
-  level: AlertLevel;
+  ruleCode: string;
   title: string;
   reason: string;
   action: string;
   provisional?: boolean;
 }) {
-  const style = LEVEL[level];
+  const tier = alertTier(ruleCode);
+  const style = TIER[tier];
+  const Icon = tier === "rujukan" ? Siren : TriangleAlert;
   return (
     <div className={`flex flex-col items-start gap-2 rounded-md border-l-4 py-4 pr-4 pl-5 ${style.box}`}>
+      <span className={`rounded-full px-2.5 py-0.5 type-caption ${style.chip}`}>{TIER_LABEL[tier]}</span>
       <p className={`flex items-center gap-2 type-body-strong ${style.title}`}>
-        <TriangleAlert aria-hidden className="size-5 shrink-0" />
+        <Icon aria-hidden className="size-5 shrink-0" />
         {title}
       </p>
       <p className="type-small">{reason}</p>
