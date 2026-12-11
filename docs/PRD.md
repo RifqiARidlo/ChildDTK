@@ -60,7 +60,7 @@ Target: MVP yang bisa didemokan end-to-end oleh orang di luar tim, memakai data 
 | K-02 | Input pengukuran: BB, PB/TB, posisi ukur, sumber data, riwayat | `59:170` | Usia dihitung dalam hari; validasi rentang → state error + instruksi ukur ulang |
 | K-03 | Hasil: PB/U–TB/U, BB/U, BB/PB–BB/TB + kategori + grafik pertumbuhan + kartu peringatan | `60:101` | Lolos uji WHO Anthro; grafik dari tabel LMS yang sama |
 | K-04 | Daftar peringatan dini + tandai ditindaklanjuti | `60:240` | Aturan MVP berjalan; urut Bahaya→Risiko→Waspada; tindak lanjut tersimpan (siapa, kapan, catatan) |
-| K-05 | Form ANC + skor risiko prenatal (rule-based) | `61:230` | Setiap faktor tampil dengan nilai, ambang, sumber; label "belum tervalidasi" selalu tampil |
+| K-05 | Form ANC + skor risiko prenatal (rule-based) · **disembunyikan sementara (D-042, O-27)** | `61:230` | Setiap faktor tampil dengan nilai, ambang, sumber; label "belum tervalidasi" selalu tampil |
 | K-07 | Kuesioner praktik makan & ketahanan pangan + rekomendasi intervensi (indikator IYCF 2021: MDD, MMF termasuk anak tidak menyusu, EFF, ZVF, SwB, UFC) | belum ada frame | Tabel aturan kondisi → tindakan; setiap rekomendasi punya alasan dan sumber; aturan tanpa sumber berlabel "belum tervalidasi" |
 | K-08 | Laporan Posyandu per bulan: jumlah anak, yang diukur, jumlah per kategori status gizi, peringatan terbuka, unduh CSV (disetujui pengguna 6 Des 2026) | menu "Laporan" di Figma, isi belum ada frame | Hanya data di wilayah petugas; kategori teks dari Permenkes 2/2020; CSV memuat z-score + kategori per anak dan terbaca Excel berbahasa Indonesia |
 
@@ -75,7 +75,7 @@ Benda fisik, bukan kode: puzzle piring, piring silikon, kartu panduan, dan QR. P
 
 ### 4.3 Lintas peran
 
-- Layout per peran: ibu = bottom nav di HP, bilah atas di desktop (Beranda · Belajar · Resep · Catat; D-011); kader/bidan = sidebar di desktop, bilah atas di HP (Hari ini · Daftar anak · Peringatan · ANC · Laporan).
+- Layout per peran: ibu = bottom nav di HP, bilah atas di desktop (Beranda · Belajar · Resep · Catat; D-011); kader/bidan = sidebar di desktop, bilah atas di HP (Hari ini · Daftar anak · Peringatan · ANC · Laporan; ANC disembunyikan sementara, D-042).
 - Admin: menu **Kelola akun** (`/kader/akun`) untuk membuat akun dan mengubah peran/Posyandu (O-10, 6 Des 2026). Kriteria: hanya admin yang bisa membuka; admin tidak bisa menurunkan perannya sendiri; kader/bidan wajib punya Posyandu.
 - Halaman publik tanpa login (usulan disetujui pengguna 6 Des 2026): `/isi-piringku` (tujuan QR kartu P3, O-22) dan `/sumber` (daftar dokumen sumber, W10). Kriteria: tidak membaca database atau sesi; setiap kartu tetap menyebut sumber.
 - Isi Piringku interaktif (W2): ketuk bagian piring untuk membuka materi terkait dan 2 resep MP-ASI 12–24 bln yang memuat kelompok pangan itu. Jalur hamil hanya mendapat tautan materi.
@@ -95,6 +95,7 @@ Benda fisik, bukan kode: puzzle piring, piring silikon, kartu panduan, dan QR. P
 - Materi Isi Piringku untuk 6–9, 9–12, 12–24 bulan (D-036), tampil sesuai usia anak; label nomor materi dihapus (tiap ibu hanya melihat materi sesuai usia/trimester). Diminta tim 9 Des 2026.
 - Game P3 "Main Bareng Piri" di `/piri` (publik, data di perangkat, 5 menit/hari, gerbang orang tua) dengan pintu masuk dari `/isi-piringku`, beranda publik, dan beranda ibu (D-037). Diminta pengguna 10 Des 2026.
 - Piri: ilustrasi HD, 16 makanan lokal dengan 9 makanan piring yang berganti tiap hari, dan mini-game "Pilih Makanan" (setiap hari / sesekali saja) dari foto tim (D-041). Diminta pengguna 11 Des 2026.
+- Masukan dr. Rahmah (D-042): peringatan dua tingkat (kuning "Peringatan" untuk pemantauan/edukasi, merah "Perlu tata laksana / rujukan"), pertanyaan "Apakah anak lahir prematur?" dengan catatan konfirmasi ke Sp.A, dan modul ANC disembunyikan sampai konsultasi Obgyn. Diminta pengguna 11 Des 2026.
 - State kosong, loading, dan error di setiap halaman data.
 - Disclaimer "edukasi umum, bukan diagnosis" di halaman ibu; "bukan keputusan klinis" di skor prenatal.
 

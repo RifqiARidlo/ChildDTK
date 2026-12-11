@@ -79,7 +79,7 @@ Semua tabel: `id uuid pk default gen_random_uuid()`, `created_at timestamptz def
 | `posyandu` | name, village, puskesmas | |
 | `profiles` | id (= auth.users.id), role (`ibu`/`kader`/`bidan`/`faskes`/`admin`), full_name, posyandu_id? , onboarding_track (`balita`/`hamil`)? | Dibuat saat daftar; role default `ibu`. posyandu_id wajib untuk kader/bidan/faskes; untuk ibu terisi setelah permintaan disetujui (D-033) |
 | `connection_requests` | id, mother_profile_id, posyandu_id, status (`pending`/`accepted`/`rejected`/`cancelled`), note? (≤ 200), decided_by?, decided_at?, created_at | Permintaan ibu terhubung ke Posyandu (D-033). Disetujui: profil ibu + anak/kehamilan tanpa Posyandu masuk Posyandu itu |
-| `children` | name, sex (`L`/`P`), birth_date (date), mother_name, mother_profile_id?, posyandu_id?, created_by, archived_at?, archived_by?, archive_reason? | Anak bisa didaftarkan ibu (punya mother_profile_id) atau kader; kader/bidan menautkannya ke akun ibu lewat email (D-027). `archived_at` terisi = dihapus kader/bidan, hanya terlihat di Arsip admin (D-025) |
+| `children` | name, sex (`L`/`P`), birth_date (date), born_preterm? (bool, D-042), mother_name, mother_profile_id?, posyandu_id?, created_by, archived_at?, archived_by?, archive_reason? | Anak bisa didaftarkan ibu (punya mother_profile_id) atau kader; kader/bidan menautkannya ke akun ibu lewat email (D-027). `archived_at` terisi = dihapus kader/bidan, hanya terlihat di Arsip admin (D-025) |
 | `measurements` | child_id, measured_on (date), age_days, weight_kg numeric(5,2)?, length_height_cm numeric(5,1)?, position (`recumbent`/`standing`), source (`manual`/`device`), measured_by, z_lhfa?, z_wfa?, z_wflh?, categories jsonb, flags jsonb, calc_version | z-score disimpan saat simpan + versi engine |
 | `alerts` | child_id, measurement_id, rule_code, level (`waspada`/`risiko`/`bahaya`), title, reason, recommendation, provisional bool, status (`open`/`done`), resolved_by?, resolved_at?, resolution_note? | Satu aturan terpicu = satu baris |
 | `pregnancies` | mother_profile_id?, mother_name, mother_birth_date, lmp_date (HPHT), gravida, posyandu_id?, linked_child_id? | |
@@ -181,7 +181,7 @@ Indikator pemicu: PB/U–TB/U, BB/U, dan BB/PB–BB/TB (O-14).
 |---|---|---|---|
 | `CLS_BAHAYA` | Kategori bahaya (z < −3) | bahaya | Ditetapkan (Permenkes) |
 | `CLS_RISIKO` | Kategori risiko (−3 ≤ z < −2) | risiko | Ditetapkan |
-| `WT_NOT_GAIN_2X` | Kenaikan BB < KBM pada 2 penimbangan bulanan berturut-turut | risiko | O-03 diputuskan; KBM > 24 bulan sementara |
+| `WT_NOT_GAIN_2X` | Kenaikan BB < KBM pada 2 penimbangan bulanan berturut-turut | waspada (D-042; sebelumnya risiko) | O-03 diputuskan; KBM > 24 bulan sementara |
 | `WT_NOT_GAIN_1X` | Kenaikan BB sejak penimbangan bulan lalu < KBM | waspada | O-03 diputuskan; KBM > 24 bulan sementara |
 | `Z_CROSS` | Garis pertumbuhan memotong garis −1, −2, atau −3 SD ke bawah sejak kunjungan lalu (Permenkes 2/2020 Lampiran hlm. 76) | waspada | O-02: pilihan garis tafsiran tim (provisional) |
 | `Z_DROP` | BB/U atau BB/PB–BB/TB turun ≥ 1 SD sejak kunjungan lalu tanpa memotong garis (AAP & NASPGHAN 2026) | waspada | D-040; tidak untuk PB/U–TB/U; Z_CROSS didahulukan |
@@ -189,6 +189,8 @@ Indikator pemicu: PB/U–TB/U, BB/U, dan BB/PB–BB/TB (O-14).
 
 KBM (Kenaikan BB Minimal) disimpan per jenis kelamin dan rentang bulan di `clinicalRules.ews.weightGain`. BB hanya dinilai
 bila penimbangan sebelumnya jatuh di bulan kalender tepat sebelumnya, seperti di KMS; selain itu tidak dinilai.
+
+Tingkat tampilan (D-042, `alertTier`): `CLS_BAHAYA` dan `CLS_RISIKO` = **Perlu tata laksana / rujukan** (merah); semua aturan lain = **Peringatan** (kuning). Level `bahaya`/`risiko`/`waspada` tetap disimpan untuk urutan.
 
 Setiap alert menyimpan `reason` berisi angka nyata (mis. "BB 9,0 → 9,0 → 9,0 kg") dan `recommendation` dari tabel di config.
 
