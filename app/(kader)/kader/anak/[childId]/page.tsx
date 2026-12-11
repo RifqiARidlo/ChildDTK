@@ -10,6 +10,8 @@ import { formatNumber, formatWeight } from "@/lib/domain/format";
 import { loadChild, sexLabel } from "./load-child";
 import { ArchiveChildForm } from "@/components/kader/archive-forms";
 import { LinkMotherCard } from "@/components/kader/link-mother-form";
+import { PretermForm } from "@/components/kader/preterm-form";
+import { PretermNotice } from "@/components/ui/preterm-notice";
 
 export const metadata = { title: "Detail anak" };
 
@@ -32,6 +34,8 @@ export default async function ChildPage({ params }: { params: Promise<{ childId:
           </div>
         }
       />
+      {child.bornPreterm === true && <PretermNotice />}
+      {child.bornPreterm === null && <PretermForm childId={child.id} />}
       {rows.length === 0 ? (
         <EmptyState
           title="Belum ada pengukuran"

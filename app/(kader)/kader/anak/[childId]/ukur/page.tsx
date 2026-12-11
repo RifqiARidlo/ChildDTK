@@ -9,6 +9,7 @@ import { formatNumber, formatWeight } from "@/lib/domain/format";
 import { STANDING_FROM_DAY } from "@/lib/domain/zscore";
 import { loadChild, sexLabel } from "../load-child";
 import { MeasureForm } from "./measure-form";
+import { PretermNotice } from "@/components/ui/preterm-notice";
 
 export const metadata = { title: "Ukur" };
 
@@ -28,6 +29,7 @@ export default async function MeasurePage({ params }: { params: Promise<{ childI
         title={`Ukur · ${child.name}`}
         subtitle={`${sexLabel(child.sex)} · lahir ${formatDate(child.birthDate)} · usia ${age.months} bulan ${age.days} hari · ibu: ${child.motherName} (data contoh)`}
       />
+      {child.bornPreterm === true && <PretermNotice />}
       {ageDays > clinicalRules.measurement.maxAgeDays ? (
         <EmptyState title="Usia di atas 60 bulan" body="Standar WHO di aplikasi ini hanya untuk anak 0–60 bulan." />
       ) : (

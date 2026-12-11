@@ -9,6 +9,7 @@ import { formatDate } from "@/lib/date";
 import { myChildMeasurements, selectedChild } from "@/lib/db/queries/ibu";
 import { ageMonths } from "@/lib/domain/age";
 import { formatNumber, formatWeight } from "@/lib/domain/format";
+import { PretermNotice } from "@/components/ui/preterm-notice";
 
 export const metadata = { title: "Pantau tumbuh" };
 
@@ -24,6 +25,7 @@ export default async function GrowthPage() {
     <>
       <BackBar title={child ? `Pantau tumbuh · ${child.name}` : "Pantau tumbuh"} href="/ibu/beranda" />
       <main className="flex flex-col gap-4 px-4 py-4 lg:px-8">
+        {child?.bornPreterm === true && <PretermNotice audience="ibu" />}
         {!child || !latest ? (
           <EmptyState
             title="Belum ada hasil ukur"

@@ -58,6 +58,8 @@ export const children = pgTable(
     name: text("name").notNull(),
     sex: text("sex", { enum: ["L", "P"] }).notNull(),
     birthDate: date("birth_date", { mode: "string" }).notNull(),
+    // D-042: lahir prematur (< 37 minggu). null = belum ditanyakan (anak yang didaftarkan sebelum 11 Des 2026).
+    bornPreterm: boolean("born_preterm"),
     motherName: text("mother_name").notNull(),
     motherProfileId: uuid("mother_profile_id").references(() => profiles.id),
     posyanduId: uuid("posyandu_id").references(() => posyandu.id),

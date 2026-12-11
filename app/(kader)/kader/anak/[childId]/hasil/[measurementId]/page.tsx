@@ -15,6 +15,7 @@ import { formatNumber, formatWeight, formatZ } from "@/lib/domain/format";
 import { computeZScores, STANDING_FROM_DAY } from "@/lib/domain/zscore";
 import { zId } from "@/lib/form";
 import { loadChild, sexLabel } from "../../load-child";
+import { PretermNotice } from "@/components/ui/preterm-notice";
 
 export const metadata = { title: "Hasil" };
 
@@ -50,6 +51,7 @@ export default async function ResultPage({
   return (
     <>
       <PageHeader title={`Hasil · ${child.name}`} subtitle={subtitle.filter(Boolean).join(" · ")} />
+      {child.bornPreterm === true && <PretermNotice />}
       <div className="grid gap-4 md:grid-cols-3">
         {INDICATORS.map((key) => {
           const z = zOf(m, key);

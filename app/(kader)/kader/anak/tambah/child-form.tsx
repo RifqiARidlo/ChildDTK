@@ -6,6 +6,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Notice } from "@/components/ui/card";
 import { ChipInput } from "@/components/ui/chip";
 import { SelectField, TextField } from "@/components/ui/field";
+import { PretermField } from "@/components/ui/preterm-field";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { EMPTY_STATE } from "@/lib/form-state";
 
@@ -36,6 +37,7 @@ export function ChildForm({ maxDate, posyandu }: { maxDate: string; posyandu: { 
         defaultValue={values.birthDate}
         error={fieldErrors.birthDate}
       />
+      <PretermField defaultValue={values.preterm} error={fieldErrors.preterm} />
       <TextField label="Nama ibu" name="motherName" defaultValue={values.motherName} error={fieldErrors.motherName} />
       <SelectField label="Posyandu" name="posyanduId" defaultValue={values.posyanduId} error={fieldErrors.posyanduId}>
         {posyandu.map((p) => (

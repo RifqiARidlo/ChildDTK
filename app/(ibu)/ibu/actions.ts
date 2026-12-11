@@ -37,6 +37,7 @@ const childSchema = z.object({
     else if (ageMonths(days) > clinicalRules.measurement.maxRegisterAgeMonths)
       ctx.addIssue({ code: "custom", message: "Hanya untuk anak di bawah 5 tahun." });
   }),
+  preterm: z.enum(["ya", "tidak"], { error: "Pilih apakah anak lahir prematur." }),
 });
 
 export async function onboardChild(_prev: FormState, data: FormData): Promise<FormState> {
@@ -47,7 +48,15 @@ export async function onboardChild(_prev: FormState, data: FormData): Promise<Fo
   const childId = await db().transaction(async (tx) => {
     const [row] = await tx
       .insert(children)
-      .values({ ...parsed.data, motherName: profile.fullName, motherProfileId: profile.id, createdBy: profile.id })
+      .values({
+        name: parsed.data.name,
+        sex: parsed.data.sex,
+        birthDate: parsed.data.birthDate,
+        bornPreterm: parsed.data.preterm === "ya",
+        motherName: profile.fullName,
+        motherProfileId: profile.id,
+        createdBy: profile.id,
+      })
       .returning({ id: children.id });
     await tx.update(profiles).set({ onboardingTrack: "balita" }).where(eq(profiles.id, profile.id));
     return row!.id;

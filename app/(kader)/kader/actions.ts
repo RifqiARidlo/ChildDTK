@@ -55,6 +55,7 @@ const childSchema = z.object({
   }),
   motherName: zName("Nama ibu"),
   posyanduId: z.string().optional(),
+  preterm: z.enum(["ya", "tidak"], { error: "Pilih apakah anak lahir prematur." }),
 });
 
 export async function addChild(_prev: FormState, data: FormData): Promise<FormState> {
@@ -64,13 +65,31 @@ export async function addChild(_prev: FormState, data: FormData): Promise<FormSt
   if (!parsed.success) return invalid(parsed.error, values);
   const posyanduId = await resolvePosyandu(profile.posyanduId, profile.role, parsed.data.posyanduId);
   if (!posyanduId) return { error: "Pilih Posyandu.", fieldErrors: { posyanduId: "Pilih Posyandu." }, values };
-  const { name, sex, birthDate, motherName } = parsed.data;
+  const { name, sex, birthDate, motherName, preterm } = parsed.data;
   const [row] = await db()
     .insert(children)
-    .values({ name, sex, birthDate, motherName, posyanduId, createdBy: profile.id })
+    .values({ name, sex, birthDate, motherName, posyanduId, bornPreterm: preterm === "ya", createdBy: profile.id })
     .returning({ id: children.id });
   revalidatePath("/kader", "layout");
   redirect(`/kader/anak/${row!.id}`);
+}
+
+/** Melengkapi jawaban prematur untuk anak yang didaftarkan sebelum pertanyaan ini ada (D-042). */
+const pretermSchema = z.object({ childId: zId, preterm: z.enum(["ya", "tidak"], { error: "Pilih ya atau tidak." }) });
+
+export async function setChildPreterm(_prev: FormState, data: FormData): Promise<FormState> {
+  const profile = await requireRole(STAFF_ROLES);
+  const values = formValues(data);
+  const parsed = pretermSchema.safeParse(values);
+  if (!parsed.success) return invalid(parsed.error, values);
+  const child = await getChild(profile, parsed.data.childId);
+  if (!child) return { error: "Anak tidak ditemukan.", values };
+  await db()
+    .update(children)
+    .set({ bornPreterm: parsed.data.preterm === "ya" })
+    .where(eq(children.id, child.id));
+  revalidatePath(`/kader/anak/${child.id}`);
+  return { success: "Jawaban tersimpan." };
 }
 
 /* ---------- Hapus (arsip) anak ---------- */

@@ -25,6 +25,7 @@ import { plateAgeFor } from "@/lib/isi-piringku-parts";
 import { lessonsFor, nextLesson, suggestFood } from "@/lib/recommend";
 import { HeadingIcon, Hero } from "@/components/ibu/hero";
 import { ChartLine, Lightbulb, Salad } from "lucide-react";
+import { PretermNotice } from "@/components/ui/preterm-notice";
 
 export async function BalitaHome({ profile, dual }: { profile: Profile; dual?: ReactNode }) {
   const date = today();
@@ -214,6 +215,7 @@ export async function BalitaHome({ profile, dual }: { profile: Profile; dual?: R
             ) : (
               <p className="type-body">Belum ada hasil ukur dari Posyandu. Bawa anak ditimbang setiap bulan.</p>
             )}
+            {child.bornPreterm === true && <PretermNotice audience="ibu" />}
             <Link href="/ibu/tumbuh" className="inline-flex min-h-12 items-center type-body-strong text-action-primary">
               {lastMeasured ? "Lihat grafik dan riwayat" : "Buka Pantau tumbuh"}
             </Link>

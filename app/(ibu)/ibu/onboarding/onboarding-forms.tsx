@@ -5,6 +5,7 @@ import { onboardChild, onboardPregnancy } from "@/app/(ibu)/ibu/actions";
 import { Notice } from "@/components/ui/card";
 import { ChipInput } from "@/components/ui/chip";
 import { TextField } from "@/components/ui/field";
+import { PretermField } from "@/components/ui/preterm-field";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { EMPTY_STATE } from "@/lib/form-state";
 
@@ -35,6 +36,7 @@ export function ChildForm({ maxDate }: { maxDate: string }) {
         defaultValue={values.birthDate}
         error={fieldErrors.birthDate}
       />
+      <PretermField defaultValue={values.preterm} error={fieldErrors.preterm} audience="ibu" />
       <SubmitButton>Simpan dan mulai</SubmitButton>
     </form>
   );
